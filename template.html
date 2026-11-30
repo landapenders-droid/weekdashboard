@@ -579,7 +579,11 @@
     /* kop */
     const hero = el('header', 'hero');
     if (W.week) hero.append(el('p', 'kicker', W.week));
-    hero.append(el('h1', null, 'Jouw week'));
+    const uur = new Date().getHours();
+    const groet = uur < 6 ? 'Goedenacht' : uur < 12 ? 'Goedemorgen' : uur < 18 ? 'Goedemiddag' : 'Goedenavond';
+    const h1 = el('h1', null, groet + ',');
+    h1.append(document.createElement('br'), document.createTextNode(D.naam || 'Landa'));
+    hero.append(h1);
     hero.append(orn());
     const woord = (isVandaag(D) && nuTekst(D.energie)) || (D.energie && (D.energie.ochtend || D.energie)) || '';
     if (woord && typeof woord === 'string') {
