@@ -258,6 +258,50 @@
   .trend p { margin: 0; font-size: .94rem; }
   .trend .idee { margin-top: 10px; font-style: italic; color: var(--rose); }
 
+  /* orakel: tarot + dreamspell */
+  .orakel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+  .ork { background: linear-gradient(160deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border-radius: 22px; padding: 22px 18px; position: relative; overflow: hidden; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .ork::before { content: ""; position: absolute; left: -20%; right: -20%; top: -10%; height: 70%; background: radial-gradient(closest-side, rgba(236,211,156,.20), transparent); pointer-events: none; }
+  .tk.leeg { display: grid; place-items: center; }
+  .tk.leeg::before { content: attr(data-naam); position: absolute; inset: 5px; border-radius: 8px; display: grid; place-items: center; padding: 10px;
+    background: radial-gradient(circle at 50% 40%, var(--violet), var(--deep)); font-family: var(--serif); font-size: 1.3rem; color: var(--gold); text-align: center; }
+  .ork .s { letter-spacing: .3em; text-transform: uppercase; font-size: .6rem; font-weight: 700; color: var(--gold); margin: 0 0 14px; position: relative; }
+  .ork h3 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.1; margin: 14px 0 4px; color: var(--lav-soft); position: relative; }
+  .ork .sub { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  .ork p { margin: 0 0 8px; font-size: .92rem; position: relative; }
+  .ork .vraag { font-family: var(--serif); font-style: italic; font-size: 1.08rem; color: var(--rose); margin-top: auto; padding-top: 6px; }
+  .ork .mini { background: none; border: 1px solid var(--line); color: var(--lav); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .72rem; letter-spacing: .08em; cursor: pointer; margin-top: 12px; }
+  .ork .mini:hover { border-color: var(--gold); color: var(--gold); }
+  .tk { width: min(100%, 170px); aspect-ratio: 300 / 520; border-radius: 12px; padding: 5px; position: relative;
+    background: linear-gradient(140deg, var(--gold), var(--gold-deep) 40%, var(--rose) 70%, var(--gold));
+    box-shadow: 0 0 0 1px rgba(236,211,156,.5), 0 10px 40px rgba(236,211,156,.25), 0 0 60px rgba(234,182,214,.18); }
+  .tk img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; background: var(--deep); }
+  .tk::after { content: ""; position: absolute; inset: 5px; border-radius: 8px; pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.28) 48%, transparent 60%); background-size: 250% 100%; background-position: 120% 0; }
+  @media (prefers-reduced-motion: no-preference) { .tk::after { animation: glans 7s ease-in-out infinite; } }
+  @keyframes glans { 0%, 60% { background-position: 120% 0; } 100% { background-position: -60% 0; } }
+  .zegel { width: 138px; height: 138px; border-radius: 50%; position: relative; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), var(--zc) 38%, color-mix(in srgb, var(--zc) 45%, #0f0820) 100%);
+    box-shadow: 0 0 0 4px rgba(236,211,156,.55), 0 0 0 5px rgba(15,8,32,.8), 0 0 0 7px var(--gold-deep), 0 0 50px color-mix(in srgb, var(--zc) 60%, transparent); }
+  .zegel .kin { font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: #fff; text-shadow: 0 0 14px rgba(15,8,32,.7); }
+  .zegel .kl { position: absolute; top: 28px; font-size: .55rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.9); text-shadow: 0 0 8px rgba(15,8,32,.8); }
+  .maya { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 14px 0 2px; }
+  .maya .dots { display: flex; gap: 6px; height: 9px; }
+  .maya .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+  .maya .bar { width: 52px; height: 6px; border-radius: 3px; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+  footer .knoppen { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
+  footer .ververs { background: linear-gradient(135deg, var(--gold), var(--rose)); color: var(--deep); border: 0; border-radius: 999px; padding: 10px 22px; font: inherit; font-weight: 700; letter-spacing: .06em; cursor: pointer; box-shadow: 0 0 22px rgba(236,211,156,.35); }
+  @media (max-width: 640px) {
+    .orakel { gap: 10px; }
+    .ork { padding: 16px 10px; }
+    .ork h3 { font-size: 1.2rem; }
+    .ork p { font-size: .82rem; }
+    .ork .vraag { font-size: .95rem; }
+    .zegel { width: 112px; height: 112px; }
+    .zegel .kin { font-size: 2.1rem; } .zegel .kl { top: 22px; }
+  }
+
   footer { text-align: center; padding: 30px 16px 50px; color: var(--muted); font-size: .8rem; position: relative; z-index: 1; }
   footer .fase { font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--lav); margin: 0 0 12px; }
   footer .lockbtn { background: none; border: 0; color: var(--lav); text-decoration: underline; cursor: pointer; font: inherit; }
@@ -831,11 +875,121 @@
       s.append(g); wrap.append(s);
     }
 
+    /* orakel: tarotkaart van de dag + dreamspell */
+    {
+      const s = el('section');
+      s.append(head('Orakel van vandaag', 'Tarot en Dreamspell'));
+      const g = el('div', 'orakel');
+      const vandaagIso = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+
+      // tarot
+      const TAROT = [
+        ['00_Fool', 'De Dwaas', 'Een nieuw begin. Stap met open hart het onbekende in, ook als je nog niet weet waar het pad heen gaat.', 'Waar mag ik vandaag gewoon springen?'],
+        ['01_Magician', 'De Magiër', 'Alles wat je nodig hebt ligt al op tafel. Jij bent het kanaal: wat je wilt, kun je vandaag in gang zetten.', 'Wat zet ik vandaag in beweging?'],
+        ['02_High_Priestess', 'De Hogepriesteres', 'Stil weten. Het antwoord komt niet uit doen, maar uit luisteren naar wat je diep vanbinnen al voelt.', 'Wat weet ik eigenlijk al?'],
+        ['03_Empress', 'De Keizerin', 'Overvloed, zachtheid en groei. Zorg goed voor jezelf, dan bloeit wat je aandacht geeft vanzelf.', 'Hoe kan ik vandaag mild voor mezelf zijn?'],
+        ['04_Emperor', 'De Keizer', 'Structuur en leiderschap. Bouw een stevige basis en neem de regie over je eigen koninkrijk.', 'Waar mag ik vandaag de leiding nemen?'],
+        ['05_Hierophant', 'De Hogepriester', 'Wijsheid die doorgegeven wordt. Leer van een leraar of traditie, of deel zelf wat jij weet.', 'Wat wil ik vandaag doorgeven?'],
+        ['06_Lovers', 'De Geliefden', 'Een keuze vanuit het hart. Verbinding met de ander begint bij trouw zijn aan wat jij waardeert.', 'Welke keuze voelt als liefde?'],
+        ['07_Chariot', 'De Zegewagen', 'Wilskracht en richting. Houd de teugels in handen en ga vol vertrouwen op je doel af.', 'Waar ga ik vandaag voor?'],
+        ['08_Strength', 'Kracht', 'Zachte kracht. Niet duwen of forceren, maar met liefde en geduld temmen wat wild in je is.', 'Waar mag zachtheid mijn kracht zijn?'],
+        ['09_Hermit', 'De Kluizenaar', 'Naar binnen keren. Je eigen lamp wijst de weg, ook als het even stil en alleen voelt.', 'Wat hoor ik als het stil wordt?'],
+        ['10_Wheel_of_Fortune', 'Het Rad van Fortuin', 'Alles beweegt. Een nieuwe cyclus draait aan, vertrouw op het ritme van het leven.', 'Wat wil er vandaag gaan draaien?'],
+        ['11_Justice', 'Gerechtigheid', 'Eerlijkheid en balans. Wat je zaait, oogst je. Kijk helder naar oorzaak en gevolg.', 'Wat is hier eerlijk, ook naar mezelf?'],
+        ['12_Hanged_Man', 'De Gehangene', 'Overgave. Even niks doen en het van een andere kant bekijken brengt verrassend inzicht.', 'Wat zie ik als ik het omdraai?'],
+        ['13_Death', 'De Dood', 'Transformatie. Iets mag eindigen zodat er ruimte komt voor wat nieuw en levend is.', 'Wat mag ik loslaten?'],
+        ['14_Temperance', 'Gematigdheid', 'Mengen en balanceren. Geduldig samenvoegen wat bij elkaar hoort, in je eigen tempo.', 'Waar mag ik vandaag de middenweg kiezen?'],
+        ['15_Devil', 'De Duivel', 'Kijk naar wat je vasthoudt. De kettingen zitten losser dan je denkt, je kunt ze zelf afdoen.', 'Waar houd ik mezelf klein?'],
+        ['16_Tower', 'De Toren', 'Een plotselinge doorbraak. Wat niet op een stevig fundament stond, mag vallen. Daarna komt er licht.', 'Welke waarheid mag eruit?'],
+        ['17_Star', 'De Ster', 'Hoop en heling. Je bent op de goede weg, laat je opnieuw vullen en schenk het door.', 'Waar mag ik op vertrouwen?'],
+        ['18_Moon', 'De Maan', 'Dromen, intuïtie en wat nog onduidelijk is. Niet alles hoeft vandaag helder te zijn.', 'Wat vertelt mijn gevoel me?'],
+        ['19_Sun', 'De Zon', 'Vreugde, succes en levenslust. Laat je zien zoals je bent, je straalt vandaag.', 'Waar mag ik vandaag stralen?'],
+        ['20_Judgement', 'Het Oordeel', 'Een roep om wakker te worden. Je hoort je eigen roeping helder, tijd om op te staan.', 'Waartoe word ik geroepen?'],
+        ['21_World', 'De Wereld', 'Voltooiing en heelheid. Een cirkel is rond, vier wat je bereikt hebt.', 'Wat mag ik vandaag vieren?']
+      ];
+      const tKey = 'wd_tarot_' + vandaagIso;
+      let ti = null;
+      try { const v = localStorage.getItem(tKey); if (v !== null) ti = +v; } catch (e) {}
+      if (ti === null || !(ti >= 0 && ti < 22)) { let h = 7; for (const ch of vandaagIso) h = (h * 31 + ch.charCodeAt(0)) >>> 0; ti = h % 22; }
+      const tc = el('div', 'ork');
+      const tekenTarot = () => {
+        const [file, naam, boodschap, vraag] = TAROT[ti];
+        tc.textContent = '';
+        tc.append(el('p', 's', 'Tarotkaart van de dag'));
+        const fr = el('div', 'tk'); const img = new Image();
+        img.alt = naam; img.loading = 'lazy'; fr.dataset.naam = '✦ ' + naam + ' ✦';
+        img.addEventListener('error', () => { fr.classList.add('leeg'); img.remove(); }); img.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_' + file + '.jpg?width=340';
+        fr.append(img);
+        tc.append(fr, el('h3', null, naam), el('p', null, boodschap), el('p', 'vraag', vraag));
+        const b = el('button', 'mini', 'Trek zelf een kaart');
+        b.addEventListener('click', () => {
+          let n = ti; while (n === ti) n = Math.floor(Math.random() * 22);
+          ti = n; try { localStorage.setItem(tKey, String(n)); } catch (e) {}
+          tekenTarot();
+        });
+        tc.append(b);
+      };
+      tekenTarot();
+
+      // dreamspell
+      const ZEGELS = [
+        ['Rode Draak', 'geboorte, voeden, vertrouwen', '#e0445a'], ['Witte Wind', 'adem, geest, communicatie', '#f3eefb'],
+        ['Blauwe Nacht', 'overvloed, dromen, intuïtie', '#4d6be0'], ['Geel Zaad', 'bloei, intentie, bewustzijn', '#f2c94c'],
+        ['Rode Slang', 'levenskracht, instinct, je lijf', '#e0445a'], ['Witte Wereldoverbrugger', 'loslaten, verbinden, kansen', '#f3eefb'],
+        ['Blauwe Hand', 'volbrengen, helen, weten', '#4d6be0'], ['Gele Ster', 'schoonheid, kunst, elegantie', '#f2c94c'],
+        ['Rode Maan', 'stromen, zuiveren, gevoel', '#e0445a'], ['Witte Hond', 'hart, liefde, loyaliteit', '#f3eefb'],
+        ['Blauwe Aap', 'magie, spel, lichtheid', '#4d6be0'], ['Gele Mens', 'vrije wil, wijsheid, keuze', '#f2c94c'],
+        ['Rode Hemelwandelaar', 'ruimte, verkennen, wakker zijn', '#e0445a'], ['Witte Tovenaar', 'tijdloosheid, ontvangen, betovering', '#f3eefb'],
+        ['Blauwe Adelaar', 'visie, overzicht, creëren', '#4d6be0'], ['Gele Krijger', 'moed, vragen stellen, onbevreesdheid', '#f2c94c'],
+        ['Rode Aarde', 'synchroniciteit, richting, aarden', '#e0445a'], ['Witte Spiegel', 'reflectie, waarheid, helderheid', '#f3eefb'],
+        ['Blauwe Storm', 'transformatie, vernieuwing, energie', '#4d6be0'], ['Gele Zon', 'licht, levensvreugde, heelheid', '#f2c94c']
+      ];
+      const TONEN = [
+        ['Magnetisch', 'Wat is mijn doel?', 'Magnetische', 'doel en aantrekkingskracht'], ['Lunair', 'Wat is mijn uitdaging?', 'Lunaire', 'uitdaging en tegenpolen'], ['Elektrisch', 'Hoe kan ik het beste dienen?', 'Elektrische', 'dienen en in gang zetten'],
+        ['Zelfbestaand', 'Welke vorm geef ik eraan?', 'Zelfbestaande', 'vorm en structuur'], ['Boventoon', 'Hoe geef ik mezelf kracht?', 'Boventoon', 'uitstraling en eigen kracht'], ['Ritmisch', 'Hoe breng ik balans?', 'Ritmische', 'balans en ordenen'],
+        ['Resonant', 'Hoe stem ik me af?', 'Resonante', 'afstemmen en kanaliseren'], ['Galactisch', 'Leef ik wat ik geloof?', 'Galactische', 'integriteit en harmonie'], ['Solair', 'Hoe breng ik het tot uitvoering?', 'Solaire', 'intentie en uitvoeren'],
+        ['Planetair', 'Hoe maak ik het zichtbaar?', 'Planetaire', 'zichtbaar maken en verfijnen'], ['Spectraal', 'Wat mag ik loslaten?', 'Spectrale', 'bevrijden en oplossen'], ['Kristal', 'Met wie werk ik samen?', 'Kristallen', 'samenwerken en toewijding'],
+        ['Kosmisch', 'Hoe verruim ik mijn vreugde?', 'Kosmische', 'aanwezigheid en volharden']
+      ];
+      const dag = (iso) => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+      const ank = dag('2012-12-21'), nu = dag(vandaagIso);
+      let n = nu - ank;
+      const jaarNu = +vandaagIso.slice(0, 4);
+      for (let y = 2013; y <= jaarNu; y++) {
+        if ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) { const sk = dag(y + '-02-29'); if (sk <= nu) n -= 1; }
+      }
+      const kin = (((206 + n) % 260) + 260) % 260 + 1;
+      const toon = ((kin - 1) % 13) + 1, zi = (kin - 1) % 20;
+      const [zn, zw, zc] = ZEGELS[zi];
+      const [tn, tv, tb, tk] = TONEN[toon - 1];
+      const dc = el('div', 'ork');
+      dc.append(el('p', 's', 'Dreamspell'));
+      const zg = el('div', 'zegel'); zg.style.setProperty('--zc', zc);
+      zg.append(el('span', 'kl', 'Kin'), el('span', 'kin', String(kin)));
+      dc.append(zg);
+      const maya = el('div', 'maya'); const dots = el('div', 'dots');
+      for (let i = 0; i < toon % 5; i++) dots.append(el('i'));
+      maya.append(dots); for (let i = 0; i < Math.floor(toon / 5); i++) maya.append(el('div', 'bar'));
+      dc.append(maya);
+      const deel = zn.split(' '); const kleur = deel[0], dier = deel.slice(1).join(' ');
+      const bv = (zi === 3 && tb.endsWith('e') && tb !== 'Boventoon') ? tb.slice(0, -1) : tb;
+      dc.append(el('h3', null, kleur + ' ' + bv + ' ' + dier));
+      dc.append(el('p', 'sub', 'Toon ' + toon + ' · ' + tn));
+      dc.append(el('p', null, 'Zegel: ' + zw + '.'));
+      dc.append(el('p', null, 'Toon: ' + tk + '.'));
+      dc.append(el('p', 'vraag', tv));
+      g.append(tc, dc);
+      s.append(g); wrap.append(s);
+    }
+
     const f = el('footer');
     if (W.fase) f.append(el('p', 'fase', W.fase));
+    const vb = el('button', 'ververs', '↻ Ververs');
+    vb.addEventListener('click', () => { location.href = location.pathname + '?v=' + Date.now(); });
     const lb = el('button', 'lockbtn', 'Vergrendel op dit apparaat');
     lb.addEventListener('click', () => { store.del(); location.reload(); });
-    f.append(lb);
+    const kn = el('div', 'knoppen'); kn.append(vb, lb);
+    f.append(kn);
     app.append(f);
     window.scrollTo(0, 0);
   }
