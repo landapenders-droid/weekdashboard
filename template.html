@@ -129,13 +129,37 @@
     filter: drop-shadow(0 0 18px var(--c2)); }
   .mood .halo { position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c2) 40%, transparent), transparent 70%); }
   .mood .rays { position: absolute; inset: -6%; opacity: .5; }
-  .mood .in { position: relative; text-align: center; }
+  /* jaren 90 moodring: glanzende steen in een gouden band, met roze en oranje gloed */
+  .mood .band { position: absolute; inset: 6%; border-radius: 50%;
+    background: conic-gradient(from 200deg, #fff3cf, #c99a3e, #fbe3a2, #8a6420, #f6dc9a, #b5862f, #fff3cf);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.25) inset, 0 4px 18px rgba(0,0,0,.45), 0 0 34px rgba(255,95,162,.35); }
+  .mood .stone { position: absolute; inset: 9.5%; border-radius: 50%; overflow: hidden;
+    background: conic-gradient(from var(--sw, 0deg) at 42% 58%, #ff4f9a, #ff8a3c, #ffc85a, #ff6fb5, #b24bff, #3fb7c9, #ff4f9a);
+    box-shadow: inset 0 0 0 2px rgba(60,20,10,.35), inset 0 -18px 40px rgba(255,130,40,.45), inset 0 14px 40px rgba(40,0,60,.55), inset 0 0 60px rgba(20,0,30,.55); }
+  .mood .stone::before { content: ""; position: absolute; inset: -20%; filter: blur(14px); opacity: .85; mix-blend-mode: screen;
+    background: radial-gradient(circle at 30% 35%, rgba(255,95,162,.9), transparent 38%), radial-gradient(circle at 70% 65%, rgba(255,154,60,.85), transparent 40%), radial-gradient(circle at 60% 25%, rgba(178,75,255,.6), transparent 35%); }
+  .mood .stone::after { content: ""; position: absolute; left: 14%; top: 8%; width: 52%; height: 34%; border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.75), rgba(255,255,255,.18) 45%, transparent 70%); transform: rotate(-18deg); }
+  .mood .in { position: relative; text-align: center; z-index: 1; }
+  .mood .in .lab { color: rgba(255,248,240,.85); text-shadow: 0 1px 6px rgba(40,0,30,.7); }
+  .mood .in .word { text-shadow: 0 2px 14px rgba(50,0,40,.75), 0 0 26px rgba(255,120,80,.6) !important; }
+  .cyc-knop { display: inline-block; margin: 10px auto 0; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(236,211,156,.5);
+    background: linear-gradient(160deg, rgba(196,90,156,.25), rgba(232,138,90,.15)); color: #fbeedd; font: inherit; font-size: .8rem; cursor: pointer; min-height: 40px; }
+  .cyc-knop.opval { border-color: #ff8ac0; box-shadow: 0 0 18px rgba(255,95,162,.55); }
+  .cyc-ander { display: block; margin: 6px auto 0; background: none; border: 0; color: var(--muted); font: inherit; font-size: .72rem; text-decoration: underline; cursor: pointer; }
+  .cyc-datum { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 8px; }
+  .cyc-datum[hidden] { display: none; }
+  .cyc-datum input { font: inherit; font-size: 16px; background: rgba(255,255,255,.08); color: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
+  .cap .e { font-size: .74rem; letter-spacing: .06em; color: var(--gold); margin: 5px 0 0; font-style: italic; }
   .mood .lab { letter-spacing: .4em; text-transform: uppercase; font-size: .64rem; color: var(--muted); margin: 0 0 4px; }
   .mood .word { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(2.4rem, 11vw, 3.6rem); line-height: 1; margin: 0; color: #fff; text-shadow: 0 0 22px var(--c2); }
   @media (prefers-reduced-motion: no-preference) {
     @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
     .mood .ring { animation: turn 12s linear infinite; }
     .mood .halo { animation: breathe 6s ease-in-out infinite; }
+    @property --sw { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+    .mood .stone { animation: swirl 24s linear infinite; }
+    @keyframes swirl { to { --sw: 360deg; } }
     .mood .rays { animation: spin 90s linear infinite; }
     @keyframes turn { to { --a: 360deg; } }
     @keyframes breathe { 0%,100% { opacity: .6; scale: .92; } 50% { opacity: 1; scale: 1.04; } }
@@ -480,7 +504,9 @@
     const naarVol = ((SYN / 2 - f.age) % SYN + SYN) % SYN, naarNieuw = SYN - f.age;
     const volgende = naarVol < naarNieuw ? 'Volle maan over ' + tot(naarVol) + (tot(naarVol) === 1 ? ' dag' : ' dagen') : 'Nieuwe maan over ' + tot(naarNieuw) + (tot(naarNieuw) === 1 ? ' dag' : ' dagen');
     col.append(box);
-    const cap = el('div', 'cap'); cap.append(el('p', 't', maanNaam(f)), el('p', 's', Math.round(f.k * 100) + '% verlicht. ' + volgende + '.'));
+    const MAAN_E = { 'Nieuwe maan': 'Intenties zetten', 'Wassende sikkel': 'Zaadjes planten', 'Eerste kwartier': 'Doorzetten, actie', 'Wassende maan': 'Verfijnen, bijsturen',
+      'Volle maan': 'Vieren, oogsten, zichtbaar', 'Afnemende maan': 'Delen, dankbaarheid', 'Laatste kwartier': 'Loslaten, opruimen', 'Afnemende sikkel': 'Rusten, terugtrekken' };
+    const cap = el('div', 'cap'); cap.append(el('p', 't', maanNaam(f)), el('p', 's', Math.round(f.k * 100) + '% verlicht. ' + volgende + '.'), el('p', 'e', 'Energie: ' + (MAAN_E[maanNaam(f)] || '').toLowerCase()));
     col.append(cap);
     const laad = (src) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.src = src; });
     Promise.all([laad(MAAN_A), laad(MAAN_H)]).then(([ia, ih]) => {
@@ -519,16 +545,18 @@
   function cyclus(C) {
     if (!C || !C.start) return null;
     const dag0 = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-    const start = dag0(C.start);
+    let start = dag0(C.start);
     const L = C.volgende ? Math.round((dag0(C.volgende) - start) / 86400000) : (C.lengte || 28);
+    let eigen = null; try { eigen = localStorage.getItem('wd_cyc_start'); } catch (e) {}
+    if (eigen && dag0(eigen) > start) start = dag0(eigen);
     const t = new Date(); t.setHours(0, 0, 0, 0);
     let n = Math.round((t - start) / 86400000);
     if (n < 0) return null;
-    const schat = n >= L; n = n % L;
+    const schat = n >= L;   /* niet bevestigd: gewoon doortellen, nooit vanzelf terug naar dag 1 */
     const dag = n + 1, ov = L - 14;
     const grenzen = [5, ov - 2, ov + 1, L];
     const i = dag <= 5 ? 0 : dag < ov - 1 ? 1 : dag <= ov + 1 ? 2 : 3;
-    return { dag, L, i, grenzen, schat, nog: L - n };
+    return { dag, L, i: schat ? 3 : i, grenzen, schat, nog: L - n };
   }
   function cyclusKaart(C) {
     const r = cyclus(C); if (!r) return null;
@@ -547,7 +575,7 @@
       const [x, y] = pt(d, 90), c = SEIZOEN[seizoen(d)].c;
       kralen += '<circle class="kraal" style="animation-delay:' + (d * .15).toFixed(2) + 's" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (d < r.dag ? 2.6 : 2) + '" fill="' + c + '" opacity="' + (d < r.dag ? .95 : .35) + '"/>';
     }
-    const [nx, ny] = pt(r.dag, 90);
+    const [nx, ny] = pt(Math.min(r.dag, r.L), 90);
     const nu = '<circle class="nu" cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="9" fill="' + s.c + '" opacity=".5" filter="url(#cg)"/><circle cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="5" fill="#fff"/>';
     box.innerHTML = '<svg class="lagen" viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="cg" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
       '<radialGradient id="cgl"><stop offset="0" stop-color="' + s.c + '" stop-opacity=".28"/><stop offset="1" stop-color="' + s.c + '" stop-opacity="0"/></radialGradient></defs>' +
@@ -555,11 +583,24 @@
       '<g class="draai-terug"><circle cx="100" cy="100" r="99" fill="none" stroke="rgba(236,211,156,.35)" stroke-width=".6" stroke-dasharray="1 5"/></g>' +
       bogen + kralen + nu + '</svg>';
     const inn = el('div', 'in');
-    inn.append(el('p', 'lab', 'Jouw cyclus'), el('p', 'w', s.n), el('p', 'd', 'Dag ' + r.dag + (r.schat ? '?' : '') + ' · ' + s.f));
+    inn.append(el('p', 'lab', 'Jouw cyclus'), el('p', 'w', s.n), el('p', 'd', 'Dag ' + r.dag + ' · ' + s.f));
     box.append(inn);
     col.append(box);
     const cap = el('div', 'cap');
-    cap.append(el('p', 't', r.i === 0 ? 'Je bent ongesteld' : 'Over ' + r.nog + (r.nog === 1 ? ' dag' : ' dagen') + ' ongesteld'), el('p', 's', s.tip));
+    const titel = r.i === 0 ? 'Je bent ongesteld' : r.nog <= 0 ? 'Je menstruatie kan elk moment komen' : 'Over ' + r.nog + (r.nog === 1 ? ' dag' : ' dagen') + ' ongesteld';
+    cap.append(el('p', 't', titel), el('p', 'e', 'Energie: ' + s.tip.replace(/\.$/, '').toLowerCase()));
+    const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const zet = (v) => { try { localStorage.setItem('wd_cyc_start', v); } catch (e) {} location.reload(); };
+    const knop = el('button', 'cyc-knop' + (r.nog <= 2 && r.i !== 0 ? ' opval' : ''), 'Ik ben ongesteld geworden');
+    knop.type = 'button'; knop.addEventListener('click', () => zet(iso(new Date())));
+    const ander = el('button', 'cyc-ander', 'Andere datum kiezen'); ander.type = 'button';
+    const rij = el('div', 'cyc-datum'); rij.hidden = true;
+    const inp = document.createElement('input'); inp.type = 'date'; inp.max = iso(new Date());
+    const ok = el('button', 'cyc-knop', 'Opslaan'); ok.type = 'button'; ok.style.marginTop = '0';
+    ok.addEventListener('click', () => { if (inp.value) zet(inp.value); });
+    rij.append(inp, ok);
+    ander.addEventListener('click', () => { rij.hidden = !rij.hidden; });
+    cap.append(knop, ander, rij);
     col.append(cap);
     return col;
   }
@@ -587,11 +628,11 @@
     hero.append(orn());
     const woord = (isVandaag(D) && nuTekst(D.energie)) || (D.energie && (D.energie.ochtend || D.energie)) || '';
     if (woord && typeof woord === 'string') {
-      const [c1, c2, c3] = ringKleur(woord);
+      const [c1, c2, c3] = ['#ff5fa2', '#ff9a3c', '#e85fd0'];
       const m = el('div', 'mood'); m.style.setProperty('--c1', c1); m.style.setProperty('--c2', c2); m.style.setProperty('--c3', c3);
       const rays = el('div', 'rays');
       rays.innerHTML = '<svg viewBox="0 0 200 200" aria-hidden="true">' + Array.from({ length: 8 }, (_, i) => '<g transform="rotate(' + (i * 45) + ' 100 100)"><path d="M100 2 L102 10 L100 18 L98 10Z" fill="' + c3 + '"/><circle cx="100" cy="24" r="1.2" fill="#fff"/></g>').join('') + '</svg>';
-      m.append(el('div', 'halo'), el('div', 'ring'), rays);
+      m.append(el('div', 'halo'), el('div', 'ring'), rays, el('div', 'band'), el('div', 'stone'));
       const inn = el('div', 'in'); inn.append(el('p', 'lab', 'Jouw energie'), el('p', 'word', woord));
       m.append(inn); var moodEl = m;
     }
