@@ -545,10 +545,16 @@
   function cyclus(C) {
     if (!C || !C.start) return null;
     const dag0 = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-    let start = dag0(C.start);
-    const L = C.volgende ? Math.round((dag0(C.volgende) - start) / 86400000) : (C.lengte || 28);
-    let eigen = null; try { eigen = localStorage.getItem('wd_cyc_start'); } catch (e) {}
-    if (eigen && dag0(eigen) > start) start = dag0(eigen);
+    /* alle bekende startdagen: uit de data (start + geschiedenis) en wat op dit apparaat is aangetikt */
+    let lokaal = []; try { lokaal = JSON.parse(localStorage.getItem('wd_cyc_hist') || '[]'); const e = localStorage.getItem('wd_cyc_start'); if (e) lokaal.push(e); } catch (e) {}
+    const starts = [...new Set([C.start, ...(C.geschiedenis || []), ...lokaal].filter(Boolean))].sort();
+    let start = dag0(starts[starts.length - 1]);
+    /* gemiddelde cycluslengte uit de laatste (max 6) cycli; rare uitschieters tellen niet mee */
+    const lengtes = [];
+    for (let j = 1; j < starts.length; j++) { const d = Math.round((dag0(starts[j]) - dag0(starts[j - 1])) / 86400000); if (d >= 18 && d <= 45) lengtes.push(d); }
+    const laatste = lengtes.slice(-6);
+    const basis = C.volgende ? Math.round((dag0(C.volgende) - dag0(C.start)) / 86400000) : (C.lengte || 28);
+    const L = laatste.length ? Math.round(laatste.reduce((a, b) => a + b, 0) / laatste.length) : basis;
     const t = new Date(); t.setHours(0, 0, 0, 0);
     let n = Math.round((t - start) / 86400000);
     if (n < 0) return null;
@@ -556,7 +562,8 @@
     const dag = n + 1, ov = L - 14;
     const grenzen = [5, ov - 2, ov + 1, L];
     const i = dag <= 5 ? 0 : dag < ov - 1 ? 1 : dag <= ov + 1 ? 2 : 3;
-    return { dag, L, i: schat ? 3 : i, grenzen, schat, nog: L - n };
+    const verwacht = new Date(start.getTime() + L * 86400000);
+    return { dag, L, i: schat ? 3 : i, grenzen, schat, nog: L - n, gemeten: laatste.length, verwacht };
   }
   function cyclusKaart(C) {
     const r = cyclus(C); if (!r) return null;
@@ -588,9 +595,11 @@
     col.append(box);
     const cap = el('div', 'cap');
     const titel = r.i === 0 ? 'Je bent ongesteld' : r.nog <= 0 ? 'Je menstruatie kan elk moment komen' : 'Over ' + r.nog + (r.nog === 1 ? ' dag' : ' dagen') + ' ongesteld';
-    cap.append(el('p', 't', titel), el('p', 'e', 'Energie: ' + s.tip.replace(/\.$/, '').toLowerCase()));
+    const vw = r.verwacht.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' });
+    const basisTekst = r.gemeten ? 'Gemiddeld ' + r.L + ' dagen (' + r.gemeten + (r.gemeten === 1 ? ' cyclus' : ' cycli') + ' gemeten).' : 'Cyclus van ' + r.L + ' dagen. Hoe vaker je tikt, hoe beter de voorspelling.';
+    cap.append(el('p', 't', titel), el('p', 's', basisTekst + (r.nog > 0 ? ' Volgende rond ' + vw + '.' : '')), el('p', 'e', 'Energie: ' + s.tip.replace(/\.$/, '').toLowerCase()));
     const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    const zet = (v) => { try { localStorage.setItem('wd_cyc_start', v); } catch (e) {} location.reload(); };
+    const zet = (v) => { try { const h = JSON.parse(localStorage.getItem('wd_cyc_hist') || '[]'); if (!h.includes(v)) h.push(v); localStorage.setItem('wd_cyc_hist', JSON.stringify(h)); localStorage.setItem('wd_cyc_start', v); } catch (e) {} location.reload(); };
     const knop = el('button', 'cyc-knop' + (r.nog <= 2 && r.i !== 0 ? ' opval' : ''), 'Ik ben ongesteld geworden');
     knop.type = 'button'; knop.addEventListener('click', () => zet(iso(new Date())));
     const ander = el('button', 'cyc-ander', 'Andere datum kiezen'); ander.type = 'button';
