@@ -884,33 +884,89 @@
 
       // tarot
       const TAROT = [
-        ['00_Fool', 'De Dwaas', 'Een nieuw begin. Stap met open hart het onbekende in, ook als je nog niet weet waar het pad heen gaat.', 'Waar mag ik vandaag gewoon springen?'],
-        ['01_Magician', 'De Magiër', 'Alles wat je nodig hebt ligt al op tafel. Jij bent het kanaal: wat je wilt, kun je vandaag in gang zetten.', 'Wat zet ik vandaag in beweging?'],
-        ['02_High_Priestess', 'De Hogepriesteres', 'Stil weten. Het antwoord komt niet uit doen, maar uit luisteren naar wat je diep vanbinnen al voelt.', 'Wat weet ik eigenlijk al?'],
-        ['03_Empress', 'De Keizerin', 'Overvloed, zachtheid en groei. Zorg goed voor jezelf, dan bloeit wat je aandacht geeft vanzelf.', 'Hoe kan ik vandaag mild voor mezelf zijn?'],
-        ['04_Emperor', 'De Keizer', 'Structuur en leiderschap. Bouw een stevige basis en neem de regie over je eigen koninkrijk.', 'Waar mag ik vandaag de leiding nemen?'],
-        ['05_Hierophant', 'De Hogepriester', 'Wijsheid die doorgegeven wordt. Leer van een leraar of traditie, of deel zelf wat jij weet.', 'Wat wil ik vandaag doorgeven?'],
-        ['06_Lovers', 'De Geliefden', 'Een keuze vanuit het hart. Verbinding met de ander begint bij trouw zijn aan wat jij waardeert.', 'Welke keuze voelt als liefde?'],
-        ['07_Chariot', 'De Zegewagen', 'Wilskracht en richting. Houd de teugels in handen en ga vol vertrouwen op je doel af.', 'Waar ga ik vandaag voor?'],
-        ['08_Strength', 'Kracht', 'Zachte kracht. Niet duwen of forceren, maar met liefde en geduld temmen wat wild in je is.', 'Waar mag zachtheid mijn kracht zijn?'],
-        ['09_Hermit', 'De Kluizenaar', 'Naar binnen keren. Je eigen lamp wijst de weg, ook als het even stil en alleen voelt.', 'Wat hoor ik als het stil wordt?'],
-        ['10_Wheel_of_Fortune', 'Het Rad van Fortuin', 'Alles beweegt. Een nieuwe cyclus draait aan, vertrouw op het ritme van het leven.', 'Wat wil er vandaag gaan draaien?'],
-        ['11_Justice', 'Gerechtigheid', 'Eerlijkheid en balans. Wat je zaait, oogst je. Kijk helder naar oorzaak en gevolg.', 'Wat is hier eerlijk, ook naar mezelf?'],
-        ['12_Hanged_Man', 'De Gehangene', 'Overgave. Even niks doen en het van een andere kant bekijken brengt verrassend inzicht.', 'Wat zie ik als ik het omdraai?'],
-        ['13_Death', 'De Dood', 'Transformatie. Iets mag eindigen zodat er ruimte komt voor wat nieuw en levend is.', 'Wat mag ik loslaten?'],
-        ['14_Temperance', 'Gematigdheid', 'Mengen en balanceren. Geduldig samenvoegen wat bij elkaar hoort, in je eigen tempo.', 'Waar mag ik vandaag de middenweg kiezen?'],
-        ['15_Devil', 'De Duivel', 'Kijk naar wat je vasthoudt. De kettingen zitten losser dan je denkt, je kunt ze zelf afdoen.', 'Waar houd ik mezelf klein?'],
-        ['16_Tower', 'De Toren', 'Een plotselinge doorbraak. Wat niet op een stevig fundament stond, mag vallen. Daarna komt er licht.', 'Welke waarheid mag eruit?'],
-        ['17_Star', 'De Ster', 'Hoop en heling. Je bent op de goede weg, laat je opnieuw vullen en schenk het door.', 'Waar mag ik op vertrouwen?'],
-        ['18_Moon', 'De Maan', 'Dromen, intuïtie en wat nog onduidelijk is. Niet alles hoeft vandaag helder te zijn.', 'Wat vertelt mijn gevoel me?'],
-        ['19_Sun', 'De Zon', 'Vreugde, succes en levenslust. Laat je zien zoals je bent, je straalt vandaag.', 'Waar mag ik vandaag stralen?'],
-        ['20_Judgement', 'Het Oordeel', 'Een roep om wakker te worden. Je hoort je eigen roeping helder, tijd om op te staan.', 'Waartoe word ik geroepen?'],
-        ['21_World', 'De Wereld', 'Voltooiing en heelheid. Een cirkel is rond, vier wat je bereikt hebt.', 'Wat mag ik vandaag vieren?']
+        ['RWS_Tarot_00_Fool', 'De Dwaas', 'Een nieuw begin. Stap met open hart het onbekende in, ook als je nog niet weet waar het pad heen gaat.', 'Waar mag ik vandaag gewoon springen?'],
+        ['RWS_Tarot_01_Magician', 'De Magiër', 'Alles wat je nodig hebt ligt al op tafel. Jij bent het kanaal: wat je wilt, kun je vandaag in gang zetten.', 'Wat zet ik vandaag in beweging?'],
+        ['RWS_Tarot_02_High_Priestess', 'De Hogepriesteres', 'Stil weten. Het antwoord komt niet uit doen, maar uit luisteren naar wat je diep vanbinnen al voelt.', 'Wat weet ik eigenlijk al?'],
+        ['RWS_Tarot_03_Empress', 'De Keizerin', 'Overvloed, zachtheid en groei. Zorg goed voor jezelf, dan bloeit wat je aandacht geeft vanzelf.', 'Hoe kan ik vandaag mild voor mezelf zijn?'],
+        ['RWS_Tarot_04_Emperor', 'De Keizer', 'Structuur en leiderschap. Bouw een stevige basis en neem de regie over je eigen koninkrijk.', 'Waar mag ik vandaag de leiding nemen?'],
+        ['RWS_Tarot_05_Hierophant', 'De Hogepriester', 'Wijsheid die doorgegeven wordt. Leer van een leraar of traditie, of deel zelf wat jij weet.', 'Wat wil ik vandaag doorgeven?'],
+        ['RWS_Tarot_06_Lovers', 'De Geliefden', 'Een keuze vanuit het hart. Verbinding met de ander begint bij trouw zijn aan wat jij waardeert.', 'Welke keuze voelt als liefde?'],
+        ['RWS_Tarot_07_Chariot', 'De Zegewagen', 'Wilskracht en richting. Houd de teugels in handen en ga vol vertrouwen op je doel af.', 'Waar ga ik vandaag voor?'],
+        ['RWS_Tarot_08_Strength', 'Kracht', 'Zachte kracht. Niet duwen of forceren, maar met liefde en geduld temmen wat wild in je is.', 'Waar mag zachtheid mijn kracht zijn?'],
+        ['RWS_Tarot_09_Hermit', 'De Kluizenaar', 'Naar binnen keren. Je eigen lamp wijst de weg, ook als het even stil en alleen voelt.', 'Wat hoor ik als het stil wordt?'],
+        ['RWS_Tarot_10_Wheel_of_Fortune', 'Het Rad van Fortuin', 'Alles beweegt. Een nieuwe cyclus draait aan, vertrouw op het ritme van het leven.', 'Wat wil er vandaag gaan draaien?'],
+        ['RWS_Tarot_11_Justice', 'Gerechtigheid', 'Eerlijkheid en balans. Wat je zaait, oogst je. Kijk helder naar oorzaak en gevolg.', 'Wat is hier eerlijk, ook naar mezelf?'],
+        ['RWS_Tarot_12_Hanged_Man', 'De Gehangene', 'Overgave. Even niks doen en het van een andere kant bekijken brengt verrassend inzicht.', 'Wat zie ik als ik het omdraai?'],
+        ['RWS_Tarot_13_Death', 'De Dood', 'Transformatie. Iets mag eindigen zodat er ruimte komt voor wat nieuw en levend is.', 'Wat mag ik loslaten?'],
+        ['RWS_Tarot_14_Temperance', 'Gematigdheid', 'Mengen en balanceren. Geduldig samenvoegen wat bij elkaar hoort, in je eigen tempo.', 'Waar mag ik vandaag de middenweg kiezen?'],
+        ['RWS_Tarot_15_Devil', 'De Duivel', 'Kijk naar wat je vasthoudt. De kettingen zitten losser dan je denkt, je kunt ze zelf afdoen.', 'Waar houd ik mezelf klein?'],
+        ['RWS_Tarot_16_Tower', 'De Toren', 'Een plotselinge doorbraak. Wat niet op een stevig fundament stond, mag vallen. Daarna komt er licht.', 'Welke waarheid mag eruit?'],
+        ['RWS_Tarot_17_Star', 'De Ster', 'Hoop en heling. Je bent op de goede weg, laat je opnieuw vullen en schenk het door.', 'Waar mag ik op vertrouwen?'],
+        ['RWS_Tarot_18_Moon', 'De Maan', 'Dromen, intuïtie en wat nog onduidelijk is. Niet alles hoeft vandaag helder te zijn.', 'Wat vertelt mijn gevoel me?'],
+        ['RWS_Tarot_19_Sun', 'De Zon', 'Vreugde, succes en levenslust. Laat je zien zoals je bent, je straalt vandaag.', 'Waar mag ik vandaag stralen?'],
+        ['RWS_Tarot_20_Judgement', 'Het Oordeel', 'Een roep om wakker te worden. Je hoort je eigen roeping helder, tijd om op te staan.', 'Waartoe word ik geroepen?'],
+        ['RWS_Tarot_21_World', 'De Wereld', 'Voltooiing en heelheid. Een cirkel is rond, vier wat je bereikt hebt.', 'Wat mag ik vandaag vieren?'],
+        ['Wands01', 'Aas van Staven', 'Een vonk van nieuw vuur. Een idee of plan wil geboren worden, pak het op zolang het warm is.', 'Welk idee wil ik vandaag aansteken?'],
+        ['Wands02', 'Twee van Staven', 'Je staat met de wereld in je hand en kijkt vooruit. Tijd om te kiezen waar je naartoe wilt.', 'Welke kant kies ik?'],
+        ['Wands03', 'Drie van Staven', 'Je schepen varen al uit. Wat je in gang zette groeit, kijk vol vertrouwen naar de horizon.', 'Waar mag ik op wachten met vertrouwen?'],
+        ['Wands04', 'Vier van Staven', 'Feest en thuiskomen. Vier wat er staat, samen met de mensen die bij je horen.', 'Wat mag ik vandaag vieren?'],
+        ['Wands05', 'Vijf van Staven', 'Veel stemmen en een beetje gedoe. Het hoeft niet perfect, het mag ook spelen en schuren.', 'Waar mag ik minder strijd voeren?'],
+        ['Wands06', 'Zes van Staven', 'Overwinning en erkenning. Je wordt gezien voor wat je doet, neem het compliment aan.', 'Waar mag ik trots op zijn?'],
+        ['Wands07', 'Zeven van Staven', 'Sta voor wat je belangrijk vindt. Je hebt een stevige plek, je hoeft niet te wijken.', 'Waar sta ik voor?'],
+        ['Wands08', 'Acht van Staven', 'Alles komt in beweging. Berichten, kansen en vaart: het gaat nu snel.', 'Wat mag ik vandaag in gang zetten?'],
+        ['Wands09', 'Negen van Staven', 'Je bent moe maar je staat nog. Nog even volhouden, en let goed op je grenzen.', 'Wat heb ik nodig om vol te houden?'],
+        ['Wands10', 'Tien van Staven', 'Je draagt te veel tegelijk. Kijk wat je kunt neerleggen of uit handen geven.', 'Wat mag ik vandaag neerleggen?'],
+        ['Wands11', 'Schildknaap van Staven', 'Nieuwsgierig en vol enthousiasme. Er komt een leuk bericht of een nieuwe passie op je pad.', 'Waar word ik nieuwsgierig van?'],
+        ['Wands12', 'Ridder van Staven', 'Vol vuur op weg. Durf te gaan, maar kijk wel even waar je heen rijdt.', 'Waar wil ik vol voor gaan?'],
+        ['Wands13', 'Koningin van Staven', 'Warm, zelfverzekerd en stralend. Je mag ruimte innemen en anderen aansteken.', 'Hoe laat ik mijn licht zien?'],
+        ['Wands14', 'Koning van Staven', 'Een leider met visie. Je ziet het grote plaatje en mag anderen meenemen.', 'Welke visie wil ik delen?'],
+        ['Cups01', 'Aas van Bekers', 'Je hart stroomt over. Liefde, inspiratie en gevoel mogen vandaag binnenkomen.', 'Waar stroomt mijn hart van over?'],
+        ['Cups02', 'Twee van Bekers', 'Een mooie verbinding. Twee mensen die elkaar zien en elkaar iets geven.', 'Met wie voel ik me verbonden?'],
+        ['Cups03', 'Drie van Bekers', 'Vriendinnen, proosten en samen vieren. Deel je vreugde.', 'Met wie wil ik vandaag lachen?'],
+        ['Cups04', 'Vier van Bekers', 'Je kijkt naar wat er niet is, en mist zo wat je wordt aangeboden.', 'Wat zie ik over het hoofd?'],
+        ['Cups05', 'Vijf van Bekers', 'Verdriet om wat er omviel. Maar kijk ook even achter je: er staan nog volle bekers.', 'Wat is er nog wel?'],
+        ['Cups06', 'Zes van Bekers', 'Lieve herinneringen en zachtheid van vroeger. Laat je innerlijke kind meedoen.', 'Wat maakte mij vroeger blij?'],
+        ['Cups07', 'Zeven van Bekers', 'Veel dromen en opties tegelijk. Kies wat echt is, niet alleen wat glimt.', 'Welke droom is echt van mij?'],
+        ['Cups08', 'Acht van Bekers', 'Je loopt weg van iets dat niet meer voedt. Ook als het eruitziet als genoeg.', 'Waar ben ik klaar mee?'],
+        ['Cups09', 'Negen van Bekers', 'De wenskaart. Tevredenheid en een wens die uitkomt, geniet ervan.', 'Wat wens ik mezelf toe?'],
+        ['Cups10', 'Tien van Bekers', 'Geluk thuis, liefde en harmonie. Een regenboog boven wat je samen bouwt.', 'Waar voel ik me thuis?'],
+        ['Cups11', 'Schildknaap van Bekers', 'Een zacht, verrassend bericht of een creatieve ingeving. Blijf open en speels.', 'Welk gevoel wil gezien worden?'],
+        ['Cups12', 'Ridder van Bekers', 'Een romanticus op weg met een aanbod. Volg je hart, met je voeten op de grond.', 'Wat bied ik vanuit mijn hart?'],
+        ['Cups13', 'Koningin van Bekers', 'Diep voelend en intuïtief. Zorg voor anderen begint bij zorgen voor jezelf.', 'Wat zegt mijn intuïtie?'],
+        ['Cups14', 'Koning van Bekers', 'Kalm in de golven. Je voelt alles, en blijft toch rustig aan het roer.', 'Hoe blijf ik rustig bij wat ik voel?'],
+        ['Swords01', 'Aas van Zwaarden', 'Helderheid snijdt door de mist. Een inzicht of waarheid komt scherp binnen.', 'Wat zie ik nu ineens helder?'],
+        ['Swords02', 'Twee van Zwaarden', 'Je houdt een keuze nog even op afstand. Doe je ogen open, je weet meer dan je denkt.', 'Welke keuze stel ik uit?'],
+        ['Swords03', 'Drie van Zwaarden', 'Het doet pijn. Erken het verdriet, dan kan het ook weer stromen.', 'Wat mag ik voelen?'],
+        ['Swords04', 'Vier van Zwaarden', 'Rust en herstel. Leg je zwaard neer en laat je hoofd even stil worden.', 'Hoe kan ik vandaag echt rusten?'],
+        ['Swords05', 'Vijf van Zwaarden', 'Winnen tegen elke prijs voelt leeg. Kies je gevechten met zorg.', 'Is dit het gevecht waard?'],
+        ['Swords06', 'Zes van Zwaarden', 'Je vaart naar rustiger water. Een overgang, langzaam maar zeker de goede kant op.', 'Waar vaar ik naartoe?'],
+        ['Swords07', 'Zeven van Zwaarden', 'Een slimme route, of stiekem je eigen weg. Kijk eerlijk naar je strategie.', 'Ben ik eerlijk, ook naar mezelf?'],
+        ['Swords08', 'Acht van Zwaarden', 'Je voelt je vastzitten, maar de banden zitten los. Je kunt eruit stappen.', 'Welke gedachte houdt me vast?'],
+        ['Swords09', 'Negen van Zwaarden', 'Zorgen in de nacht. Veel ervan bestaat alleen in je hoofd: zeg ze hardop.', 'Waar pieker ik over?'],
+        ['Swords10', 'Tien van Zwaarden', 'Een duidelijk einde. Het dieptepunt is bereikt, en kijk: de zon komt op.', 'Wat mag nu echt klaar zijn?'],
+        ['Swords11', 'Schildknaap van Zwaarden', 'Alert en nieuwsgierig. Stel vragen, leer, en blijf scherp.', 'Wat wil ik uitzoeken?'],
+        ['Swords12', 'Ridder van Zwaarden', 'Snel, scherp en vastberaden. Zeg wat je denkt, maar met zorg.', 'Wat wil ik helder zeggen?'],
+        ['Swords13', 'Koningin van Zwaarden', 'Wijs, eerlijk en duidelijk. Ze zegt het zoals het is, met een open hand.', 'Waar mag ik eerlijk zijn?'],
+        ['Swords14', 'Koning van Zwaarden', 'Heldere autoriteit. Beslis vanuit inzicht en rechtvaardigheid.', 'Welk besluit mag ik nemen?'],
+        ['Pents01', 'Aas van Pentakels', 'Een kans om iets tastbaars te laten groeien: geld, werk, een plek. Grijp hem met beide handen.', 'Welke kans ligt hier voor me?'],
+        ['Pents02', 'Twee van Pentakels', 'Jongleren met ballen. Houd het licht en vind je ritme in alles wat tegelijk speelt.', 'Hoe houd ik het licht?'],
+        ['Pents03', 'Drie van Pentakels', 'Vakmanschap en samenwerken. Je werk wordt gezien en gewaardeerd.', 'Met wie bouw ik samen?'],
+        ['Pents04', 'Vier van Pentakels', 'Je houdt stevig vast. Zekerheid is fijn, maar laat ook iets stromen.', 'Waar houd ik te stevig aan vast?'],
+        ['Pents05', 'Vijf van Pentakels', 'Je voelt gemis of tekort. Kijk om je heen: er is hulp, er brandt licht.', 'Waar mag ik om hulp vragen?'],
+        ['Pents06', 'Zes van Pentakels', 'Geven en ontvangen in balans. Je mag delen, en ook zelf aannemen.', 'Wat mag ik ontvangen?'],
+        ['Pents07', 'Zeven van Pentakels', 'Je kijkt naar wat je gezaaid hebt. Geduld: het groeit, ook als je het nog niet ziet.', 'Wat groeit er al?'],
+        ['Pents08', 'Acht van Pentakels', 'Toegewijd werken aan je vak. Stap voor stap word je er beter in.', 'Waar wil ik in groeien?'],
+        ['Pents09', 'Negen van Pentakels', 'Zelfstandig, rijk en op je gemak in je eigen tuin. Geniet van wat je zelf opbouwde.', 'Hoe geniet ik van wat ik heb?'],
+        ['Pents10', 'Tien van Pentakels', 'Blijvende overvloed en familie. Iets dat generaties meegaat.', 'Wat bouw ik voor de lange termijn?'],
+        ['Pents11', 'Schildknaap van Pentakels', 'Een leerling vol aandacht. Begin klein en concreet aan iets nieuws.', 'Wat wil ik leren?'],
+        ['Pents12', 'Ridder van Pentakels', 'Langzaam maar zeker. Betrouwbaar doorwerken brengt je er.', 'Welke kleine stap zet ik vandaag?'],
+        ['Pents13', 'Koningin van Pentakels', 'Warm, praktisch en aards. Ze zorgt goed voor haar huis, haar lijf en haar geld.', 'Hoe zorg ik goed voor mezelf?'],
+        ['Pents14', 'Koning van Pentakels', 'Succes en stabiliteit. Je hebt iets stevigs opgebouwd, sta daar met trots.', 'Waar ben ik rijk in?']
       ];
       const tKey = 'wd_tarot_' + vandaagIso;
       let ti = null;
       try { const v = localStorage.getItem(tKey); if (v !== null) ti = +v; } catch (e) {}
-      if (ti === null || !(ti >= 0 && ti < 22)) { let h = 7; for (const ch of vandaagIso) h = (h * 31 + ch.charCodeAt(0)) >>> 0; ti = h % 22; }
+      if (ti === null || !(ti >= 0 && ti < TAROT.length)) { let h = 7; for (const ch of vandaagIso) h = (h * 31 + ch.charCodeAt(0)) >>> 0; ti = h % TAROT.length; }
       const tc = el('div', 'ork');
       const tekenTarot = () => {
         const [file, naam, boodschap, vraag] = TAROT[ti];
@@ -918,12 +974,12 @@
         tc.append(el('p', 's', 'Tarotkaart van de dag'));
         const fr = el('div', 'tk'); const img = new Image();
         img.alt = naam; img.loading = 'lazy'; fr.dataset.naam = '✦ ' + naam + ' ✦';
-        img.addEventListener('error', () => { fr.classList.add('leeg'); img.remove(); }); img.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_' + file + '.jpg?width=340';
+        img.addEventListener('error', () => { fr.classList.add('leeg'); img.remove(); }); img.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + file + '.jpg?width=340';
         fr.append(img);
         tc.append(fr, el('h3', null, naam), el('p', null, boodschap), el('p', 'vraag', vraag));
         const b = el('button', 'mini', 'Trek zelf een kaart');
         b.addEventListener('click', () => {
-          let n = ti; while (n === ti) n = Math.floor(Math.random() * 22);
+          let n = ti; while (n === ti) n = Math.floor(Math.random() * TAROT.length);
           ti = n; try { localStorage.setItem(tKey, String(n)); } catch (e) {}
           tekenTarot();
         });
