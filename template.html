@@ -291,6 +291,11 @@
   .ork .knopjes .mini { margin-top: 12px; }
   .ork select.kies { margin-top: 10px; max-width: 100%; background: var(--deep); color: var(--lav-soft); border: 1px solid var(--gold); border-radius: 12px; padding: 8px 10px; font: inherit; font-size: .85rem; }
   .ork .eigen { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--rose); margin: -6px 0 8px; position: relative; }
+  .hdvandaag { width: 100%; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); text-align: left; position: relative; display: grid; gap: 10px; }
+  .hdvandaag .kop { text-align: center; letter-spacing: .3em; text-transform: uppercase; font-size: .58rem; font-weight: 700; color: var(--gold); margin: 0; }
+  .hdrij { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; }
+  .hdrij .k { display: block; font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; color: var(--rose); margin-bottom: 3px; }
+  .hdrij p { margin: 0; font-size: .88rem; }
   .ork .hdlabel { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 14px 0 0; position: relative; }
   footer .knoppen { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
   footer .ververs { background: linear-gradient(135deg, var(--gold), var(--rose)); color: var(--deep); border: 0; border-radius: 999px; padding: 10px 22px; font: inherit; font-weight: 700; letter-spacing: .06em; cursor: pointer; box-shadow: 0 0 22px rgba(236,211,156,.35); }
@@ -1065,6 +1070,16 @@
         dc.append(el('p', 'hdlabel', 'Manifesting Generator'));
         dc.append(el('h3', null, lab), el('p', null, tekst));
         if (vraag) dc.append(el('p', 'vraag', vraag));
+        const hv = D.hd_dag;
+        if (hv && isVandaag(D) && (hv.kracht || hv.let_op || hv.probeer)) {
+          const box = el('div', 'hdvandaag');
+          box.append(el('p', 'kop', '✦ Voor jou vandaag ✦'));
+          [['Je kracht', hv.kracht], ['Let even op', hv.let_op], ['Probeer eens', hv.probeer]].forEach(([k, v]) => {
+            if (!v) return;
+            const r = el('div', 'hdrij'); r.append(el('span', 'k', k), el('p', null, v)); box.append(r);
+          });
+          dc.append(box);
+        }
         const b = el('button', 'mini', 'Nog een reminder');
         b.addEventListener('click', () => {
           let n = hi; while (n === hi) n = Math.floor(Math.random() * HD.length);
