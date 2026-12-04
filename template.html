@@ -258,7 +258,7 @@
   .trend p { margin: 0; font-size: .94rem; }
   .trend .idee { margin-top: 10px; font-style: italic; color: var(--rose); }
 
-  /* orakel: tarot + dreamspell */
+  /* orakel: tarot + jouw design */
   .orakel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
   .ork { background: linear-gradient(160deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     border-radius: 22px; padding: 22px 18px; position: relative; overflow: hidden; text-align: center; display: flex; flex-direction: column; align-items: center; }
@@ -286,10 +286,12 @@
     box-shadow: 0 0 0 4px rgba(236,211,156,.55), 0 0 0 5px rgba(15,8,32,.8), 0 0 0 7px var(--gold-deep), 0 0 50px color-mix(in srgb, var(--zc) 60%, transparent); }
   .zegel .kin { font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: #fff; text-shadow: 0 0 14px rgba(15,8,32,.7); }
   .zegel .kl { position: absolute; top: 28px; font-size: .55rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.9); text-shadow: 0 0 8px rgba(15,8,32,.8); }
-  .maya { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 14px 0 2px; }
-  .maya .dots { display: flex; gap: 6px; height: 9px; }
-  .maya .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
-  .maya .bar { width: 52px; height: 6px; border-radius: 3px; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+  .zegel .kin.klein { font-size: 2.2rem; }
+  .ork .knopjes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .ork .knopjes .mini { margin-top: 12px; }
+  .ork select.kies { margin-top: 10px; max-width: 100%; background: var(--deep); color: var(--lav-soft); border: 1px solid var(--gold); border-radius: 12px; padding: 8px 10px; font: inherit; font-size: .85rem; }
+  .ork .eigen { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--rose); margin: -6px 0 8px; position: relative; }
+  .ork .hdlabel { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 14px 0 0; position: relative; }
   footer .knoppen { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
   footer .ververs { background: linear-gradient(135deg, var(--gold), var(--rose)); color: var(--deep); border: 0; border-radius: 999px; padding: 10px 22px; font: inherit; font-weight: 700; letter-spacing: .06em; cursor: pointer; box-shadow: 0 0 22px rgba(236,211,156,.35); }
   @media (max-width: 640px) {
@@ -299,7 +301,7 @@
     .ork p { font-size: .82rem; }
     .ork .vraag { font-size: .95rem; }
     .zegel { width: 112px; height: 112px; }
-    .zegel .kin { font-size: 2.1rem; } .zegel .kl { top: 22px; }
+    .zegel .kin { font-size: 2.1rem; } .zegel .kin.klein { font-size: 1.8rem; } .zegel .kl { top: 22px; }
   }
 
   footer { text-align: center; padding: 30px 16px 50px; color: var(--muted); font-size: .8rem; position: relative; z-index: 1; }
@@ -875,10 +877,10 @@
       s.append(g); wrap.append(s);
     }
 
-    /* orakel: tarotkaart van de dag + dreamspell */
+    /* orakel: tarotkaart van de dag + jouw design */
     {
       const s = el('section');
-      s.append(head('Orakel van vandaag', 'Tarot en Dreamspell'));
+      s.append(head('Orakel van vandaag', 'Tarot en jouw design'));
       const g = el('div', 'orakel');
       const vandaagIso = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 
@@ -963,77 +965,101 @@
         ['Pents13', 'Koningin van Pentakels', 'Warm, praktisch en aards. Ze zorgt goed voor haar huis, haar lijf en haar geld.', 'Hoe zorg ik goed voor mezelf?'],
         ['Pents14', 'Koning van Pentakels', 'Succes en stabiliteit. Je hebt iets stevigs opgebouwd, sta daar met trots.', 'Waar ben ik rijk in?']
       ];
-      const tKey = 'wd_tarot_' + vandaagIso;
-      let ti = null;
-      try { const v = localStorage.getItem(tKey); if (v !== null) ti = +v; } catch (e) {}
-      if (ti === null || !(ti >= 0 && ti < TAROT.length)) { let h = 7; for (const ch of vandaagIso) h = (h * 31 + ch.charCodeAt(0)) >>> 0; ti = h % TAROT.length; }
+      const tKey = 'wd_tarot_' + vandaagIso, tEigenKey = 'wd_tarot_eigen_' + vandaagIso;
+      let ti = null, eigen = false;
+      try { const v = localStorage.getItem(tKey); if (v !== null) ti = +v; eigen = localStorage.getItem(tEigenKey) === '1'; } catch (e) {}
+      if (ti === null || !(ti >= 0 && ti < TAROT.length)) { let h = 7; for (const ch of vandaagIso) h = (h * 31 + ch.charCodeAt(0)) >>> 0; ti = h % TAROT.length; eigen = false; }
       const tc = el('div', 'ork');
+      const kiesKaart = (n, zelf) => {
+        ti = n; eigen = zelf;
+        try { localStorage.setItem(tKey, String(n)); if (zelf) localStorage.setItem(tEigenKey, '1'); else localStorage.removeItem(tEigenKey); } catch (e) {}
+        tekenTarot();
+      };
       const tekenTarot = () => {
         const [file, naam, boodschap, vraag] = TAROT[ti];
         tc.textContent = '';
         tc.append(el('p', 's', 'Tarotkaart van de dag'));
+        if (eigen) tc.append(el('p', 'eigen', '✦ Zelf getrokken ✦'));
         const fr = el('div', 'tk'); const img = new Image();
         img.alt = naam; img.loading = 'lazy'; fr.dataset.naam = '✦ ' + naam + ' ✦';
         img.addEventListener('error', () => { fr.classList.add('leeg'); img.remove(); }); img.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + file + '.jpg?width=340';
         fr.append(img);
         tc.append(fr, el('h3', null, naam), el('p', null, boodschap), el('p', 'vraag', vraag));
+        const kn = el('div', 'knopjes');
         const b = el('button', 'mini', 'Trek zelf een kaart');
         b.addEventListener('click', () => {
           let n = ti; while (n === ti) n = Math.floor(Math.random() * TAROT.length);
-          ti = n; try { localStorage.setItem(tKey, String(n)); } catch (e) {}
-          tekenTarot();
+          kiesKaart(n, false);
         });
-        tc.append(b);
+        const b2 = el('button', 'mini', 'Vul mijn eigen kaart in');
+        b2.addEventListener('click', () => {
+          if (tc.querySelector('select.kies')) return;
+          const sel = el('select', 'kies');
+          const leeg = el('option', null, 'Welke kaart trok je?'); leeg.value = ''; sel.append(leeg);
+          TAROT.map((k, i) => [k[1], i]).sort((a, b) => a[0].localeCompare(b[0], 'nl')).forEach(([nm, i]) => { const o = el('option', null, nm); o.value = String(i); sel.append(o); });
+          sel.addEventListener('change', () => { if (sel.value !== '') kiesKaart(+sel.value, true); });
+          tc.append(sel); sel.focus();
+        });
+        kn.append(b, b2);
+        tc.append(kn);
       };
       tekenTarot();
 
-      // dreamspell
-      const ZEGELS = [
-        ['Rode Draak', 'geboorte, voeden, vertrouwen', '#e0445a'], ['Witte Wind', 'adem, geest, communicatie', '#f3eefb'],
-        ['Blauwe Nacht', 'overvloed, dromen, intuïtie', '#4d6be0'], ['Geel Zaad', 'bloei, intentie, bewustzijn', '#f2c94c'],
-        ['Rode Slang', 'levenskracht, instinct, je lijf', '#e0445a'], ['Witte Wereldoverbrugger', 'loslaten, verbinden, kansen', '#f3eefb'],
-        ['Blauwe Hand', 'volbrengen, helen, weten', '#4d6be0'], ['Gele Ster', 'schoonheid, kunst, elegantie', '#f2c94c'],
-        ['Rode Maan', 'stromen, zuiveren, gevoel', '#e0445a'], ['Witte Hond', 'hart, liefde, loyaliteit', '#f3eefb'],
-        ['Blauwe Aap', 'magie, spel, lichtheid', '#4d6be0'], ['Gele Mens', 'vrije wil, wijsheid, keuze', '#f2c94c'],
-        ['Rode Hemelwandelaar', 'ruimte, verkennen, wakker zijn', '#e0445a'], ['Witte Tovenaar', 'tijdloosheid, ontvangen, betovering', '#f3eefb'],
-        ['Blauwe Adelaar', 'visie, overzicht, creëren', '#4d6be0'], ['Gele Krijger', 'moed, vragen stellen, onbevreesdheid', '#f2c94c'],
-        ['Rode Aarde', 'synchroniciteit, richting, aarden', '#e0445a'], ['Witte Spiegel', 'reflectie, waarheid, helderheid', '#f3eefb'],
-        ['Blauwe Storm', 'transformatie, vernieuwing, energie', '#4d6be0'], ['Gele Zon', 'licht, levensvreugde, heelheid', '#f2c94c']
+      // jouw design: dagelijkse reminder uit je Human Design en Gene Keys
+      const HD = [
+        ['Triple split', 'Je voelt je vaak het meest heel tussen meerdere mensen. Een cirkel, groep of café voedt je.', 'Waar mag ik vandaag tussen mensen zijn?'],
+        ['Triple split', 'Bij jou landt alles in stukjes. Het is normaal dat dingen even tijd nodig hebben.', 'Wat mag nog even rijpen?'],
+        ['Emotionele autoriteit', 'Nooit ja in het moment. Slaap er een nachtje over, ook als het heel leuk voelt.', 'Waar wacht ik even mijn golf af?'],
+        ['Manifesting Generator', 'Wacht op iets om op te reageren. Je buik weet het eerder dan je hoofd.', 'Waar zegt mijn buik ja op?'],
+        ['Manifesting Generator', 'Frustratie is een signaal, geen opdracht om harder te werken.', 'Waar zit mijn frustratie vandaag?'],
+        ['Manifesting Generator', 'Je mag stappen overslaan en dingen tegelijk doen. Kijk alleen even terug of er niks mist.', 'Welke stap mag ik overslaan?'],
+        ['Profiel 6/2', 'Je 2e lijn heeft alleen-tijd nodig. Zo word je juist gevonden.', 'Wanneer ben ik vandaag even alleen?'],
+        ['Profiel 6/2', 'Je zit op het dak. Integreren is ook werk, ook als het voelt alsof er niks gebeurt.', 'Wat ben ik aan het integreren?'],
+        ['Profiel 6/2', 'Je bent een rolmodel. Laten zien hoe jij het leeft is je sterkste content.', 'Wat leef ik voor?'],
+        ['Profiel 6/2', 'Je ziet je eigen talent vaak niet. Laat anderen het benoemen en geloof ze.', 'Wat zeggen anderen dat ik goed kan?'],
+        ['Open hart', 'Je hebt niks te bewijzen. Je bent het al waard.', 'Wat probeer ik te bewijzen?'],
+        ['Open hart', 'Je bent gemaakt om te ontvangen. Zeg vandaag gewoon dankjewel op een compliment.', 'Wat mag ik ontvangen?'],
+        ['Open hart', 'Vraag de prijs die je waard bent. Niet zakken uit twijfel.', 'Waar maak ik me kleiner?'],
+        ['Open hart', 'Liever een intentie dan een harde deadline. Lucht in je planning is slim.', 'Wat is mijn intentie vandaag?'],
+        ['Open hart', 'Jij ziet de waarde van anderen en laat ze die zelf zien. Dat is precies wat jouw shoots doen.', 'Wie mag ik vandaag laten stralen?'],
+        ['Kanaal 29-46', 'Zeg alleen ja vanuit je lijf. Dan zet je door waar anderen afhaken.', 'Is dit een ja van mijn lijf?'],
+        ['Kanaal 29-46', 'Je bent op de juiste plek op de juiste tijd. De les zie je pas achteraf.', 'Waar mag ik me overgeven?'],
+        ['Kanaal 36-35', 'Ga erin zonder verwachtingen. Het gaat om de ervaring, niet het resultaat.', 'Welke verwachting laat ik los?'],
+        ['Kanaal 36-35', 'Na een groot moment komt je golf. Oogst eerst de lessen, dan pas delen.', 'Wat heb ik geleerd van mijn laatste ervaring?'],
+        ['Kanaal 58-18', 'Je ziet haarfijn wat beter kan. Het landt het best als iemand erom vraagt.', 'Wie vraagt er om mijn blik?'],
+        ['Kanaal 58-18', 'Goed genoeg mag live. Je verbeterblik is voor de wereld, niet tegen jezelf.', 'Wat mag vandaag gewoon af?'],
+        ['Kanaal 58-18', 'Thuis mag je verbeterblik even uit. Gewoon genieten.', 'Waar kies ik voor plezier?'],
+        ['Open hoofd', 'Niet elke vraag van een ander hoeft door jou opgelost te worden.', 'Wiens vraag laat ik liggen?'],
+        ['Omgeving: shores', 'Een waterkant of bosrand voedt je. Plekken op een overgang laden je op.', 'Waar vind ik vandaag een rand?'],
+        ['Gene Key 10', 'Je gave is natuurlijkheid. Hoe minder je doet alsof, hoe magnetischer je bent.', 'Waar mag ik gewoon mezelf zijn?'],
+        ['Gene Key 45', 'Welvaart komt bij jou via samenwerken. Synergie in plaats van alles zelf.', 'Met wie kan ik iets samen doen?'],
+        ['Signature', 'Voldoening is je kompas. Niet hoeveel, maar hoe voldaan.', 'Waar voel ik voldoening?'],
+        ['Kanaal 58-18', 'Nodig uit in plaats van te pushen. Een vraagbox of codewoord past bij jou.', 'Hoe nodig ik vandaag uit?']
       ];
-      const TONEN = [
-        ['Magnetisch', 'Wat is mijn doel?', 'Magnetische', 'doel en aantrekkingskracht'], ['Lunair', 'Wat is mijn uitdaging?', 'Lunaire', 'uitdaging en tegenpolen'], ['Elektrisch', 'Hoe kan ik het beste dienen?', 'Elektrische', 'dienen en in gang zetten'],
-        ['Zelfbestaand', 'Welke vorm geef ik eraan?', 'Zelfbestaande', 'vorm en structuur'], ['Boventoon', 'Hoe geef ik mezelf kracht?', 'Boventoon', 'uitstraling en eigen kracht'], ['Ritmisch', 'Hoe breng ik balans?', 'Ritmische', 'balans en ordenen'],
-        ['Resonant', 'Hoe stem ik me af?', 'Resonante', 'afstemmen en kanaliseren'], ['Galactisch', 'Leef ik wat ik geloof?', 'Galactische', 'integriteit en harmonie'], ['Solair', 'Hoe breng ik het tot uitvoering?', 'Solaire', 'intentie en uitvoeren'],
-        ['Planetair', 'Hoe maak ik het zichtbaar?', 'Planetaire', 'zichtbaar maken en verfijnen'], ['Spectraal', 'Wat mag ik loslaten?', 'Spectrale', 'bevrijden en oplossen'], ['Kristal', 'Met wie werk ik samen?', 'Kristallen', 'samenwerken en toewijding'],
-        ['Kosmisch', 'Hoe verruim ik mijn vreugde?', 'Kosmische', 'aanwezigheid en volharden']
-      ];
-      const dag = (iso) => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
-      const ank = dag('2012-12-21'), nu = dag(vandaagIso);
-      let n = nu - ank;
-      const jaarNu = +vandaagIso.slice(0, 4);
-      for (let y = 2013; y <= jaarNu; y++) {
-        if ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) { const sk = dag(y + '-02-29'); if (sk <= nu) n -= 1; }
-      }
-      const kin = (((206 + n) % 260) + 260) % 260 + 1;
-      const toon = ((kin - 1) % 13) + 1, zi = (kin - 1) % 20;
-      const [zn, zw, zc] = ZEGELS[zi];
-      const [tn, tv, tb, tk] = TONEN[toon - 1];
+      const hKey = 'wd_hd_' + vandaagIso;
+      let hi = null;
+      try { const v = localStorage.getItem(hKey); if (v !== null) hi = +v; } catch (e) {}
+      if (hi === null || !(hi >= 0 && hi < HD.length)) { let h = 11; for (const ch of vandaagIso) h = (h * 37 + ch.charCodeAt(0)) >>> 0; hi = h % HD.length; }
       const dc = el('div', 'ork');
-      dc.append(el('p', 's', 'Dreamspell'));
-      const zg = el('div', 'zegel'); zg.style.setProperty('--zc', zc);
-      zg.append(el('span', 'kl', 'Kin'), el('span', 'kin', String(kin)));
-      dc.append(zg);
-      const maya = el('div', 'maya'); const dots = el('div', 'dots');
-      for (let i = 0; i < toon % 5; i++) dots.append(el('i'));
-      maya.append(dots); for (let i = 0; i < Math.floor(toon / 5); i++) maya.append(el('div', 'bar'));
-      dc.append(maya);
-      const deel = zn.split(' '); const kleur = deel[0], dier = deel.slice(1).join(' ');
-      const bv = (zi === 3 && tb.endsWith('e') && tb !== 'Boventoon') ? tb.slice(0, -1) : tb;
-      dc.append(el('h3', null, kleur + ' ' + bv + ' ' + dier));
-      dc.append(el('p', 'sub', 'Toon ' + toon + ' · ' + tn));
-      dc.append(el('p', null, 'Zegel: ' + zw + '.'));
-      dc.append(el('p', null, 'Toon: ' + tk + '.'));
-      dc.append(el('p', 'vraag', tv));
+      const tekenHD = () => {
+        const [lab, tekst, vraag] = HD[hi];
+        dc.textContent = '';
+        dc.append(el('p', 's', 'Jouw design'));
+        const zg = el('div', 'zegel'); zg.style.setProperty('--zc', '#9b7be0');
+        zg.append(el('span', 'kl', 'Profiel'), el('span', 'kin klein', '6/2'));
+        dc.append(zg);
+        dc.append(el('p', 'hdlabel', 'Manifesting Generator'));
+        dc.append(el('h3', null, lab), el('p', null, tekst));
+        if (vraag) dc.append(el('p', 'vraag', vraag));
+        const b = el('button', 'mini', 'Nog een reminder');
+        b.addEventListener('click', () => {
+          let n = hi; while (n === hi) n = Math.floor(Math.random() * HD.length);
+          hi = n; try { localStorage.setItem(hKey, String(n)); } catch (e) {}
+          tekenHD();
+        });
+        dc.append(b);
+      };
+      tekenHD();
       g.append(tc, dc);
       s.append(g); wrap.append(s);
     }
