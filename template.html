@@ -214,17 +214,30 @@
   .done-col .leeg { color: var(--muted); font-style: italic; text-align: center; font-size: .9rem; }
   .proud { font-family: var(--serif); font-style: italic; font-size: 1.3rem; margin: 18px auto 0; color: var(--lav); text-align: center; max-width: 36rem; }
 
-  /* toverdrank-tegel: verkoop Magisch Weekdashboard */
+  /* speelse tegels met icoontjes */
   .tiles.vier { grid-template-columns: repeat(4, 1fr); }
-  .tile.drank .num { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--gold); text-shadow: 0 0 16px rgba(236,211,156,.4); }
-  .tile.drank svg { height: .95em; width: auto; overflow: visible; transform-origin: 50% 90%; animation: wiebel 4s ease-in-out infinite; filter: drop-shadow(0 0 8px rgba(234,182,214,.45)); }
-  .tile.drank:hover svg { animation-duration: .6s; }
+  .tile.ico .num { white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .tile.ico .num svg { height: .85em; width: auto; flex: none; overflow: visible; filter: drop-shadow(0 0 8px rgba(234,182,214,.4)); }
+  .tile.zand svg { animation: omdraai 7s ease-in-out infinite; }
+  .tile.zand .korrel { animation: korrel 1.2s linear infinite; }
+  .tile.hart svg { transform-origin: 50% 60%; animation: klop 1.8s ease-in-out infinite; }
+  .tile.hart .zweef { animation: zweef 3s ease-out infinite; opacity: 0; }
+  .tile.hart .zweef:nth-of-type(2) { animation-delay: 1.5s; }
+  .tile.munt svg { animation: draaimunt 4s ease-in-out infinite; }
+  .tile.drank .num { color: var(--gold); text-shadow: 0 0 16px rgba(236,211,156,.4); }
+  .tile.drank svg { transform-origin: 50% 90%; animation: wiebel 4s ease-in-out infinite; }
   .tile.drank .bel { animation: bel 2.6s ease-in infinite; opacity: 0; }
   .tile.drank .bel:nth-of-type(2) { animation-delay: .9s; }
   .tile.drank .bel:nth-of-type(3) { animation-delay: 1.7s; }
+  .tile.ico:hover svg { animation-duration: .7s; }
+  @keyframes omdraai { 0%, 80% { transform: rotate(0); } 90%, 100% { transform: rotate(180deg); } }
+  @keyframes korrel { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(7px); opacity: 0; } }
+  @keyframes klop { 0%, 40%, 100% { transform: scale(1); } 15% { transform: scale(1.15); } 28% { transform: scale(.97); } }
+  @keyframes zweef { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 25% { opacity: .9; } 100% { transform: translate(6px, -18px) scale(1); opacity: 0; } }
+  @keyframes draaimunt { 0%, 60%, 100% { transform: scaleX(1); } 70% { transform: scaleX(.1); } 80% { transform: scaleX(-1); } 90% { transform: scaleX(.1); } }
   @keyframes wiebel { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
   @keyframes bel { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-16px); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .tile.drank svg, .tile.drank .bel { animation: none; } .tile.drank .bel { opacity: .6; } }
+  @media (prefers-reduced-motion: reduce) { .tile.ico svg, .tile.ico svg * { animation: none !important; } .tile.drank .bel, .tile.hart .zweef { opacity: .6; } }
 
   /* shoots */
   .list { display: grid; gap: 10px; }
@@ -428,6 +441,8 @@
     .tiles .tile:first-child { grid-column: 1 / -1; }
     .tiles.vier { grid-template-columns: 1fr 1fr; }
     .tiles.vier .tile:first-child { grid-column: auto; }
+    .tiles.vier .tile { padding: 18px 8px; }
+    .tiles.vier .tile .num { font-size: 1.8rem; gap: 6px; }
     .row { grid-template-columns: 1fr auto; }
     .row .m { grid-column: 1 / -1; order: 3; }
     .row .st { grid-column: 1 / -1; order: 4; font-size: .9rem; }
@@ -1056,23 +1071,24 @@
       t.append(el('p', 'sub', sub));
       return t;
     };
-    tiles.append(tile(W.mijlpaal_label || 'Dagen tot de start', has(W.dagen_tot_start) ? nl.format(W.dagen_tot_start) : null, W.mijlpaal || ''));
+    const ico = (t, cls, svg) => { t.classList.add('ico', cls); t.querySelector('.num').insertAdjacentHTML('afterbegin', svg); return t; };
+    const ZAND = '<svg viewBox="0 0 24 32" aria-hidden="true"><rect x="3" y="1" width="18" height="2.4" rx="1" fill="#c79a5b"/><rect x="3" y="28.6" width="18" height="2.4" rx="1" fill="#c79a5b"/><path d="M6 3.4h12c0 6-4.5 8.6-4.5 12.6S18 22.6 18 28.6H6c0-6 4.5-8.6 4.5-12.6S6 9.4 6 3.4Z" fill="rgba(203,182,244,.15)" stroke="#f6ecd6" stroke-width="1"/><path d="M8.2 7h7.6c-.8 3-3.8 5-3.8 8-0-3-3-5-3.8-8Z" fill="#ecd39c"/><path d="M7.6 27.6c.6-3 2.6-4.6 4.4-5.2 1.8.6 3.8 2.2 4.4 5.2Z" fill="#ecd39c"/><circle class="korrel" cx="12" cy="16.5" r=".8" fill="#ecd39c"/></svg>';
+    const HART = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 25S3 18.2 3 10.6A5.6 5.6 0 0 1 14 8.4a5.6 5.6 0 0 1 11 2.2C25 18.2 14 25 14 25Z" fill="#eab6d6" stroke="#f6ecd6" stroke-width=".8"/><path class="zweef" d="M22 6s-2.4-1.5-2.4-3.2a1.2 1.2 0 0 1 2.4-.5 1.2 1.2 0 0 1 2.4.5C24.4 4.5 22 6 22 6Z" fill="#ecd39c"/><path class="zweef" d="M5 7s-2-1.3-2-2.7a1 1 0 0 1 2-.4 1 1 0 0 1 2 .4C7 5.7 5 7 5 7Z" fill="#cbb6f4"/></svg>';
+    const MUNT = '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#ecd39c" stroke="#c79a5b" stroke-width="1.4"/><circle cx="14" cy="14" r="9" fill="none" stroke="#c79a5b" stroke-width=".7" stroke-dasharray="1.2 1.6"/><text x="14" y="18.6" text-anchor="middle" font-size="13" font-family="Georgia, serif" fill="#8a6430">€</text></svg>';
+    tiles.append(ico(tile(W.mijlpaal_label || 'Dagen tot de start', has(W.dagen_tot_start) ? nl.format(W.dagen_tot_start) : null, W.mijlpaal ? 'Start ' + W.mijlpaal.replace(/, *\d.*$/, '') : ''), 'zand', ZAND));
     if (D.fase_tegel && has(D.fase_tegel.waarde)) tiles.append(tile(D.fase_tegel.label || 'Deze fase', typeof D.fase_tegel.waarde === 'number' ? nl.format(D.fase_tegel.waarde) : D.fase_tegel.waarde, D.fase_tegel.sub || ''));
     tiles.append(
-      tile('Volgers', has(last.volgers) ? nl.format(last.volgers) : null, (D.volgers_30d && has(D.volgers_30d.erbij) && has(D.volgers_30d.eraf)) ? (function(n){return (n >= 0 ? '+' : '') + nl.format(n) + ' in 30 dagen';})(D.volgers_30d.erbij - D.volgers_30d.eraf) : 'Op weg naar ' + nl.format(DOEL)),
-      tile('Omzet ' + ((D.jaar && D.jaar.jaar) || '2026'), D.jaar && has(D.jaar.omzet) ? eur(D.jaar.omzet) : null, D.jaar && D.jaar.peildatum ? ((has(D.jaar.vorige_omzet) && D.jaar.omzet - D.jaar.vorige_omzet > 0) ? '+' + eur(D.jaar.omzet - D.jaar.vorige_omzet) + ' sinds ' + (D.jaar.vorige_peildatum || 'vorige keer') : 'Moneybird, ' + D.jaar.peildatum) : 'Uit Moneybird'),
+      ico(tile('Instagram-volgers', has(last.volgers) ? nl.format(last.volgers) : null, (D.volgers_30d && has(D.volgers_30d.erbij) && has(D.volgers_30d.eraf)) ? (function(n){return (n >= 0 ? '+' : '') + nl.format(n) + ' in 30 dagen';})(D.volgers_30d.erbij - D.volgers_30d.eraf) : 'Op weg naar ' + nl.format(DOEL)), 'hart', HART),
+      ico(tile('Omzet ' + ((D.jaar && D.jaar.jaar) || '2026'), D.jaar && has(D.jaar.omzet) ? eur(D.jaar.omzet) : null, D.jaar && D.jaar.peildatum ? ((has(D.jaar.vorige_omzet) && D.jaar.omzet - D.jaar.vorige_omzet > 0) ? '+' + eur(D.jaar.omzet - D.jaar.vorige_omzet) + ' sinds ' + (D.jaar.vorige_peildatum || 'vorige keer') : 'Moneybird, ' + D.jaar.peildatum) : 'Uit Moneybird'), 'munt', MUNT),
     );
     if (D.verkoop && has(D.verkoop.aantal)) {
       const V = D.verkoop, doel = V.doel || 1000, n = +V.aantal;
-      const t = tile('Toverdrankjes', nl.format(n), '');
-      t.classList.add('drank');
       const lvl = Math.max(.1, Math.min(1, n / doel));
       const y = (30 - 18 * lvl).toFixed(1);
-      t.querySelector('.num').insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 32" aria-hidden="true"><defs><clipPath id="flescp"><rect x="9.5" y="2" width="5" height="11"/><circle cx="12" cy="21" r="9"/></clipPath><linearGradient id="flesgr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#eab6d6"/><stop offset="1" stop-color="#ecd39c"/></linearGradient></defs><g clip-path="url(#flescp)"><rect x="0" y="' + y + '" width="24" height="32" fill="url(#flesgr)"/><circle class="bel" cx="9" cy="27" r="1.2" fill="#fff"/><circle class="bel" cx="14" cy="28" r="1" fill="#fff"/><circle class="bel" cx="11.5" cy="26" r=".8" fill="#fff"/></g><path d="M9.5 2v10.4A9 9 0 1 0 14.5 12.4V2" fill="none" stroke="#f6ecd6" stroke-width="1.1" stroke-linejoin="round"/><rect x="8.2" y="0" width="7.6" height="2.6" rx="1" fill="#c79a5b"/></svg>');
       const rest = Math.max(0, doel - n);
       const bij = has(V.vorige) && n - V.vorige > 0 ? ' · +' + nl.format(n - V.vorige) + ' nieuw' : '';
-      t.querySelector('.sub').textContent = rest ? 'Nog ' + nl.format(rest) + ' heksjes te gaan' + bij : 'Ketel vol! 1.000 heksjes ✦';
-      t.title = nl.format(n) + ' van ' + nl.format(doel) + ' Magisch Weekdashboards verkocht';
+      const t = ico(tile('Weekdashboards verkocht', nl.format(n), rest ? 'Nog ' + nl.format(rest) + ' tot de ' + nl.format(doel) + bij : 'Ketel vol! ' + nl.format(doel) + ' verkocht ✦'), 'drank', '<svg viewBox="0 0 24 32" aria-hidden="true"><defs><clipPath id="flescp"><rect x="9.5" y="2" width="5" height="11"/><circle cx="12" cy="21" r="9"/></clipPath><linearGradient id="flesgr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#eab6d6"/><stop offset="1" stop-color="#ecd39c"/></linearGradient></defs><g clip-path="url(#flescp)"><rect x="0" y="' + y + '" width="24" height="32" fill="url(#flesgr)"/><circle class="bel" cx="9" cy="27" r="1.2" fill="#fff"/><circle class="bel" cx="14" cy="28" r="1" fill="#fff"/><circle class="bel" cx="11.5" cy="26" r=".8" fill="#fff"/></g><path d="M9.5 2v10.4A9 9 0 1 0 14.5 12.4V2" fill="none" stroke="#f6ecd6" stroke-width="1.1" stroke-linejoin="round"/><rect x="8.2" y="0" width="7.6" height="2.6" rx="1" fill="#c79a5b"/></svg>');
+      t.title = 'Het flesje loopt vol tot ' + nl.format(doel) + ' verkochte Magisch Weekdashboards';
       tiles.append(t);
     }
     if (tiles.children.length === 4) { tiles.style.gridTemplateColumns = ''; tiles.classList.add('vier'); }
