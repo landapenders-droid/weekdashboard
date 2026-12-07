@@ -214,15 +214,17 @@
   .done-col .leeg { color: var(--muted); font-style: italic; text-align: center; font-size: .9rem; }
   .proud { font-family: var(--serif); font-style: italic; font-size: 1.3rem; margin: 18px auto 0; color: var(--lav); text-align: center; max-width: 36rem; }
 
-  /* verkoop weekdashboard */
-  .vk { border-radius: 22px; padding: 18px 22px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; background: linear-gradient(160deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); }
-  .vk .tal { font-family: var(--serif); font-weight: 300; font-size: 2.4rem; line-height: 1; color: var(--gold); text-shadow: 0 0 16px rgba(236,211,156,.4); font-variant-numeric: lining-nums tabular-nums; }
-  .vk .tal small { font-size: 1rem; color: var(--muted); margin-left: 4px; }
-  .vk .rest { flex: 1; min-width: 180px; }
-  .vk .lab { letter-spacing: .22em; text-transform: uppercase; font-size: .64rem; color: var(--muted); margin: 0 0 8px; }
-  .vk .bar { position: relative; height: 8px; border-radius: 99px; background: rgba(203,182,244,.15); }
-  .vk .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; min-width: 8px; background: linear-gradient(90deg, var(--lav), var(--gold)); box-shadow: 0 0 12px rgba(236,211,156,.5); }
-  .vk .sub { font-size: .78rem; color: var(--muted); margin: 8px 0 0; }
+  /* toverdrank-tegel: verkoop Magisch Weekdashboard */
+  .tiles.vier { grid-template-columns: repeat(4, 1fr); }
+  .tile.drank .num { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--gold); text-shadow: 0 0 16px rgba(236,211,156,.4); }
+  .tile.drank svg { height: .95em; width: auto; overflow: visible; transform-origin: 50% 90%; animation: wiebel 4s ease-in-out infinite; filter: drop-shadow(0 0 8px rgba(234,182,214,.45)); }
+  .tile.drank:hover svg { animation-duration: .6s; }
+  .tile.drank .bel { animation: bel 2.6s ease-in infinite; opacity: 0; }
+  .tile.drank .bel:nth-of-type(2) { animation-delay: .9s; }
+  .tile.drank .bel:nth-of-type(3) { animation-delay: 1.7s; }
+  @keyframes wiebel { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  @keyframes bel { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-16px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .tile.drank svg, .tile.drank .bel { animation: none; } .tile.drank .bel { opacity: .6; } }
 
   /* shoots */
   .list { display: grid; gap: 10px; }
@@ -424,6 +426,8 @@
     body { font-size: 16px; }
     .tiles { grid-template-columns: 1fr 1fr; }
     .tiles .tile:first-child { grid-column: 1 / -1; }
+    .tiles.vier { grid-template-columns: 1fr 1fr; }
+    .tiles.vier .tile:first-child { grid-column: auto; }
     .row { grid-template-columns: 1fr auto; }
     .row .m { grid-column: 1 / -1; order: 3; }
     .row .st { grid-column: 1 / -1; order: 4; font-size: .9rem; }
@@ -1058,7 +1062,20 @@
       tile('Volgers', has(last.volgers) ? nl.format(last.volgers) : null, (D.volgers_30d && has(D.volgers_30d.erbij) && has(D.volgers_30d.eraf)) ? (function(n){return (n >= 0 ? '+' : '') + nl.format(n) + ' in 30 dagen';})(D.volgers_30d.erbij - D.volgers_30d.eraf) : 'Op weg naar ' + nl.format(DOEL)),
       tile('Omzet ' + ((D.jaar && D.jaar.jaar) || '2026'), D.jaar && has(D.jaar.omzet) ? eur(D.jaar.omzet) : null, D.jaar && D.jaar.peildatum ? ((has(D.jaar.vorige_omzet) && D.jaar.omzet - D.jaar.vorige_omzet > 0) ? '+' + eur(D.jaar.omzet - D.jaar.vorige_omzet) + ' sinds ' + (D.jaar.vorige_peildatum || 'vorige keer') : 'Moneybird, ' + D.jaar.peildatum) : 'Uit Moneybird'),
     );
-    if (tiles.children.length === 4) tiles.style.gridTemplateColumns = '';
+    if (D.verkoop && has(D.verkoop.aantal)) {
+      const V = D.verkoop, doel = V.doel || 1000, n = +V.aantal;
+      const t = tile('Toverdrankjes', nl.format(n), '');
+      t.classList.add('drank');
+      const lvl = Math.max(.1, Math.min(1, n / doel));
+      const y = (30 - 18 * lvl).toFixed(1);
+      t.querySelector('.num').insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 32" aria-hidden="true"><defs><clipPath id="flescp"><rect x="9.5" y="2" width="5" height="11"/><circle cx="12" cy="21" r="9"/></clipPath><linearGradient id="flesgr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#eab6d6"/><stop offset="1" stop-color="#ecd39c"/></linearGradient></defs><g clip-path="url(#flescp)"><rect x="0" y="' + y + '" width="24" height="32" fill="url(#flesgr)"/><circle class="bel" cx="9" cy="27" r="1.2" fill="#fff"/><circle class="bel" cx="14" cy="28" r="1" fill="#fff"/><circle class="bel" cx="11.5" cy="26" r=".8" fill="#fff"/></g><path d="M9.5 2v10.4A9 9 0 1 0 14.5 12.4V2" fill="none" stroke="#f6ecd6" stroke-width="1.1" stroke-linejoin="round"/><rect x="8.2" y="0" width="7.6" height="2.6" rx="1" fill="#c79a5b"/></svg>');
+      const rest = Math.max(0, doel - n);
+      const bij = has(V.vorige) && n - V.vorige > 0 ? ' · +' + nl.format(n - V.vorige) + ' nieuw' : '';
+      t.querySelector('.sub').textContent = rest ? 'Nog ' + nl.format(rest) + ' heksjes te gaan' + bij : 'Ketel vol! 1.000 heksjes ✦';
+      t.title = nl.format(n) + ' van ' + nl.format(doel) + ' Magisch Weekdashboards verkocht';
+      tiles.append(t);
+    }
+    if (tiles.children.length === 4) { tiles.style.gridTemplateColumns = ''; tiles.classList.add('vier'); }
     wrap.append(tiles);
 
     /* top 3 */
@@ -1076,24 +1093,6 @@
         ol.append(li);
       });
       s.append(ol);
-      wrap.append(s);
-    }
-
-    /* verkoop Magisch Weekdashboard */
-    if (D.verkoop && has(D.verkoop.aantal)) {
-      const V = D.verkoop, doel = V.doel || 1000;
-      const s = el('section');
-      s.append(head(V.naam || 'Magisch Weekdashboard', 'Op weg naar ' + nl.format(doel)));
-      const box = el('div', 'vk');
-      const tal = el('div', 'tal', nl.format(V.aantal)); tal.append(el('small', null, 'verkocht'));
-      const rest = el('div', 'rest');
-      rest.append(el('p', 'lab', Math.floor(V.aantal / doel * 1000) / 10 + '% van ' + nl.format(doel)));
-      const bar = el('div', 'bar'); const fill = el('i'); fill.style.width = Math.min(100, V.aantal / doel * 100) + '%'; bar.append(fill);
-      rest.append(bar);
-      const bij = has(V.vorige) && V.aantal - V.vorige > 0 ? '+' + nl.format(V.aantal - V.vorige) + ' sinds ' + (V.vorige_peildatum || 'gisteren') : (V.peildatum ? 'Stand ' + V.peildatum : '');
-      if (bij) rest.append(el('p', 'sub', bij));
-      box.append(tal, rest);
-      s.append(box);
       wrap.append(s);
     }
 
