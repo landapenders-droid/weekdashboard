@@ -309,6 +309,87 @@
     .zegel .kin { font-size: 2.1rem; } .zegel .kin.klein { font-size: 1.8rem; } .zegel .kl { top: 22px; }
   }
 
+  /* ---------- content challenge: sterrenpad ---------- */
+  .cc-card { border-radius: 26px; padding: 22px 18px 18px; position: relative; overflow: hidden;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(234,182,214,.14), transparent 70%), linear-gradient(160deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); }
+  .cc-teller { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 0 0 6px; }
+  .cc-teller span { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--lav); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+  .cc-teller b { font-family: var(--serif); font-size: 1.15rem; font-weight: 400; color: var(--gold); letter-spacing: 0; margin-right: 4px; }
+  .cc-bord { position: relative; margin: 8px auto 0; max-width: 900px; }
+  .cc-bord svg.pad { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .cc-n { position: absolute; width: 54px; height: 54px; translate: -50% -50%; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; color: var(--muted); font: inherit; -webkit-tap-highlight-color: transparent; }
+  .cc-n .vorm { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .35s cubic-bezier(.3,1.6,.5,1), filter .3s; }
+  .cc-n .vorm svg { width: 100%; height: 100%; }
+  .cc-n .cirkel { position: absolute; inset: 11px; border-radius: 50%; border: 1.5px dashed rgba(203,182,244,.45); background: rgba(15,8,32,.55); }
+  .cc-n .nr { position: relative; font-family: var(--serif); font-size: 1.15rem; line-height: 1; font-variant-numeric: lining-nums; }
+  .cc-n .vorm { opacity: 0; transform: scale(.3) rotate(-40deg); }
+  .cc-n.plan .vorm, .cc-n.live .vorm { opacity: 1; transform: scale(1) rotate(0deg); }
+  .cc-n.plan .cirkel, .cc-n.live .cirkel { opacity: 0; }
+  .cc-n.plan { color: var(--deep); }
+  .cc-n.plan .vorm { color: #d9c3f7; filter: drop-shadow(0 0 8px rgba(234,182,214,.65)); }
+  .cc-n.live { color: var(--deep); z-index: 2; }
+  .cc-n.live .vorm { color: var(--gold); transform: scale(var(--sz, 1)); filter: drop-shadow(0 0 10px rgba(236,211,156,.85)) drop-shadow(0 0 22px rgba(255,170,90,.35)); }
+  .cc-n.live .nr { font-weight: 600; }
+  .cc-n.open .vorm { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 18px rgba(236,211,156,1)); }
+  .cc-n.vandaag::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; border: 1.5px solid var(--rose); }
+  .cc-n .maantje { position: absolute; top: -14px; left: 50%; translate: -50% 0; width: 18px; height: 18px; }
+  .cc-n:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 50%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cc-n.vandaag::after { animation: pols 2.4s ease-in-out infinite; }
+    .cc-n.live .vorm svg { animation: spin 30s linear infinite; }
+    .cc-n.plan .vorm svg { animation: spin 60s linear infinite reverse; }
+    .cc-n.pop .vorm { animation: plop .5s cubic-bezier(.3,1.8,.5,1); }
+    @keyframes plop { 0% { transform: scale(.2) rotate(-60deg); } 100% { transform: scale(1) rotate(0); } }
+  }
+  .cc-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; font-size: .78rem; color: var(--muted); margin: 14px 0 0; }
+  .cc-legend i { font-style: normal; color: var(--lav); margin-right: 4px; }
+  .cc-legend .g { color: var(--gold); }
+  .cc-detail { margin: 16px auto 0; max-width: 620px; border-radius: 20px; padding: 16px 18px; background: rgba(15,8,32,.55); border: 1px solid rgba(236,211,156,.45); box-shadow: 0 0 30px rgba(236,211,156,.12); }
+  .cc-detail[hidden] { display: none; }
+  .cc-detail .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .cc-detail .dg { font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin: 0; }
+  .cc-detail .x { background: none; border: 0; color: var(--muted); font-size: 1.2rem; cursor: pointer; padding: 0 4px; }
+  .cc-detail h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 1.35rem; line-height: 1.2; margin: 6px 0 12px; color: var(--lav-soft); }
+  .cc-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .cc-stats div { text-align: center; background: rgba(203,182,244,.07); border: 1px solid var(--line); border-radius: 14px; padding: 8px 4px; }
+  .cc-stats b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.35rem; color: var(--lav-soft); line-height: 1.1; font-variant-numeric: lining-nums; }
+  .cc-stats span { font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .cc-detail .lnk { display: inline-block; margin-top: 12px; color: var(--rose); font-size: .85rem; }
+  .cc-leer { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .cc-leer > * { min-width: 0; }
+  .cc-tegels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cc-tegels div { text-align: center; border-radius: 18px; padding: 12px 6px; background: linear-gradient(160deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); }
+  .cc-tegels b { display: block; font-family: var(--serif); font-weight: 300; font-size: 1.9rem; line-height: 1.1; color: var(--lav-soft); font-variant-numeric: lining-nums; }
+  .cc-tegels span { font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .cc-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .cc-pills button { font: inherit; font-size: .74rem; color: var(--lav); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; cursor: pointer; min-height: 34px; }
+  .cc-pills button[aria-pressed="true"] { color: var(--deep); background: linear-gradient(135deg, var(--gold), var(--rose)); border-color: var(--gold); }
+  .cc-staven { display: grid; grid-template-columns: repeat(21, 1fr); gap: 3px; align-items: end; height: 120px; padding: 0 2px; border-bottom: 1px solid var(--line); }
+  .cc-staven .st { position: relative; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, rgba(203,182,244,.55), rgba(203,182,244,.15)); min-height: 2px; cursor: pointer; border: 0; padding: 0; }
+  .cc-staven .st.top3 { background: linear-gradient(180deg, var(--gold), rgba(234,182,214,.45)); box-shadow: 0 0 14px rgba(236,211,156,.45); }
+  .cc-staven .st.leeg { background: rgba(203,182,244,.08); height: 2px !important; cursor: default; }
+  .cc-staven .st .w { position: absolute; bottom: 100%; left: 50%; translate: -50% -2px; font-size: .62rem; color: var(--gold); white-space: nowrap; }
+  .cc-dagen { display: grid; grid-template-columns: repeat(21, 1fr); gap: 3px; padding: 3px 2px 0; font-size: .55rem; color: var(--muted); text-align: center; }
+  .cc-top { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cc-top li { display: flex; gap: 12px; align-items: center; border-radius: 16px; padding: 10px 14px; background: rgba(15,8,32,.4); border: 1px solid var(--line); font-size: .9rem; cursor: pointer; }
+  .cc-top .pl { font-family: var(--serif); font-size: 1.5rem; color: var(--gold); width: 22px; text-align: center; flex: none; }
+  .cc-top .h { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cc-top .v { font-family: var(--serif); font-size: 1.15rem; color: var(--lav-soft); white-space: nowrap; }
+  .cc-jij { text-align: center; border-top: 1px solid var(--line); padding-top: 14px; }
+  .cc-jij .vr { font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--rose); margin: 0 0 8px; }
+  .cc-jij .onthul { font: inherit; font-size: .78rem; letter-spacing: .08em; color: var(--deep); background: linear-gradient(135deg, var(--gold), var(--rose)); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .cc-les { display: grid; gap: 8px; margin-top: 12px; text-align: left; }
+  .cc-les[hidden] { display: none; }
+  .cc-les .datum { text-align: center; font-size: .68rem; color: var(--muted); margin: 0; }
+  @media (max-width: 640px) {
+    .cc-card { padding: 18px 10px 14px; }
+    .cc-n { width: 50px; height: 50px; }
+    .cc-stats { grid-template-columns: repeat(2, 1fr); }
+    .cc-tegels b { font-size: 1.5rem; }
+    .cc-staven { gap: 2px; height: 100px; } .cc-dagen { gap: 2px; }
+    .cc-staven .st .w { display: none; }
+  }
+
   footer { text-align: center; padding: 30px 16px 50px; color: var(--muted); font-size: .8rem; position: relative; z-index: 1; }
   footer .fase { font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--lav); margin: 0 0 12px; }
   footer .lockbtn { background: none; border: 0; color: var(--lav); text-decoration: underline; cursor: pointer; font: inherit; }
@@ -681,6 +762,228 @@
     return col;
   }
 
+  /* ---------- content challenge: 21 sterren op een slingerpad ---------- */
+  function challengeSectie(D) {
+    const C = D.challenge;
+    const N = C.dagen || 21;
+    const start = new Date(C.start + 'T12:00:00');
+    const vandaag = new Date(); vandaag.setHours(12, 0, 0, 0);
+    const dagNu = Math.floor((vandaag - start) / 864e5) + 1;
+    const posts = {};
+    (C.posts || []).forEach((p) => { if (p && p.dag >= 1 && p.dag <= N) posts[p.dag] = p; });
+    const pKey = 'wd_cc_' + C.start;
+    const bewaard = () => { try { return JSON.parse(localStorage.getItem(pKey) || '{}'); } catch (e) { return {}; } };
+    const isPlan = (d) => { const b = bewaard(); return d in b ? !!b[d] : (C.ingepland || []).includes(d); };
+    const zetPlan = (d, aan) => { const b = bewaard(); b[d] = aan; try { localStorage.setItem(pKey, JSON.stringify(b)); } catch (e) {} };
+    const num = (v) => (v === null || v === undefined || v === '' || isNaN(+v)) ? null : +v;
+    const f = (v) => num(v) === null ? '·' : nl.format(Math.round(+v));
+    const soortNaam = { reel: 'Reel', carousel: 'Carousel', foto: 'Foto' };
+
+    const s = el('section');
+    s.append(head(C.naam || 'Content challenge', N + ' dagen zichtbaar · ' + dt(C.start) + ' t/m ' + dt(new Date(start.getTime() + (N - 1) * 864e5).toISOString().slice(0, 10))));
+    const card = el('div', 'cc-card');
+    s.append(card);
+
+    const teller = el('div', 'cc-teller');
+    card.append(teller);
+    const telBij = () => {
+      let plan = 0, live = 0;
+      for (let d = 1; d <= N; d++) { if (posts[d]) live++; else if (isPlan(d)) plan++; }
+      teller.innerHTML = '';
+      const a = el('span'); a.append(el('b', null, String(plan + live)), document.createTextNode('van ' + N + ' klaar'));
+      const b = el('span'); b.append(el('b', null, String(live)), document.createTextNode('live'));
+      teller.append(a, b);
+      if (dagNu >= 1 && dagNu <= N) { const c = el('span'); c.append(el('b', null, String(dagNu)), document.createTextNode('vandaag')); teller.append(c); }
+    };
+
+    const bord = el('div', 'cc-bord');
+    card.append(bord);
+    const detail = el('div', 'cc-detail'); detail.hidden = true;
+
+    const maxBereik = Math.max(1, ...Object.values(posts).map((p) => num(p.bereik) || 0));
+    const maan = (d) => {
+      const lit = d >= N ? '<circle cx="9" cy="9" r="7.5"/>' : d >= 14 ? '<path d="M9 1.5 A7.5 7.5 0 0 1 9 16.5 A4 7.5 0 0 1 9 1.5Z"/>' : '<path d="M9 1.5 A7.5 7.5 0 0 1 9 16.5Z"/>';
+      return '<svg class="maantje" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="rgba(203,182,244,.2)" stroke="rgba(246,236,214,.5)" stroke-width=".6"/><g fill="#f6ecd6" style="filter:drop-shadow(0 0 4px rgba(246,236,214,.8))">' + lit + '</g></svg>';
+    };
+    let open = null;
+    const knoppen = {};
+
+    const toonDetail = (d) => {
+      const p = posts[d];
+      Object.values(knoppen).forEach((k) => k.classList.remove('open'));
+      if (!p || open === d) { open = null; detail.hidden = true; return; }
+      open = d; knoppen[d].classList.add('open');
+      detail.hidden = false;
+      detail.textContent = '';
+      const top = el('div', 'top');
+      top.append(el('p', 'dg', 'Dag ' + d + ' · ' + (soortNaam[p.soort] || p.soort || 'Post') + (p.datum ? ' · ' + dt(p.datum) : '')));
+      const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Sluiten'); x.addEventListener('click', () => toonDetail(d));
+      top.append(x);
+      detail.append(top, el('h3', null, p.hook || 'Zonder titel'));
+      const st = el('div', 'cc-stats');
+      const vak = (lab, v) => { const q = el('div'); q.append(el('b', null, v), el('span', null, lab)); st.append(q); };
+      vak('Bereik', f(p.bereik));
+      vak(p.soort === 'reel' ? 'Weergaven' : 'Views', f(p.weergaven));
+      vak('Likes', f(p.likes));
+      vak('Reacties', f(p.reacties));
+      vak('Bewaard', f(p.opgeslagen));
+      vak('Gedeeld', f(p.gedeeld));
+      if (num(p.volgers) !== null) vak('Nieuwe volgers', f(p.volgers));
+      if (num(p.retentie) !== null) vak('Gem. bekeken', Math.round(p.retentie) + '%');
+      if (num(p.skip) !== null) vak('Weggeswiped', Math.round(p.skip) + '%');
+      detail.append(st);
+      if (p.url) { const a = el('a', 'lnk', 'Bekijk op Instagram ↗'); a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; detail.append(a); }
+      detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    const teken = () => {
+      bord.textContent = '';
+      const smal = window.innerWidth < 640;
+      const K = smal ? 4 : 7, R = Math.ceil(N / K), rijH = smal ? 86 : 104;
+      bord.style.height = (R * rijH) + 'px';
+      const pos = [];
+      for (let d = 1; d <= N; d++) {
+        const r = Math.floor((d - 1) / K), i = (d - 1) % K;
+        const kol = r % 2 ? K - 1 - i : i;
+        const marge = smal ? 9 : 6;
+        const xp = marge + (kol + .5) / K * (100 - 2 * marge) + Math.sin(d * 1.7) * (smal ? 2 : 1.4);
+        const yp = (r + .5) / R * 100 + Math.cos(d * 2.3) * (smal ? 4 : 7) / R;
+        pos.push([xp, yp]);
+      }
+      // slingerpad: zachte bochten door alle punten
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'pad'); svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+      const seg = (i) => {
+        const p0 = pos[Math.max(0, i - 1)], p1 = pos[i], p2 = pos[i + 1], p3 = pos[Math.min(N - 1, i + 2)];
+        const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+        return 'M' + p1 + ' C' + c1 + ' ' + c2 + ' ' + p2;
+      };
+      for (let i = 0; i < N - 1; i++) {
+        const klaar = !!posts[i + 2] || isPlan(i + 2);
+        const pad = document.createElementNS(NS, 'path');
+        pad.setAttribute('d', seg(i)); pad.setAttribute('fill', 'none'); pad.setAttribute('vector-effect', 'non-scaling-stroke');
+        pad.setAttribute('stroke', klaar ? 'rgba(236,211,156,.85)' : 'rgba(203,182,244,.28)');
+        pad.setAttribute('stroke-width', klaar ? '2' : '1.5'); pad.setAttribute('stroke-linecap', 'round');
+        pad.setAttribute('stroke-dasharray', klaar ? '1 0' : '2 6');
+        svg.append(pad);
+      }
+      bord.append(svg);
+      for (let d = 1; d <= N; d++) {
+        const p = posts[d];
+        const b = el('button', 'cc-n');
+        b.type = 'button';
+        b.style.left = pos[d - 1][0] + '%'; b.style.top = pos[d - 1][1] + '%';
+        const vorm = el('span', 'vorm'); vorm.innerHTML = STAR;
+        b.append(el('span', 'cirkel'), vorm, el('span', 'nr', String(d)));
+        if (d % 7 === 0) b.insertAdjacentHTML('beforeend', maan(d));
+        if (d === dagNu) b.classList.add('vandaag');
+        if (p) {
+          b.classList.add('live');
+          b.style.setProperty('--sz', (0.92 + 0.5 * Math.sqrt((num(p.bereik) || 0) / maxBereik)).toFixed(2));
+          b.setAttribute('aria-label', 'Dag ' + d + ', live, bereik ' + f(p.bereik) + '. Tik voor de cijfers.');
+          b.addEventListener('click', () => toonDetail(d));
+        } else {
+          const zet = () => { const aan = isPlan(d); b.classList.toggle('plan', aan); b.setAttribute('aria-pressed', aan ? 'true' : 'false'); b.setAttribute('aria-label', 'Dag ' + d + (aan ? ', ingepland' : ', nog niet ingepland') + '. Tik om te wisselen.'); };
+          zet();
+          b.addEventListener('click', () => {
+            zetPlan(d, !isPlan(d)); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+            telBij(); const op = open; teken(); if (op) { open = null; toonDetail(op); }
+          });
+        }
+        if (open === d) b.classList.add('open');
+        knoppen[d] = b;
+        bord.append(b);
+      }
+    };
+    telBij(); teken();
+    let breed = window.innerWidth < 640;
+    window.addEventListener('resize', () => { const nu = window.innerWidth < 640; if (nu !== breed) { breed = nu; teken(); } });
+
+    const lg = el('p', 'cc-legend');
+    lg.innerHTML = '<span><i>◌</i>nog leeg</span><span><i>✦</i>tik = ingepland</span><span><i class="g">✦</i>live, hoe groter hoe meer bereik</span><span><i class="g">☾</i>elke week rond</span>';
+    card.append(lg, detail);
+
+    /* wat werkt: eerst zelf kijken, dan pas Claude */
+    const live = Object.values(posts);
+    const leer = el('div', 'cc-leer');
+    card.append(leer);
+    if (!live.length) {
+      leer.append(el('p', 'hint', 'Zodra je eerste post live staat, worden je sterren goud en zie je hier wat werkt.'));
+      return s;
+    }
+    const som = (k) => live.reduce((t, p) => t + (num(p[k]) || 0), 0);
+    const vStart = num(C.volgers_start);
+    const vd = (D.volgers_dag || []).filter((r) => has(r.volgers) && r.datum >= C.start);
+    const vNu = vd.length ? +vd[vd.length - 1].volgers : null;
+    const tg = el('div', 'cc-tegels');
+    const tgl = (lab, v) => { const q = el('div'); q.append(el('b', null, v), el('span', null, lab)); tg.append(q); };
+    tgl('Volgers sinds dag 1', (vStart !== null && vNu !== null) ? ((vNu - vStart >= 0 ? '+' : '') + nl.format(vNu - vStart)) : '·');
+    tgl('Gem. bereik', nl.format(Math.round(som('bereik') / live.length)));
+    tgl('Bewaard + gedeeld', nl.format(som('opgeslagen') + som('gedeeld')));
+    leer.append(tg);
+
+    const MAATEN = [
+      ['bereik', 'Bereik', (p) => num(p.bereik)],
+      ['bewaar', 'Bewaard + gedeeld', (p) => (num(p.opgeslagen) || 0) + (num(p.gedeeld) || 0)],
+      ['reacties', 'Reacties', (p) => num(p.reacties)],
+      ['volgers', 'Nieuwe volgers', (p) => num(p.volgers)],
+    ];
+    const pills = el('div', 'cc-pills');
+    const staven = el('div', 'cc-staven');
+    const dagen = el('div', 'cc-dagen');
+    for (let d = 1; d <= N; d++) dagen.append(el('span', null, d % 7 === 1 || d === N ? String(d) : ''));
+    const topl = el('ol', 'cc-top');
+    let maat = 'bereik';
+    const vulLeer = () => {
+      const [, , fn] = MAATEN.find((m) => m[0] === maat);
+      [...pills.children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === maat ? 'true' : 'false'));
+      const rij = live.map((p) => ({ p, v: fn(p) })).filter((r) => r.v !== null).sort((a, b) => b.v - a.v);
+      const max = Math.max(1, ...rij.map((r) => r.v));
+      const top = rij.slice(0, 3).map((r) => r.p.dag);
+      staven.textContent = '';
+      for (let d = 1; d <= N; d++) {
+        const p = posts[d]; const v = p ? fn(p) : null;
+        const st = el('button', 'st' + (v === null ? ' leeg' : '') + (top.includes(d) ? ' top3' : ''));
+        st.type = 'button';
+        if (v !== null) {
+          st.style.height = Math.max(4, v / max * 100) + '%';
+          st.setAttribute('aria-label', 'Dag ' + d + ': ' + nl.format(v));
+          if (top.includes(d)) st.append(el('span', 'w', nl.format(v)));
+          st.addEventListener('click', () => { if (open !== d) toonDetail(d); });
+        } else st.tabIndex = -1;
+        staven.append(st);
+      }
+      topl.textContent = '';
+      rij.slice(0, 3).forEach((r, i) => {
+        const li = el('li');
+        li.append(el('span', 'pl', String(i + 1)), el('span', 'h', 'Dag ' + r.p.dag + ' · ' + (r.p.hook || '')), el('span', 'v', nl.format(r.v)));
+        li.addEventListener('click', () => { if (open !== r.p.dag) toonDetail(r.p.dag); });
+        topl.append(li);
+      });
+    };
+    MAATEN.forEach(([k, lab]) => { const b = el('button', null, lab); b.type = 'button'; b.dataset.m = k; b.addEventListener('click', () => { maat = k; vulLeer(); }); pills.append(b); });
+    vulLeer();
+    leer.append(pills, el('div'), topl);
+    leer.children[2].append(staven, dagen);
+
+    const jij = el('div', 'cc-jij');
+    jij.append(el('p', 'vr', 'Wat valt jou op aan je gouden sterren?'));
+    const L = C.lessen;
+    if (L && (L.werkt || L.minder || L.probeer)) {
+      const kn = el('button', 'onthul', 'Laat zien wat Claude opviel');
+      const box = el('div', 'cc-les'); box.hidden = true;
+      [['Dit werkt', L.werkt], ['Doet het minder', L.minder], ['Probeer eens', L.probeer]].forEach(([k, v]) => {
+        if (!v) return; const r = el('div', 'hdrij'); r.append(el('span', 'k', k), el('p', null, v)); box.append(r);
+      });
+      if (L.datum) box.append(el('p', 'datum', 'Gekeken op ' + dt(L.datum)));
+      kn.addEventListener('click', () => { box.hidden = !box.hidden; kn.textContent = box.hidden ? 'Laat zien wat Claude opviel' : 'Verberg weer'; });
+      jij.append(kn, box);
+    } else jij.append(el('p', 'hint', 'Na een paar posts zet Claude hier wat opvalt. Kijk eerst zelf.'));
+    leer.append(jij);
+    return s;
+  }
+
   function show(D) {
     document.getElementById('lock').hidden = true;
     document.getElementById('lock').style.display = 'none';
@@ -765,6 +1068,9 @@
       s.append(ol);
       wrap.append(s);
     }
+
+    /* content challenge */
+    if (D.challenge && D.challenge.start) wrap.append(challengeSectie(D));
 
     /* al gedaan, in drie kolommen */
     if ((D.gedaan || []).length) {
