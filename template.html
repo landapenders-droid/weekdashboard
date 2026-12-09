@@ -1118,7 +1118,8 @@
   };
   function lanceringSectie(D) {
     const V = D.verkoop, doel = V.doel || 1000, n = Math.max(0, +V.aantal || 0);
-    const prijs = V.prijs || 27;
+    const prijsEx = V.prijs_ex || Math.round((V.prijs || 27) / 1.21 * 100) / 100;
+    const eur2 = (v) => '€ ' + new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
     const nieuw = has(V.vorige) ? Math.max(0, n - V.vorige) : 0;
     const s = el('section');
     s.append(head('De ketel van duizend', 'Lanceringsplan Magisch Weekdashboard'));
@@ -1153,7 +1154,7 @@
       eind = e.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: e.getFullYear() !== peil.getFullYear() ? 'numeric' : undefined });
     } else if (n >= doel) eind = 'Gehaald';
     const cijf = el('div', 'lk-cijfers');
-    [[nl.format(n), 'verkocht'], [nl.format(Math.round(tempo * 10) / 10), 'per dag sinds de lancering'], [eur(n * prijs), 'opgehaald tot nu toe'], [eind, 'duizend, in dit tempo']].forEach(([b, t]) => { const c = el('div'); c.append(el('b', null, b), el('span', null, t)); cijf.append(c); });
+    [[nl.format(n), 'verkocht'], [nl.format(Math.round(tempo * 10) / 10), 'per dag sinds de lancering'], [eur2(has(V.verdiend) && V.verdiend_bij === n ? V.verdiend : n * prijsEx), 'verdiend, zonder btw'], [eind, 'duizend, in dit tempo']].forEach(([b, t]) => { const c = el('div'); c.append(el('b', null, b), el('span', null, t)); cijf.append(c); });
     top.append(links, cijf);
     card.append(top);
 
