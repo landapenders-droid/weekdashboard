@@ -449,6 +449,66 @@
     section { margin: 46px 0; }
 
   }
+
+  /* ---------- lanceringsplan: de ketel van duizend ---------- */
+  .lk-card { border-radius: 26px; padding: 26px 24px 22px; position: relative; overflow: hidden; }
+  .lk-card::before { content: ""; position: absolute; inset: -30% -10% auto; height: 70%; background: radial-gradient(ellipse at 50% 0%, rgba(234,182,214,.16), transparent 70%); pointer-events: none; }
+  .lk-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px; align-items: center; position: relative; }
+  .lk-veld { display: grid; grid-template-columns: repeat(40, 1fr); gap: 3px; padding: 14px; border-radius: 18px 18px 40px 40px; background: radial-gradient(120% 90% at 50% 100%, rgba(106,59,176,.35), rgba(15,8,32,.55)); border: 1px solid var(--line); box-shadow: inset 0 0 30px rgba(10,4,30,.6); }
+  .lk-veld i { display: block; aspect-ratio: 1; border-radius: 50%; background: rgba(203,182,244,.13); }
+  .lk-veld i.v { background: var(--gold); box-shadow: 0 0 5px rgba(236,211,156,.85); }
+  .lk-veld i.n { background: var(--rose); box-shadow: 0 0 7px rgba(234,182,214,.95); }
+  .lk-veld i.m { outline: 1px solid rgba(236,211,156,.55); outline-offset: 1px; }
+  .lk-onder { text-align: center; font-size: .8rem; color: var(--muted); margin: 10px 0 0; }
+  .lk-onder b { color: var(--gold); font-weight: 400; } .lk-onder em { color: var(--rose); font-style: normal; }
+  .lk-cijfers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lk-cijfers div { border: 1px solid var(--line); border-radius: 16px; padding: 12px 10px; text-align: center; background: rgba(203,182,244,.05); }
+  .lk-cijfers b { display: block; font-family: var(--serif); font-weight: 300; font-size: 1.9rem; line-height: 1.1; color: var(--lav-soft); font-variant-numeric: lining-nums tabular-nums; }
+  .lk-cijfers div:first-child b { color: var(--gold); text-shadow: 0 0 14px rgba(236,211,156,.4); }
+  .lk-cijfers span { font-size: .72rem; color: var(--muted); letter-spacing: .04em; }
+  .lk-mijl { display: flex; justify-content: space-between; position: relative; margin: 26px 6px 6px; }
+  .lk-mijl::before { content: ""; position: absolute; left: 14px; right: 14px; top: 14px; height: 2px; background: rgba(203,182,244,.2); border-radius: 2px; }
+  .lk-mijl .bar { position: absolute; left: 14px; top: 14px; height: 2px; background: linear-gradient(90deg, var(--rose), var(--gold)); box-shadow: 0 0 8px rgba(236,211,156,.7); border-radius: 2px; }
+  .lk-m { position: relative; z-index: 1; text-align: center; width: 70px; }
+  .lk-m .b { width: 30px; height: 30px; margin: 0 auto; border-radius: 50%; border: 1.5px solid var(--line); background: var(--deep); display: flex; align-items: center; justify-content: center; font-size: .8rem; color: var(--muted); }
+  .lk-m.ok .b { border-color: var(--gold); color: var(--night); background: var(--gold); box-shadow: 0 0 14px rgba(236,211,156,.7); }
+  .lk-m .g { font-family: var(--serif); font-size: 1.15rem; color: var(--lav-soft); margin: 4px 0 0; line-height: 1.1; }
+  .lk-m .w { font-size: .68rem; color: var(--muted); margin: 0; line-height: 1.3; }
+  .lk-ketel { display: flex; flex-direction: column; align-items: center; margin: 30px 0 6px; text-align: center; }
+  .lk-roer { font-family: var(--serif); font-size: 1.15rem; letter-spacing: .04em; color: var(--night); background: linear-gradient(135deg, var(--gold), #f3c6dd); border: 0; border-radius: 999px; padding: 12px 26px; cursor: pointer; box-shadow: 0 0 22px rgba(236,211,156,.45); }
+  .lk-roer:hover { filter: brightness(1.06); }
+  .lk-spreuk { min-height: 3.2em; margin: 14px auto 0; max-width: 520px; font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.3; color: var(--rose); }
+  .lk-spreuk small { display: block; font-family: var(--sans); font-style: normal; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .lk-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 26px 0 16px; }
+  .lk-tab { font: inherit; font-size: .85rem; color: var(--lav); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+  .lk-tab[aria-selected=true] { color: var(--night); background: var(--lav-soft); border-color: var(--lav-soft); }
+  .lk-tab .t { font-size: .7rem; opacity: .75; margin-left: 4px; }
+  .lk-paneel { border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; background: rgba(15,8,32,.25); }
+  .lk-paneel .intro { margin: 0 0 10px; font-size: .9rem; color: var(--muted); font-style: italic; }
+  .lk-lijst { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .lk-lijst li { display: flex; gap: 12px; align-items: flex-start; padding: 8px 6px; border-radius: 12px; transition: background .4s; }
+  .lk-lijst li .tick { margin-top: 2px; }
+  .lk-lijst li p { margin: 0; line-height: 1.4; }
+  .lk-lijst li p span { display: block; font-size: .8rem; color: var(--muted); }
+  .lk-lijst li.is-done p { opacity: .5; text-decoration: line-through; text-decoration-color: rgba(236,211,156,.6); }
+  .lk-lijst li.gloei { background: rgba(236,211,156,.14); box-shadow: 0 0 0 1px rgba(236,211,156,.45); }
+  .lk-voortgang { text-align: center; font-size: .8rem; color: var(--muted); margin: 12px 0 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lk-veld i.n { animation: twinkle 2.4s ease-in-out infinite; }
+    .lk-roer.bubbel { animation: bubbel .6s ease; }
+    @keyframes bubbel { 0% { transform: scale(1) rotate(0); } 30% { transform: scale(1.08) rotate(-3deg); } 60% { transform: scale(.97) rotate(2deg); } 100% { transform: scale(1) rotate(0); } }
+    .lk-spreuk.nieuw { animation: opstijgen .7s ease; }
+    @keyframes opstijgen { from { opacity: 0; transform: translateY(10px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+  }
+  @media (max-width: 760px) {
+    .lk-top { grid-template-columns: 1fr; }
+    .lk-veld { gap: 2px; padding: 10px; }
+  }
+  @media (max-width: 640px) {
+    .lk-card { padding: 18px 12px 16px; }
+    .lk-m { width: 52px; } .lk-m .w { display: none; }
+    .lk-paneel { padding: 12px 8px; }
+  }
 </style>
 </head>
 <body>
@@ -1012,6 +1072,156 @@
     return s;
   }
 
+  /* ---------- lanceringsplan: de ketel van duizend ---------- */
+  const LK_SPOREN = [
+    { k: 'mail', naam: 'Mailen', intro: 'Je warmste mensen eerst. Zij kennen je al.', ideeen: [
+      ['Verhaalmail: van kip zonder kop naar rust', 'Waarom je hem bouwde, met een screenshot'],
+      ['Mail naar The Magical Mailing List', 'Kort, persoonlijk, link naar de betaalpagina'],
+      ['Mail naar Special Offers', 'Zelfde verhaal, iets zakelijker'],
+      ['Social proof mail: "al … mensen gingen je voor"', 'Met 2 of 3 echte reacties van kopers'],
+      ['Vragenmail: gratis of betaald Claude?', 'Haalt de twijfel weg, link naar de salestekst'],
+      ['Eerlijke mail vóór een prijsstapje', 'Echte deadline, geen nepdruk'],
+    ] },
+    { k: 'wie', naam: 'Wie mailen', intro: 'Mensen die jou al vertrouwen, plus mensen met een eigen publiek.', ideeen: [
+      ['Oud-cursisten Opleiding Healing Fotograaf', 'Persoonlijk berichtje, ze kennen je magie'],
+      ['Leden Sacred Self-Love Journey', 'Post in de ledenomgeving op The Huddle'],
+      ['Dance Therapy-lijst', 'Kort en speels, met je eigen dashboard erbij'],
+      ['Shootklanten van dit jaar', 'Veel ondernemers, die hebben er echt wat aan'],
+      ['3 collega-ondernemers met een eigen lijst', 'Vraag of ze hem willen delen (affiliate?)'],
+      ['Shout-out in Helderziend', 'Korte vermelding aan het eind van een aflevering'],
+    ] },
+    { k: 'post', naam: 'Posts', intro: 'Laat zien, niet uitleggen. Het dashboard verkoopt zichzelf.', ideeen: [
+      ['Reel: schermopname van je bewegende dashboard', 'Hook: "Zo begin ik elke maandag zonder chaos"'],
+      ['Carousel: de 6 vibes naast elkaar', 'Vraag: welke vibe ben jij? (comment = codewoord)'],
+      ['Reel: mijn ochtend met koffie en dashboard', 'Rustige b-roll, tekst in beeld'],
+      ['Carousel met screenshots van kopers', 'Met toestemming, echte dashboards'],
+      ['Stories: teller "al … mensen gingen je voor"', 'Elke week updaten, poll erbij'],
+      ['Herhaal de DAZZLE-post', 'Gratis uitleg + codewoord, werkte al'],
+    ] },
+    { k: 'kopers', naam: 'Kopers als fans', intro: 'Iets dat een vriendin laat zien, wil je zelf ook.', ideeen: [
+      ['Vraag kopers om een story met tag', 'Jij repost, zij voelen zich gezien'],
+      ['Reviewmail na 7 dagen in MailBlue', 'Eén vraag: wat is er veranderd in je week?'],
+      ['Galerij van kopersdashboards op de salespagina', 'Echte voorbeelden overtuigen het best'],
+      ['Deel-tip in de bedankmail', '"Ken je iemand die dit nodig heeft?"'],
+    ] },
+    { k: 'ads', naam: 'Advertentie', intro: 'Pas als je weet wat werkt. Dan zet je er brandstof onder.', ideeen: [
+      ['Kies de reel die organisch het best loopt', 'Kijk naar bewaard en gedeeld'],
+      ['Boost een week met een klein budget', 'Bijvoorbeeld € 5 per dag, doel: betaalpagina'],
+      ['Doelgroep: lijkt op je kopers en volgers', 'Spirituele en creatieve ondernemers'],
+      ['Na een week evalueren', 'Kosten per verkoop onder € 27? Dan doorgaan'],
+    ] },
+  ];
+  const LK_MIJL = [[10, 'Eerste vonkjes'], [50, 'Bubbels'], [100, 'Prijsstapje?'], [250, 'Kwart ketel'], [500, 'Halverwege dansje'], [1000, 'Ketel vol']];
+  const lkStore = {
+    load() { try { return JSON.parse(localStorage.getItem('lp-lancering-1000') || '{}'); } catch (e) { return {}; } },
+    save(o) { try { localStorage.setItem('lp-lancering-1000', JSON.stringify(o)); } catch (e) {} },
+  };
+  function lanceringSectie(D) {
+    const V = D.verkoop, doel = V.doel || 1000, n = Math.max(0, +V.aantal || 0);
+    const prijs = V.prijs || 27;
+    const nieuw = has(V.vorige) ? Math.max(0, n - V.vorige) : 0;
+    const s = el('section');
+    s.append(head('De ketel van duizend', 'Lanceringsplan Magisch Weekdashboard'));
+    const card = el('div', 'card lk-card');
+
+    /* 1000 stipjes: elke stip is iemand met meer rust in de week */
+    const top = el('div', 'lk-top');
+    const links = el('div');
+    const veld = el('div', 'lk-veld'); veld.setAttribute('role', 'img');
+    veld.setAttribute('aria-label', nl.format(n) + ' van de ' + nl.format(doel) + ' verkocht');
+    const mijlSet = new Set(LK_MIJL.map((m) => m[0]));
+    const frag = document.createDocumentFragment();
+    for (let i = 1; i <= doel; i++) {
+      const d = el('i');
+      if (i <= n) d.className = i > n - nieuw ? 'n' : 'v';
+      if (mijlSet.has(i)) d.classList.add('m');
+      frag.append(d);
+    }
+    veld.append(frag);
+    const ond = el('p', 'lk-onder');
+    ond.innerHTML = 'Elke stip is iemand met meer overzicht in de week. <b>Goud</b> is binnen' + (nieuw ? ', <em>roze</em> is nieuw sinds ' + (V.vorige_peildatum || 'vorige keer') : '') + '.';
+    links.append(veld, ond);
+
+    /* cijfers */
+    const start = new Date((V.start || '2026-12-07') + 'T12:00:00');
+    const peil = new Date(((D.datum) || new Date().toISOString().slice(0, 10)) + 'T12:00:00');
+    const dagen = Math.max(1, Math.round((peil - start) / 864e5) + 1);
+    const tempo = n / dagen;
+    let eind = '·';
+    if (tempo > 0 && n < doel) {
+      const e = new Date(peil.getTime() + Math.ceil((doel - n) / tempo) * 864e5);
+      eind = e.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: e.getFullYear() !== peil.getFullYear() ? 'numeric' : undefined });
+    } else if (n >= doel) eind = 'Gehaald';
+    const cijf = el('div', 'lk-cijfers');
+    [[nl.format(n), 'verkocht'], [nl.format(Math.round(tempo * 10) / 10), 'per dag sinds de lancering'], [eur(n * prijs), 'opgehaald tot nu toe'], [eind, 'duizend, in dit tempo']].forEach(([b, t]) => { const c = el('div'); c.append(el('b', null, b), el('span', null, t)); cijf.append(c); });
+    top.append(links, cijf);
+    card.append(top);
+
+    /* mijlpalen */
+    const mijl = el('div', 'lk-mijl');
+    const bar = el('div', 'bar'); mijl.append(bar);
+    let bereikt = -1;
+    LK_MIJL.forEach(([g, w], i) => { const ok = n >= g; if (ok) bereikt = i; const m = el('div', 'lk-m' + (ok ? ' ok' : '')); m.append(el('div', 'b', ok ? '✦' : '')); m.append(el('p', 'g', nl.format(g)), el('p', 'w', w)); mijl.append(m); });
+    const vorigG = bereikt >= 0 ? LK_MIJL[bereikt][0] : 0, volgend = LK_MIJL[Math.min(bereikt + 1, LK_MIJL.length - 1)][0];
+    const stap = 1 / (LK_MIJL.length - 1);
+    const frac = bereikt < 0 ? 0 : bereikt >= LK_MIJL.length - 1 ? 1 : (bereikt + Math.min(1, (n - vorigG) / (volgend - vorigG))) * stap;
+    bar.style.width = 'calc((100% - 28px) * ' + frac.toFixed(3) + ')';
+    card.append(mijl);
+
+    /* de ideeën */
+    const st = lkStore.load();
+    const lis = [];
+    const tabs = el('div', 'lk-tabs'); tabs.setAttribute('role', 'tablist');
+    const paneel = el('div', 'lk-paneel');
+    const voortgang = el('p', 'lk-voortgang');
+    const telAf = () => { const tot = LK_SPOREN.reduce((a, sp) => a + sp.ideeen.length, 0); const af = Object.values(st).filter(Boolean).length; voortgang.textContent = af + ' van de ' + tot + ' ideetjes gedaan'; tabs.querySelectorAll('.lk-tab').forEach((b) => { const sp = LK_SPOREN.find((x) => x.k === b.dataset.k); b.querySelector('.t').textContent = sp.ideeen.filter((_, i) => st[sp.k + i]).length + '/' + sp.ideeen.length; }); };
+    const toon = (k, gloeiId) => {
+      tabs.querySelectorAll('.lk-tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === k ? 'true' : 'false'));
+      const sp = LK_SPOREN.find((x) => x.k === k);
+      paneel.replaceChildren(el('p', 'intro', sp.intro));
+      const ul = el('ul', 'lk-lijst');
+      sp.ideeen.forEach(([t, h], i) => {
+        const id = sp.k + i;
+        const li = el('li'); li.dataset.id = id;
+        const b = el('button', 'tick', '✓'); b.type = 'button'; b.setAttribute('aria-label', t + ' afvinken');
+        const zet = () => { li.classList.toggle('is-done', !!st[id]); b.setAttribute('aria-pressed', st[id] ? 'true' : 'false'); };
+        zet();
+        b.addEventListener('click', () => { st[id] = !st[id]; lkStore.save(st); zet(); telAf(); });
+        const p = el('p', null, t); p.append(el('span', null, h));
+        li.append(b, p); ul.append(li);
+        if (id === gloeiId) { li.classList.add('gloei'); setTimeout(() => li.classList.remove('gloei'), 2600); }
+      });
+      paneel.append(ul);
+    };
+    LK_SPOREN.forEach((sp, i) => {
+      const b = el('button', 'lk-tab', sp.naam); b.type = 'button'; b.dataset.k = sp.k; b.setAttribute('role', 'tab');
+      b.append(el('span', 't'));
+      b.addEventListener('click', () => toon(sp.k));
+      tabs.append(b);
+    });
+
+    /* speels: roer in de ketel, krijg één ideetje dat nog openstaat */
+    const ketel = el('div', 'lk-ketel');
+    const roer = el('button', 'lk-roer', 'Roer in de ketel'); roer.type = 'button';
+    const spreuk = el('p', 'lk-spreuk'); spreuk.setAttribute('aria-live', 'polite');
+    spreuk.textContent = 'Geen zin om te kiezen? Roer even, dan kiest de ketel voor je.';
+    roer.addEventListener('click', () => {
+      const open = [];
+      LK_SPOREN.forEach((sp) => sp.ideeen.forEach(([t], i) => { if (!st[sp.k + i] && !(sp.k === 'ads' && n < 50)) open.push([sp, i, t]); }));
+      roer.classList.remove('bubbel'); void roer.offsetWidth; roer.classList.add('bubbel');
+      spreuk.classList.remove('nieuw'); void spreuk.offsetWidth; spreuk.classList.add('nieuw');
+      if (!open.length) { spreuk.textContent = 'Alles gedaan. Ga maar lekker dansen, heks.'; return; }
+      const [sp, i, t] = open[Math.floor(Math.random() * open.length)];
+      spreuk.replaceChildren(el('small', null, 'De ketel zegt · ' + sp.naam), document.createTextNode(t));
+      toon(sp.k, sp.k + i);
+    });
+    ketel.append(roer, spreuk);
+    card.append(ketel, tabs, paneel, voortgang);
+    toon('mail'); telAf();
+    s.append(card);
+    return s;
+  }
+
   function show(D) {
     document.getElementById('lock').hidden = true;
     document.getElementById('lock').style.display = 'none';
@@ -1109,6 +1319,9 @@
 
     /* content challenge */
     if (D.challenge && D.challenge.start) wrap.append(challengeSectie(D));
+
+    /* lanceringsplan naar 1000 */
+    if (D.verkoop && has(D.verkoop.aantal)) wrap.append(lanceringSectie(D));
 
     /* al gedaan, in drie kolommen */
     if ((D.gedaan || []).length) {
