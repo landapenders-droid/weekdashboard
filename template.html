@@ -1117,10 +1117,10 @@
     save(o) { try { localStorage.setItem('lp-lancering-1000', JSON.stringify(o)); } catch (e) {} },
   };
   function lanceringSectie(D) {
-    const V = D.verkoop, doel = V.doel || 1000, n = Math.max(0, +V.aantal || 0);
+    const V = D.verkoop, doel = V.doel || 1000, T = +V.testers || 0, n = Math.max(0, (+V.aantal || 0) - T);
     const prijsEx = V.prijs_ex || Math.round((V.prijs || 27) / 1.21 * 100) / 100;
     const eur2 = (v) => '€ ' + new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
-    const nieuw = has(V.vorige) ? Math.max(0, n - V.vorige) : 0;
+    const nieuw = has(V.vorige) ? Math.max(0, n - Math.max(0, V.vorige - T)) : 0;
     const s = el('section');
     s.append(head('De ketel van duizend', 'Lanceringsplan Magisch Weekdashboard'));
     const card = el('div', 'card lk-card');
@@ -1289,9 +1289,9 @@
       ico(tile('Omzet ' + ((D.jaar && D.jaar.jaar) || '2026'), D.jaar && has(D.jaar.omzet) ? eur(D.jaar.omzet) : null, D.jaar && D.jaar.peildatum ? ((has(D.jaar.vorige_omzet) && D.jaar.omzet - D.jaar.vorige_omzet > 0) ? '+' + eur(D.jaar.omzet - D.jaar.vorige_omzet) + ' sinds ' + (D.jaar.vorige_peildatum || 'vorige keer') : 'Moneybird, ' + D.jaar.peildatum) : 'Uit Moneybird'), 'munt'),
     );
     if (D.verkoop && has(D.verkoop.aantal)) {
-      const V = D.verkoop, doel = V.doel || 1000, n = +V.aantal;
+      const V = D.verkoop, doel = V.doel || 1000, n = Math.max(0, +V.aantal - (+V.testers || 0));
       const rest = Math.max(0, doel - n);
-      const bij = has(V.vorige) && n - V.vorige > 0 ? ' · +' + nl.format(n - V.vorige) + ' nieuw' : '';
+      const bij = has(V.vorige) && +V.aantal - V.vorige > 0 ? ' · +' + nl.format(+V.aantal - V.vorige) + ' nieuw' : '';
       const t = ico(tile('Dashboards verkocht', nl.format(n), rest ? 'Nog ' + nl.format(rest) + ' tot de ' + nl.format(doel) + bij : 'Ketel vol! ' + nl.format(doel) + ' verkocht ✦'), 'drank');
       const vb = el('div', 'voort'); const vi = el('i'); vi.style.width = Math.max(1, Math.min(100, n / doel * 100)) + '%'; vb.append(vi); t.querySelector('.num').after(vb);
       t.title = 'Op weg naar ' + nl.format(doel) + ' verkochte Magisch Weekdashboards';
