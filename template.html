@@ -300,6 +300,7 @@
   .pr-bol .drup { position: absolute; width: 4px; height: 7px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--lav); opacity: 0; left: 12px; top: 30px; }
   .pr-p .n { display: block; font-family: var(--serif); font-size: 1rem; line-height: 1.1; margin-top: 6px; color: var(--lav-soft); }
   .pr-p .s { display: block; font-size: .56rem; letter-spacing: .18em; text-transform: uppercase; color: var(--rose); margin-top: 3px; }
+  .pr-p .w { display: block; font-size: .72rem; line-height: 1.2; color: var(--muted); margin-top: 3px; }
   .pr-p.laat .s { color: var(--late); }
   .pr-p.klaar .pr-bol { border-color: var(--gold); background: radial-gradient(circle at 35% 30%, rgba(236,211,156,.35), rgba(106,59,176,.5) 60%, rgba(15,8,32,.8)); box-shadow: 0 0 22px rgba(236,211,156,.45), inset 0 0 14px rgba(236,211,156,.3); }
   .pr-p.klaar .s { color: var(--gold); }
@@ -1762,7 +1763,7 @@
           const zg = el('span', 'zegen');
           [[-26, -22], [28, -18], [-30, 14], [30, 18], [0, -34]].forEach(([tx, ty], k) => { const z = starEl(''); z.style.left = '50%'; z.style.top = '40%'; z.style.setProperty('--tx', tx + 'px'); z.style.setProperty('--ty', ty + 'px'); z.style.setProperty('--dl', (0.5 + k * 0.08) + 's'); zg.append(z); });
           bol.append(zg);
-          b.append(bol, el('span', 'n', p.naam), el('span', 's', r.klaar ? '✦ gezegend' : r.over < 0 ? 'dorst!' : 'vandaag'));
+          b.append(bol, el('span', 'n', p.naam), el('span', 'w', p.waar || ''), el('span', 's', r.klaar ? '✦ gezegend' : r.over < 0 ? 'dorst!' : 'vandaag'));
           b.setAttribute('aria-label', p.naam + (r.klaar ? ': water gegeven, tik om terug te zetten' : ': tik als je water hebt gegeven'));
           b.setAttribute('aria-pressed', r.klaar ? 'true' : 'false');
         };
