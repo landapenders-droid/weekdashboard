@@ -297,6 +297,12 @@
   .pr-bol { position: relative; width: 74px; height: 74px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
     background: radial-gradient(circle at 35% 30%, rgba(235,226,252,.22), rgba(63,31,122,.55) 60%, rgba(15,8,32,.8)); border: 1.5px solid rgba(234,182,214,.65); box-shadow: 0 0 18px rgba(234,182,214,.3), inset 0 0 14px rgba(203,182,244,.25); }
   .pr-bol svg.g { width: 54px; height: 46px; overflow: visible; rotate: -12deg; transform-origin: 40% 70%; }
+  .pr-bol.metfoto { overflow: visible; }
+  .pr-bol .foto { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); border-radius: 50%; object-fit: cover; display: block; }
+  .pr-bol .hoek { position: absolute; right: -10px; bottom: -6px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, rgba(106,59,176,.95), rgba(15,8,32,.95)); border: 1.5px solid var(--gold); box-shadow: 0 0 10px rgba(236,211,156,.45); }
+  .pr-bol .hoek svg.g { width: 26px; height: 22px; }
+  .pr-bol.metfoto .drup { top: 54px; z-index: 2; }
   .pr-bol .drup { position: absolute; width: 4px; height: 7px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--lav); opacity: 0; left: 12px; top: 30px; }
   .pr-p .n { display: block; font-family: var(--serif); font-size: 1rem; line-height: 1.1; margin-top: 6px; color: var(--lav-soft); }
   .pr-p .s { display: block; font-size: .56rem; letter-spacing: .18em; text-transform: uppercase; color: var(--rose); margin-top: 3px; }
@@ -322,7 +328,7 @@
     @keyframes prZegen { 0% { opacity: 0; scale: .2; translate: 0 0; } 30% { opacity: 1; } 100% { opacity: 0; scale: 1.1; translate: var(--tx) var(--ty); } }
     .pr-rust { animation: twinkle 4s ease-in-out infinite; }
   }
-  @media (max-width: 640px) { .pr-p { width: 84px; } .pr-bol { width: 66px; height: 66px; } }
+  @media (max-width: 640px) { .pr-p { width: 84px; } .pr-bol { width: 66px; height: 66px; } .pr-bol .hoek { width: 30px; height: 30px; } .pr-bol .hoek svg.g { width: 22px; height: 19px; } }
 
   /* orakel: tarot + jouw design */
   .orakel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
@@ -1748,6 +1754,7 @@
         const morgen = lijst.filter((p) => { const r = status(p); return !r.klaar && r.over === 1; }).length;
         straks.textContent = morgen ? 'Morgen ' + morgen + (morgen === 1 ? ' plantje' : ' plantjes') + ' ☾' : '';
       };
+      const fotoMist = new Set();
       vandaagLijst.forEach((p, i) => {
         const b = el('button', 'pr-p'); b.type = 'button';
         let h = 3; for (const ch of p.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -1758,8 +1765,16 @@
           b.classList.toggle('klaar', r.klaar); b.classList.toggle('laat', !r.klaar && r.over < 0);
           b.textContent = '';
           const bol = el('span', 'pr-bol');
-          bol.append(gieter(r.klaar ? 1 : 0.12, 'r' + i));
-          for (let k = 0; k < 3; k++) { const dr = el('span', 'drup'); dr.style.left = (8 + k * 4) + 'px'; dr.style.setProperty('--dl', (0.25 + k * 0.12) + 's'); bol.append(dr); }
+          const metFoto = !fotoMist.has(p.id);
+          if (metFoto) {
+            bol.classList.add('metfoto');
+            const img = new Image(); img.className = 'foto'; img.alt = ''; img.decoding = 'async';
+            img.addEventListener('error', () => { fotoMist.add(p.id); teken(); });
+            img.src = 'planten/' + encodeURIComponent(p.id) + '.jpg';
+            bol.append(img);
+            const hk = el('span', 'hoek'); hk.append(gieter(r.klaar ? 1 : 0.12, 'r' + i)); bol.append(hk);
+          } else bol.append(gieter(r.klaar ? 1 : 0.12, 'r' + i));
+          for (let k = 0; k < 3; k++) { const dr = el('span', 'drup'); dr.style.left = ((metFoto ? 42 : 8) + k * 4) + 'px'; dr.style.setProperty('--dl', (0.25 + k * 0.12) + 's'); bol.append(dr); }
           const zg = el('span', 'zegen');
           [[-26, -22], [28, -18], [-30, 14], [30, 18], [0, -34]].forEach(([tx, ty], k) => { const z = starEl(''); z.style.left = '50%'; z.style.top = '40%'; z.style.setProperty('--tx', tx + 'px'); z.style.setProperty('--ty', ty + 'px'); z.style.setProperty('--dl', (0.5 + k * 0.08) + 's'); zg.append(z); });
           bol.append(zg);
