@@ -643,7 +643,7 @@ textarea.veld{display:block;min-height:64px;resize:vertical}
 .stap{display:flex;gap:14px;margin-top:22px}.stap>b{flex:none;width:36px;height:36px;border-radius:50%;
   display:grid;place-items:center;background:var(--accent);color:var(--op);font:400 19px Lato}
 .stap strong{font-weight:400;font-size:19px;color:var(--accent)}.stap .knop{margin-top:12px}
-.plan .tip{margin-top:24px;padding-top:16px;border-top:1px solid var(--lijn)}
+.plan .tip{margin-top:22px}
 a.knop{display:inline-flex;align-items:center;text-decoration:none}
 .kruis{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font-size:22px;opacity:.6}
 .dagen{display:grid;gap:8px}
@@ -855,40 +855,37 @@ function terugzetten(v){try{const t=v.value.split('dashboard:')[1].trim(), voor=
   catch(e){meld('Dit is geen hele reservekopie. Plak alles, vanaf dashboard:')}}
 // Plan mijn week: een kaart die stap voor stap vertelt wat er gebeurt
 const vinger=matchMedia('(pointer:coarse)').matches;
-function zetTop3(tekst){const b=BLOKKEN.find(x=>x.max===3)||BLOKKEN.find(x=>x.soort==='taken'), voor=JSON.stringify(S);
+function zetTop3(tekst){
+  const b=BLOKKEN.find(x=>x.max===3)||BLOKKEN.find(x=>x.soort==='taken'), voor=JSON.stringify(S);
   const r=tekst.split(/\n+/).map(t=>t.replace(/^\s*([-*•✦]|\d+[.)])\s*/,'').trim()).filter(t=>t&&!t.startsWith('```'));
   if(tekst.trim().startsWith('Mijn week,'))
-    return meld('Dit is nog je eigen week. Kopieer eerst het antwoord van Claude');
+    return meld('Dit is nog je eigen week. Kopieer eerst de top 3 van Claude (stap 3)');
   if(!r.length||r.length>5)return meld('Kopieer alleen de drie regels van je top 3, niet het hele antwoord');
-  zet(b,r.slice(0,b.max||5).map(t=>({t}))); S.plan=null; bezig=null; bewaar(); teken(); planKaart();
+  zet(b,r.slice(0,b.max||5).map(t=>({t}))); S.plan=S.kopie=null; bezig=null; bewaar(); teken(); planKaart();
   op('blok-'+b.id).scrollIntoView({behavior:'smooth',block:'center'}); meld('Je nieuwe top 3 staat erin!',voor)}
 async function haalOp(){try{const t=await navigator.clipboard.readText(); if(!t.trim())throw 0; zetTop3(t)}
   catch(e){vel('','Plak hier de top 3 van Claude:',v=>knop('Zet erin',()=>{const t=v.value;
     op('vel').replaceChildren();zetTop3(t)},'vol')); op('vel').querySelector('textarea').focus()}}
 function planKaart(){
   const stap=(n,kop,tekst,...rest)=>maak('div',{className:'stap'},maak('b',{},''+n),
-    maak('div',{},maak('strong',{},kop),maak('p',{},tekst),...rest));
-  op('plan').replaceChildren(...(S.plan!==iso()?[knop('Plan mijn week met Claude',async()=>{
-      if(await deel(mijnWeek()+VRAAG)){S.plan=iso();bewaar();planKaart();
-        op('plan').scrollIntoView({behavior:'smooth',block:'start'})}},'vol'),
+    maak('div',{},maak('strong',{},kop),maak('p',{},tekst),...rest)), af=S.kopie===iso();
+  op('plan').replaceChildren(...(S.plan!==iso()?[knop('Plan mijn week met Claude',()=>{S.plan=iso();S.kopie=null;
+      bewaar();planKaart();op('plan').scrollIntoView({behavior:'smooth',block:'start'})},'vol'),
     maak('p',{},'Te veel op je bordje? Claude kijkt mee en stelt je top 3 voor.')]:[
-    maak('div',{className:'blok'},maak('h2',{},'Gelukt! Je week is gekopieerd'),
-      maak('p',{},'Je '+(vinger?'telefoon':'computer')+' onthoudt nu wat er op je dashboard staat, met de vraag '+
-        'aan Claude erbij. Je ziet er zelf niks van. Zo gaat het verder:'),
-      stap(1,'Ga naar Claude','Tik op deze knop. Je dashboard blijft gewoon bestaan.',
-        maak('a',{className:'knop vol',href:'https://claude.ai/new',target:'_blank',rel:'noopener'},'Open Claude')),
-      stap(2,'Zet je week erin',vinger?'Houd je vinger even op het vak waar je kunt typen. Er komt een klein '+
-        'menu. Tik op "Plak". Je week staat er nu. Tik op het pijltje om te versturen.':'Klik in het vak waar '+
-        'je kunt typen. Druk op Ctrl en V (op een Mac: Cmd en V). Je week staat er nu. Druk op Enter.'),
-      stap(3,'Kopieer het antwoord','Claude geeft je drie taken in een vakje. Tik bij dat vakje op het '+
-        'kopieerknopje (twee blaadjes op elkaar). Kom dan hier terug.'),
-      stap(4,'Klaar? Tik hier','Je dashboard zet de drie taken voor je in je top 3.'+
-        (vinger?' Vraagt je telefoon of je wilt plakken? Tik dan op "Plak".':''),
-        knop('Zet mijn top 3 erin',haalOp,'vol')),
-      maak('p',{className:'tip'},'Tip: stuur bij stap 2 ook een foto of screenshot van je agenda mee. Dan houdt '+
-        'Claude rekening met je afspraken.'),
-      maak('div',{className:'rij'},knop('Kopieer opnieuw',()=>deel(mijnWeek()+VRAAG,'Je week is weer gekopieerd')),
-        knop('Stoppen',()=>{S.plan=null;bewaar();planKaart()})))]))}
+    maak('div',{className:'blok'},maak('h2',{},'Plan je week met Claude'),
+      maak('p',{},'Je kopieert je week naar Claude. Claude geeft je een top 3 terug, en die plak je hier.'),
+      stap(1,'Kopieer je week','Met deze knop kopieer je je taken, afspraken en cijfers, met de vraag aan '+
+        'Claude erbij. Je braindump gaat niet mee.',knop(af?'✓ Gekopieerd':'Kopieer mijn week',async()=>{if(await deel(mijnWeek()+VRAAG,
+          'Gekopieerd! Nu kun je het plakken in Claude')){S.kopie=iso();bewaar();planKaart()}},af?'':'vol')),
+      stap(2,'Plak hem in Claude','Open Claude'+(vinger?', houd je vinger op het tekstvak en kies "Plak".':
+        ', klik in het tekstvak en plak met Ctrl + V (Mac: Cmd + V).')+' Voeg een screenshot van je agenda toe als '+
+        'je wilt, en verstuur het.',maak('a',{className:'knop vol',href:'https://claude.ai/new',target:'_blank',
+        rel:'noopener'},'Open Claude')),
+      stap(3,'Kopieer je nieuwe top 3','Claude zet drie taken in een vakje. '+(vinger?'Tik':'Klik')+' op het '+
+        'kopieerknopje bij dat vakje en kom hier terug.'),
+      stap(4,'Plak hem in je dashboard','Met deze knop plak je de drie taken in je top 3.'+
+        (vinger?' Vraagt je telefoon om toestemming? Kies "Plak".':''),knop('Plak mijn top 3',haalOp,'vol')),
+      maak('div',{className:'rij tip'},knop('Sluiten',()=>{S.plan=S.kopie=null;bewaar();planKaart()})))]))}
 
 function meer(){
   const s=knop('Blokken schikken',()=>{if(bezig)ruimOp();schik=!schik;
