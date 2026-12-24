@@ -638,6 +638,7 @@ textarea.veld{display:block;min-height:64px;resize:vertical}
 .knop.vol{background:var(--accent);color:var(--op)}
 .knop.stil{border:0;padding:8px 0;color:var(--accent);text-align:left}
 .rij{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.plan{text-align:center;margin:26px auto 18px;max-width:420px}.plan p{margin:10px 0 0;font-size:15px;opacity:.8}
 .kruis{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font-size:22px;opacity:.6}
 .dagen{display:grid;gap:8px}
 .dag{border:1px solid var(--lijn);border-radius:14px;padding:10px 12px;white-space:pre-line;
@@ -832,9 +833,9 @@ const VRAAG='\n\nKijk met me mee. Ik stuur er een screenshot of foto van mijn ag
   'top 3 voor deze week voor: precies drie korte regels in een blokje dat ik in één keer kan kopiëren.';
 function mijnWeek(){return 'Mijn week, '+weekNr()+'\n'+volgorde().filter(b=>b.soort!=='tekst').map(b=>{
   const d=data(b); return '\n'+b.titel+'\n'+(b.soort==='week'?DAG.slice(0,b.dagen).map((n,i)=>
-    n+': '+(d[i]||'vrij').replace(/\n/g,', ')).join('\n'):b.soort==='aftel'?d.t+' '+d.d:
-    b.soort==='cijfer'?d.map(x=>x.d+': '+x.n).join('\n'):
-    d.map(x=>(x.af?'[af] ':'- ')+x.t+(x.d?' ('+x.d+')':'')).join('\n'))}).join('\n')}
+    n+': '+(d[i]||'vrij').replace(/\n/g,', ')).join('\n'):b.soort==='aftel'?(d.t+' '+d.d).trim()||'nog leeg':
+    b.soort==='cijfer'?d.map(x=>x.d+': '+x.n).join('\n')||'nog leeg':
+    d.map(x=>(x.af?'[af] ':'- ')+x.t+(x.d?' ('+x.d+')':'')).join('\n')||'nog leeg')}).join('\n')}
 const code=()=>'dashboard:'+btoa(Array.from(new TextEncoder().encode(JSON.stringify(S)),
   c=>String.fromCharCode(c)).join(''));
 function vel(tekst,uitleg,maakKnop){const v=maak('textarea',{className:'veld',value:tekst,rows:5,
@@ -849,9 +850,11 @@ function terugzetten(v){try{const t=v.value.split('dashboard:')[1].trim(), voor=
 function meer(){
   const s=knop('Blokken schikken',()=>{if(bezig)ruimOp();schik=!schik;
     s.textContent=schik?'Klaar met schikken':'Blokken schikken';teken()});
-  op('meer').replaceChildren(maak('div',{className:'rij',style:'justify-content:center'},
-    ...(POTLOOD?[s]:[]),knop('Vraag Claude om hulp',
-      ()=>deel(mijnWeek()+VRAAG,'Gekopieerd. Plak het in een gesprek met Claude')),
+  const plan=maak('div',{className:'plan'},knop('Plan mijn week met Claude',
+    ()=>deel(mijnWeek()+VRAAG,'Gekopieerd! Plak het nu in Claude'),'vol'),maak('p',{},'Kopieert je week. Plak hem '+
+    'in Claude, met een screenshot van je agenda, en je krijgt een voorstel voor je top 3.'));
+  op('meer').replaceChildren(...(POTLOOD?[plan]:[]),maak('div',{className:'rij',style:'justify-content:center'},
+    ...(POTLOOD?[s]:[]),
     knop('Reservekopie',()=>deel(code(),'Gekopieerd. Plak het in je notities')),
     knop('Kopie terugzetten',()=>vel('','Plak hier je reservekopie:',v=>knop('Zet terug',
       ()=>terugzetten(v),'vol')))),maak('div',{id:'vel'}))}
