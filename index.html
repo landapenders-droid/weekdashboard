@@ -643,6 +643,8 @@ textarea.veld{display:block;min-height:64px;resize:vertical}
 .stap{display:flex;gap:14px;margin-top:22px}.stap>b{flex:none;width:36px;height:36px;border-radius:50%;
   display:grid;place-items:center;background:var(--accent);color:var(--op);font:400 19px Lato}
 .stap strong{font-weight:400;font-size:19px;color:var(--accent)}.stap .knop{margin-top:12px}
+.stap .mee{margin-top:12px;align-items:flex-start;cursor:pointer}.stap .mee input:checked+span{
+  opacity:1;text-decoration:none}
 .plan .tip{margin-top:22px}
 a.knop{display:inline-flex;align-items:center;text-decoration:none}
 .kruis{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font-size:22px;opacity:.6}
@@ -681,7 +683,8 @@ const BLOKKEN=[
   {id:'top3',titel:'Je top 3',soort:'taken',max:3,breed:true,perWeek:true,begin:[{t:'Tik op het potloodje'},{t:'Typ iets en tik op Klaar'},{t:'Vink het af'}]},
   {id:'deadlines',titel:'Deadlines',soort:'datums',begin:[{t:'Voorbeeld',d:'2027-01-15'}]},
   {id:'aftellen',titel:'Aftellen',soort:'aftel',begin:{t:'Imbolc',d:'2027-02-01'}},
-  {id:'omzet',titel:'Omzet',soort:'cijfer',vorm:'omzet',begin:[]}
+  {id:'omzet',titel:'Omzet',soort:'cijfer',vorm:'omzet',begin:[]},
+  {id:'braindump',titel:'Braindump',soort:'tekst',breed:true,begin:''}
 ];
 const ENERGIE={Moe:'#4a4163,#7d7399,#2f2a45',Onrustig:'#8a7a6c,#b9a58c,#6b6f7d',
   Vurig:'#ff9a2e,#ff5a3c,#ffc64a',Rustig:'#2fa871,#8fdcae,#1f7d63',Stromen:'#1fbfc0,#7fe6d8,#2a8fd0',
@@ -741,7 +744,8 @@ const toon={
     return maak('div',{},maak('div',{className:'groot'},geld&&v.n>0?plus+getal(w/v.n*100)+'%'
       :geld?'€ '+getal(w):plus+getal(w)),'sinds '+mooi(v.d))},
   tekst:(b,d)=>maak('textarea',{className:'veld',value:d,'aria-label':b.titel,
-    placeholder:'Typ maar raak..',oninput(e){zet(b,e.target.value)}})
+    placeholder:'Typ maar raak..',
+    oninput(e){zet(b,e.target.value)},onchange(){if(S.plan)planKaart()}})
 };
 const veld=(waarde,hint,doe,soort='text')=>maak('input',{className:'veld',type:soort,value:waarde||'',
   placeholder:hint,'aria-label':hint,enterKeyHint:'next',oninput(e){doe(e.target.value);bewaar()}});
@@ -804,7 +808,7 @@ function kaart(b){
   return e}
 function teken(focus){
   op('blokken').replaceChildren(...volgorde().filter(b=>schik||!S.weg.includes(b.id)).map(kaart));
-  nieuweWeek(); energie(); bewaar();
+  nieuweWeek(); energie(); bewaar(); if(POTLOOD&&S.plan)planKaart();
   if(focus!==undefined)[...root.querySelectorAll('.bezig input[type=text],.bezig textarea,'+
     '.bezig input[inputmode]')].at(focus)?.focus()}
 function nieuweWeek(){
@@ -843,7 +847,10 @@ const BEGIN='Mijn dashboard is nog leeg. Help me op weg: stel me eerst drie kort
   'kan kopiëren.';
 const nogLeeg=()=>!BLOKKEN.some(b=>!b.klaar&&['taken','week','datums'].includes(b.soort)&&
   data(b).some(x=>typeof x==='string'?x.trim():x.t.trim()&&!x.af));
-const voorClaude=()=>nogLeeg()?BEGIN:mijnWeek()+VRAAG;
+const dump=()=>{const b=BLOKKEN.find(x=>x.id==='braindump'); return b?data(b).trim():''};
+const meeDump=()=>!!(S.dump&&dump());                        // alleen als ze het vinkje zelf aanzet
+const voorClaude=()=>meeDump()?mijnWeek()+'\n\nMijn braindump\n'+dump()+VRAAG+' In mijn braindump staan losse '+
+  'gedachten: haal daar alleen de taken uit en laat de rest rusten.':nogLeeg()?BEGIN:mijnWeek()+VRAAG;
 function mijnWeek(){return 'Mijn week, '+weekNr()+'\n'+volgorde().filter(b=>b.soort!=='tekst').map(b=>{
   const d=data(b); return '\n'+b.titel+'\n'+(b.soort==='week'?DAG.slice(0,b.dagen).map((n,i)=>
     n+': '+(d[i]||'vrij').replace(/\n/g,', ')).join('\n'):b.soort==='aftel'?(d.t+' '+d.d).trim()||'nog leeg':
@@ -876,8 +883,8 @@ async function haalOp(){try{const t=await navigator.clipboard.readText(); if(!t.
     op('vel').replaceChildren();zetTop3(t)},'vol')); op('vel').querySelector('textarea').focus()}}
 function planKaart(){
   const stap=(n,kop,tekst,...rest)=>maak('div',{className:'stap'},maak('b',{},''+n),
-    maak('div',{},maak('strong',{},kop),maak('p',{},tekst),...rest)), af=S.kopie===iso(), leeg=nogLeeg();
-  op('plan').replaceChildren(...(S.plan!==iso()?[knop('Plan mijn week met Claude',()=>{S.plan=iso();S.kopie=null;
+    maak('div',{},maak('strong',{},kop),maak('p',{},tekst),...rest)), af=S.kopie===iso(), leeg=nogLeeg()&&!meeDump();
+  op('plan').replaceChildren(...(S.plan!==iso()?[knop('Plan mijn week met Claude',()=>{S.plan=iso();S.kopie=null;S.dump=false;
       bewaar();planKaart();op('plan').scrollIntoView({behavior:'smooth',block:'start'})},'vol'),
     maak('p',{},'Te veel op je bordje? Claude kijkt mee en stelt je top 3 voor.')]:[
     maak('div',{className:'blok'},maak('h2',{},'Plan je week met Claude'),
@@ -885,8 +892,11 @@ function planKaart(){
         'Je kopieert je week naar Claude. Claude geeft je een top 3 terug, en die plak je hier.'),
       stap(1,leeg?'Kopieer je bericht':'Kopieer je week',leeg?'Nog niks ingevuld? Geeft niks. Met deze knop '+
         'kopieer je een berichtje voor Claude. Claude vraagt je dan eerst wat er deze week speelt.':
-        'Met deze knop kopieer je je taken, afspraken en cijfers, met de vraag aan Claude erbij. '+
-        'Je braindump gaat niet mee.',knop(af?'✓ Gekopieerd':leeg?'Kopieer het bericht':'Kopieer mijn week',
+        'Met deze knop kopieer je je taken, afspraken en cijfers, met de vraag aan Claude erbij.',
+        ...(dump()?[maak('label',{className:'regel mee'},maak('input',{type:'checkbox',checked:!!S.dump,
+          onchange(e){S.dump=e.target.checked;S.kopie=null;bewaar();planKaart()}}),maak('span',{},
+          'Neem mijn braindump mee. Handig als er nog taken in staan. Claude leest dan alles wat je daar typte.'
+          ))]:[]),knop(af?'✓ Gekopieerd':leeg?'Kopieer het bericht':'Kopieer mijn week',
         async()=>{if(await deel(voorClaude(),'Gekopieerd! Nu kun je het plakken in Claude')){
           S.kopie=iso();bewaar();planKaart()}},af?'':'vol')),
       stap(2,'Plak hem in Claude','Open Claude'+(vinger?', houd je vinger op het tekstvak en kies "Plak".':
