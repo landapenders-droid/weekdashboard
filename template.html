@@ -639,6 +639,8 @@ textarea.veld{display:block;min-height:64px;resize:vertical}
 .knop.stil{border:0;padding:8px 0;color:var(--accent);text-align:left}
 .rij{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .plan{text-align:center;margin:26px auto 18px;max-width:420px}.plan p{margin:10px 0 0;font-size:15px;opacity:.8}
+.plan ol{text-align:left;margin:16px 0;padding-left:22px}.plan li{margin:0 0 8px}
+a.knop{display:inline-flex;align-items:center;text-decoration:none}
 .kruis{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font-size:22px;opacity:.6}
 .dagen{display:grid;gap:8px}
 .dag{border:1px solid var(--lijn);border-radius:14px;padding:10px 12px;white-space:pre-line;
@@ -850,12 +852,17 @@ function terugzetten(v){try{const t=v.value.split('dashboard:')[1].trim(), voor=
 function meer(){
   const s=knop('Blokken schikken',()=>{if(bezig)ruimOp();schik=!schik;
     s.textContent=schik?'Klaar met schikken':'Blokken schikken';teken()});
-  const plan=maak('div',{className:'plan'},knop('Plan mijn week met Claude',
-    ()=>deel(mijnWeek()+VRAAG,'Gekopieerd! Plak het nu in Claude'),'vol'),maak('p',{},'Kopieert je week. Plak hem '+
-    'in Claude, met een screenshot van je agenda, en je krijgt een voorstel voor je top 3.'));
+  const stap=maak('div'), uitleg='Te veel op je bordje? Claude kijkt mee en stelt je top 3 voor.';
+  const plan=maak('div',{className:'plan'},knop('Plan mijn week met Claude',async()=>{
+    await deel(mijnWeek()+VRAAG,'Je week staat klaar om te plakken');
+    stap.replaceChildren(maak('ol',{},...['Open Claude en plak. Je week en de vraag staan er dan al.',
+      'Doe er een screenshot van je agenda bij, als je die hebt.',
+      'Kopieer de top 3 die je krijgt. Tik hier op het potloodje bij je top 3 en plak.'
+      ].map(t=>maak('li',{},t))),maak('a',{className:'knop',href:'https://claude.ai/new',target:'_blank',
+      rel:'noopener'},'Open Claude'))},'vol'),maak('p',{},uitleg),stap);
   op('meer').replaceChildren(...(POTLOOD?[plan]:[]),maak('div',{className:'rij',style:'justify-content:center'},
     ...(POTLOOD?[s]:[]),
-    knop('Reservekopie',()=>deel(code(),'Gekopieerd. Plak het in je notities')),
+    knop('Reservekopie',()=>deel(code(),'Gekopieerd. Bewaar het in je notities, voor als je een nieuwe telefoon krijgt')),
     knop('Kopie terugzetten',()=>vel('','Plak hier je reservekopie:',v=>knop('Zet terug',
       ()=>terugzetten(v),'vol')))),maak('div',{id:'vel'}))}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!bezig&&
