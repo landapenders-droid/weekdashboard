@@ -746,6 +746,10 @@ const lijst=(b,d,metDatum)=>{
     ...(metDatum?[veld(x.d,'Wanneer?',t=>x.d=t,'date')]:[]),
     maak('button',{type:'button',className:'kruis','aria-label':'Haal weg',onclick(){
       const voor=JSON.stringify(S); d.splice(i,1); bewaar(); teken(); if(x.t)meld('Weggehaald',voor)}},'×'));
+    e.onpaste=k=>{const r=k.clipboardData.getData('text').split(/\n+/).map(t=>
+        t.replace(/^\s*([-*•✦]|\d+[.)])\s*/,'').trim()).filter(Boolean);
+      if(r.length<2||k.target.type==='date')return; k.preventDefault();            // antwoord van Claude
+      d.splice(i,r.length,...r.map(t=>({t,...(metDatum?{d:''}:{})}))); d.splice(max); bewaar(); teken()};
     e.onkeydown=k=>{if(k.key==='Enter'){k.preventDefault();x.t.trim()&&d.length<max?erbij():klaar()}};
     return e}), ...(d.length<max?[knop('+ nog één',erbij,'stil')]:[]))};
 const wijzig={
@@ -823,6 +827,9 @@ ring.tabIndex=0; ring.setAttribute('role','button'); ring.setAttribute('aria-lab
 ring.style.cursor='pointer'; ring.onclick=()=>op('energie').classList.toggle('open');
 ring.onkeydown=k=>{if(k.key==='Enter')ring.click()};
 
+const VRAAG='\n\nKijk met me mee. Ik stuur er een screenshot of foto van mijn agenda bij als ik die heb. '+
+  'Zet mijn afspraken per dag onder elkaar en haal er taken uit die ik niet mag vergeten. Stel daarna een '+
+  'top 3 voor deze week voor: precies drie korte regels in een blokje dat ik in één keer kan kopiëren.';
 function mijnWeek(){return 'Mijn week, '+weekNr()+'\n'+volgorde().filter(b=>b.soort!=='tekst').map(b=>{
   const d=data(b); return '\n'+b.titel+'\n'+(b.soort==='week'?DAG.slice(0,b.dagen).map((n,i)=>
     n+': '+(d[i]||'vrij').replace(/\n/g,', ')).join('\n'):b.soort==='aftel'?d.t+' '+d.d:
@@ -843,7 +850,8 @@ function meer(){
   const s=knop('Blokken schikken',()=>{if(bezig)ruimOp();schik=!schik;
     s.textContent=schik?'Klaar met schikken':'Blokken schikken';teken()});
   op('meer').replaceChildren(maak('div',{className:'rij',style:'justify-content:center'},
-    ...(POTLOOD?[s]:[]),knop('Kopieer mijn week',()=>deel(mijnWeek(),'Gekopieerd. Plak het in Claude')),
+    ...(POTLOOD?[s]:[]),knop('Vraag Claude om hulp',
+      ()=>deel(mijnWeek()+VRAAG,'Gekopieerd. Plak het in een gesprek met Claude')),
     knop('Reservekopie',()=>deel(code(),'Gekopieerd. Plak het in je notities')),
     knop('Kopie terugzetten',()=>vel('','Plak hier je reservekopie:',v=>knop('Zet terug',
       ()=>terugzetten(v),'vol')))),maak('div',{id:'vel'}))}
