@@ -309,7 +309,13 @@
   .pr-p .w { display: block; font-size: .72rem; line-height: 1.2; color: var(--muted); margin-top: 3px; }
   .pr-p.laat .s { color: var(--late); }
   .pr-p.klaar .pr-bol { border-color: var(--gold); background: radial-gradient(circle at 35% 30%, rgba(236,211,156,.35), rgba(106,59,176,.5) 60%, rgba(15,8,32,.8)); box-shadow: 0 0 22px rgba(236,211,156,.45), inset 0 0 14px rgba(236,211,156,.3); }
-  .pr-p.klaar .s { color: var(--gold); }
+  .pr-p.klaar .s { color: #1a0f33; background: var(--gold); border-radius: 999px; padding: 3px 8px; display: inline-block; letter-spacing: .12em; box-shadow: 0 0 10px rgba(236,211,156,.55); }
+  .pr-p:not(.klaar) .pr-bol .foto { filter: grayscale(.65) brightness(.62); transition: filter .6s; }
+  .pr-p.klaar .pr-bol { border: 3px solid var(--gold); }
+  .pr-p.klaar .pr-bol .foto { filter: none; }
+  .pr-p.klaar .pr-bol .hoek { background: radial-gradient(circle at 35% 30%, #fff3d4, var(--gold) 70%); border-color: #fff3d4; box-shadow: 0 0 14px rgba(236,211,156,.9); }
+  .pr-bol .hoek svg.v { width: 60%; height: 60%; display: block; }
+  .pr-p.klaar .n { color: var(--gold); }
   .pr-p .zegen { position: absolute; inset: -6px; pointer-events: none; }
   .pr-p .zegen span { position: absolute; width: 10px; height: 10px; color: var(--gold); opacity: 0; }
   .pr-p .zegen span svg { width: 100%; height: 100%; display: block; }
@@ -1729,6 +1735,7 @@
           '<path d="' + ster8(55, 50, 14, 5.6) + '" fill="#ecd39c"/><circle cx="55" cy="50" r="2.4" fill="#0f0820"/>';
         return sv;
       };
+      const vinkje = () => { const sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('class', 'v'); sv.setAttribute('aria-hidden', 'true'); sv.innerHTML = '<path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#1a0f33" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'; return sv; };
       const status = (p) => {
         const b = leesP(p.id);
         const laatst = b && b.last ? b.last : plus(p.eerst || nu, -p.dagen);
@@ -1772,8 +1779,8 @@
             img.addEventListener('error', () => { fotoMist.add(p.id); teken(); });
             img.src = 'planten/' + encodeURIComponent(p.id) + '.jpg';
             bol.append(img);
-            const hk = el('span', 'hoek'); hk.append(gieter(r.klaar ? 1 : 0.12, 'r' + i)); bol.append(hk);
-          } else bol.append(gieter(r.klaar ? 1 : 0.12, 'r' + i));
+            const hk = el('span', 'hoek'); hk.append(r.klaar ? vinkje() : gieter(0.12, 'r' + i)); bol.append(hk);
+          } else { bol.append(gieter(r.klaar ? 1 : 0.12, 'r' + i)); if (r.klaar) { const hk = el('span', 'hoek'); hk.append(vinkje()); bol.append(hk); } }
           for (let k = 0; k < 3; k++) { const dr = el('span', 'drup'); dr.style.left = ((metFoto ? 42 : 8) + k * 4) + 'px'; dr.style.setProperty('--dl', (0.25 + k * 0.12) + 's'); bol.append(dr); }
           const zg = el('span', 'zegen');
           [[-26, -22], [28, -18], [-30, 14], [30, 18], [0, -34]].forEach(([tx, ty], k) => { const z = starEl(''); z.style.left = '50%'; z.style.top = '40%'; z.style.setProperty('--tx', tx + 'px'); z.style.setProperty('--ty', ty + 'px'); z.style.setProperty('--dl', (0.5 + k * 0.08) + 's'); zg.append(z); });
