@@ -580,6 +580,279 @@
 
 <main id="app" hidden></main>
 
+<!-- VOORBEELD POTLOODJE (24 dec 2026, op verzoek van Landa). Los van de echte weekdata: eigen Shadow DOM en eigen opslag (lpPotloodVoorbeeld). Weghalen: dit script en het stukje potloodVoorbeeld bij de footer. -->
+<script>
+window.potloodVoorbeeld=function(plek){
+const root=plek.attachShadow({mode:'open'});
+root.innerHTML='<style>'+`.moodring{--r:120px;flex:none;position:relative;width:calc(var(--r)*2);height:calc(var(--r)*2);
+  border-radius:50%;  background:conic-gradient(from 20deg,#fff3c4,#d2a548,#8a5d1c,#e9c979,#fff6d6,#b98431,#7c5117,
+    #efd48c,#c89a44,#fff3c4)}
+.gloed{position:absolute;inset:0;border-radius:50%;animation:adem 7s ease-in-out infinite;
+  box-shadow:0 0 calc(var(--r)*.35) var(--g1),0 0 calc(var(--r)*.95) var(--g2)}
+.glas{position:absolute;inset:3.75%;border-radius:50%;overflow:hidden;isolation:isolate}
+.steen{position:absolute;inset:-12%;background:conic-gradient(from 335deg,var(--steen));
+  filter:blur(calc(var(--r)*.085));animation:draai 70s linear infinite}
+.bol{position:absolute;inset:0;background:
+  radial-gradient(circle,transparent 58%,rgba(10,0,30,.42) 100%),
+  radial-gradient(ellipse 60% 34% at 50% 101%,rgba(255,255,255,.42),transparent 70%)}
+.glim{position:absolute;left:15%;top:6%;width:52%;height:36%;border-radius:50%;transform:rotate(-24deg);
+  background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.85),rgba(255,255,255,.24) 42%,
+    transparent 70%)}
+.tekst{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;color:#fff;text-shadow:0 1px 10px rgba(40,0,50,.55)}
+.tekst small{font:400 10px Lato;letter-spacing:3px;text-indent:3px}
+.tekst b{font:400 calc(var(--r)*.37)/1.05 'Cormorant Garamond'}
+@keyframes draai{to{transform:rotate(360deg)}}
+@keyframes adem{50%{opacity:.6}}
+.maan{flex:none;position:relative;width:96px;height:96px;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 24px rgba(235,215,255,.32)}
+.maan img{width:100%;height:100%;display:block;filter:brightness(1.75) sepia(.12)}
+.maan canvas{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.steen,.gloed{animation:none}}
+/* zet in :root de kleuren van de vibe: --accent, --op (tekst op accent), --kaart, --lijn, --tekst */
+#blokken{display:grid;gap:14px}
+.blok{position:relative;background:var(--kaart);border:1px solid var(--lijn);border-radius:20px;
+  padding:18px;min-width:0;color:var(--tekst);scroll-margin-top:16px}
+.blok h2{font:400 25px/1.15 'Cormorant Garamond';margin:0 40px 12px 0}
+.blok h2 span,.groot{font-family:Lato;font-weight:300}
+.blok.bezig{border-color:var(--accent);box-shadow:0 0 22px var(--lijn)}
+.blok.weg{opacity:.45}
+.pen{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;
+  color:var(--accent);cursor:pointer}
+.pen svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.regel{display:flex;gap:10px;align-items:center;min-height:44px}
+.regel span{overflow-wrap:anywhere;min-width:0}
+.regel small{margin-left:auto;color:var(--accent);white-space:nowrap}
+.regel input[type=checkbox]{appearance:none;flex:none;width:24px;height:24px;margin:0;cursor:pointer;
+  border:1.5px solid var(--accent);border-radius:50%;transition:.25s}
+.regel input:checked{background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.regel input:checked+span{opacity:.5;text-decoration:line-through}
+.veld{flex:1;min-width:0;width:100%;box-sizing:border-box;font:300 16px/1.4 Lato;color:inherit;
+  background:transparent;border:1px solid var(--lijn);border-radius:12px;padding:10px 12px}
+.veld::placeholder{color:inherit;opacity:.45}
+.veld:focus{outline:2px solid var(--accent);outline-offset:1px}
+textarea.veld{display:block;min-height:64px;resize:vertical}
+.velden{flex-wrap:wrap;margin-bottom:8px}.velden .veld[type=date]{flex:0 1 160px}
+.knop{font:400 15px Lato;min-height:44px;padding:8px 18px;border-radius:30px;cursor:pointer;
+  color:inherit;background:none;border:1px solid var(--accent)}
+.knop.vol{background:var(--accent);color:var(--op)}
+.knop.stil{border:0;padding:8px 0;color:var(--accent);text-align:left}
+.rij{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kruis{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font-size:22px;opacity:.6}
+.dagen{display:grid;gap:8px}
+.dag{border:1px solid var(--lijn);border-radius:14px;padding:10px 12px;white-space:pre-line;
+  overflow-wrap:anywhere}
+.dag b{display:block;font-weight:400;color:var(--accent)}
+.dag.nu{border-color:var(--accent);box-shadow:0 0 14px var(--lijn)}
+.groot{font-size:40px;line-height:1.1}
+#energie{display:none;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 18px}
+#energie.open{display:flex}
+#melding{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;width:max-content;
+  max-width:88vw;display:flex;gap:12px;align-items:center;padding:8px 18px;border-radius:30px;
+  font:400 15px Lato;background:var(--accent);color:var(--op)}
+#melding:empty{display:none}
+#melding button{min-height:44px;font:inherit;color:inherit;background:none;border:0;
+  text-decoration:underline}
+@media(min-width:760px){
+  #blokken{grid-template-columns:repeat(6,1fr)}.blok{grid-column:span 2}.blok.breed{grid-column:1/-1}
+  .breed .taken{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
+  .dagen{grid-template-columns:repeat(var(--n),1fr)}
+}
+:host{--accent:#ecd39c;--op:#1a0d36;--kaart:linear-gradient(160deg,rgba(203,182,244,.12),rgba(203,182,244,.07));--lijn:rgba(203,182,244,.28);--tekst:#f4effd;display:block;color:#f4effd;font:300 16px/1.5 Lato,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}.mid{display:flex;justify-content:center;margin:26px 0 30px}.mid .moodring{--r:92px}.blok h2{font-weight:300;font-size:29px}#meer{margin-top:18px}
+`+'</style>'+`<div class="mid"><div class="moodring" style="--steen:#d13df0,#5cc7e0,#ff6fb0,#ff9a3d,#ffb03a,#ff5fa8,#d13df0;
+  --g1:#d13df088;--g2:#5cc7e055"><div class="gloed"></div><div class="glas"><div class="steen"></div>
+  <div class="bol"></div><div class="glim"></div></div>
+  <div class="tekst"><small>JOUW ENERGIE</small><b>Speels</b></div></div></div><div id="energie"></div>
+<div id="nieuweweek"></div>
+<div id="blokken"></div>
+<div id="meer"></div>
+<div id="melding" role="status"></div>
+`;
+const POTLOOD=true;               // false bij de automatische route (Pro): dan vult Claude alles in
+const BLOKKEN=[
+  {id:'top3',titel:'Je top 3',soort:'taken',max:3,breed:true,perWeek:true,begin:[{t:'Tik op het potloodje'},{t:'Typ iets en tik op Klaar'},{t:'Vink het af'}]},
+  {id:'deadlines',titel:'Deadlines',soort:'datums',begin:[{t:'Voorbeeld',d:'2027-01-15'}]},
+  {id:'aftellen',titel:'Aftellen',soort:'aftel',begin:{t:'Imbolc',d:'2027-02-01'}},
+  {id:'omzet',titel:'Omzet',soort:'cijfer',vorm:'omzet',begin:[]}
+];
+const ENERGIE={Moe:'#4a4163,#7d7399,#2f2a45',Onrustig:'#8a7a6c,#b9a58c,#6b6f7d',
+  Vurig:'#ff9a2e,#ff5a3c,#ffc64a',Rustig:'#2fa871,#8fdcae,#1f7d63',Stromen:'#1fbfc0,#7fe6d8,#2a8fd0',
+  Helder:'#3f7cf0,#9cc4ff,#5a5fe0',Dromerig:'#8a4cf0,#c79bff,#5b3ad0',Liefdevol:'#ff6fa8,#ffb3cf,#e0489a'};
+const maak=(soort,eig={},...kids)=>{const e=document.createElement(soort);
+  for(const k in eig)k in e?e[k]=eig[k]:e.setAttribute(k,eig[k]); e.append(...kids); return e};
+const op=id=>root.getElementById(id), kopie=x=>JSON.parse(JSON.stringify(x));
+const iso=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const over=d=>Math.round((Date.parse(d)-Date.parse(iso()))/864e5);
+const mooi=d=>new Date(d+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
+const weekNr=()=>{const d=new Date(iso()+'T12:00Z'); d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));
+  return d.getUTCFullYear()+'-W'+Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5+1)/7)};
+const knop=(tekst,doe,stijl='')=>maak('button',{type:'button',className:'knop '+stijl,onclick:doe},tekst);
+const DAG=['ma','di','wo','do','vr','za','zo'], vandaagNr=()=>(new Date().getDay()+6)%7;
+
+const schoon=x=>Object.assign({b:{},oud:{},volgorde:[],weg:[],week:weekNr()},x);
+let S, bezig=null, schik=false, timer;
+try{S=schoon(JSON.parse(localStorage.lpPotloodVoorbeeld||'{}'))}catch(e){S=schoon()}
+function bewaar(){try{localStorage.lpPotloodVoorbeeld=JSON.stringify(S)}
+  catch(e){meld('Bewaren lukt niet op dit apparaat')}}
+function meld(tekst,terug){clearTimeout(timer); op('melding').replaceChildren(tekst,
+  ...(terug?[maak('button',{onclick(){S=JSON.parse(terug);bewaar();teken();meld('Staat weer terug')}},
+  'Zet terug')]:[])); timer=setTimeout(()=>op('melding').replaceChildren(),terug?8000:3000)}
+
+// Wat zij zelf typte blijft staan, tot Claude precies dat blok verandert. Haar oude tekst blijft bewaard.
+function data(b){
+  const basis=JSON.stringify(b.begin), s=S.b[b.id];
+  if(!s||s.basis!==basis){const nu=kopie(b.begin);
+    if(s&&JSON.stringify(s.nu)!==s.basis)S.oud[b.id]=s.nu;
+    if(s&&b.soort==='taken')nu.forEach(x=>x.af=x.af||s.nu.some(y=>y.t===x.t&&y.af));
+    S.b[b.id]={basis,nu}}
+  return S.b[b.id].nu}
+const zet=(b,nu)=>{data(b);S.b[b.id].nu=nu;bewaar()};
+
+const wanneer=n=>n===0?'vandaag':n===1?'morgen':n>1?'over '+n+' dagen':n===-1?'gisteren':-n+' dagen terug';
+const leeg=(b,tekst)=>POTLOOD?knop(tekst,()=>wijzigen(b),'stil'):tekst;
+const toon={
+  taken:(b,d)=>d.length?maak('div',{className:'taken'},...d.map(x=>{
+    if(b.klaar)return maak('div',{className:'regel'},maak('span',{},'✦ '+x.t));
+    const v=maak('input',{type:'checkbox',checked:!!x.af,onchange(){x.af=v.checked;bewaar();
+      if(d.length>1&&d.every(y=>y.af))meld('Alles af. Lekker bezig!')}});
+    return maak('label',{className:'regel'},v,maak('span',{},x.t))}))
+    :leeg(b,b.klaar?'Wat is er al gelukt?':'Wat wil je deze week af hebben?'),
+  week:(b,d)=>{const e=maak('div',{className:'dagen'},...DAG.slice(0,b.dagen).map((n,i)=>
+    maak('div',{className:'dag'+(i===vandaagNr()?' nu':'')},maak('b',{},n),d[i]||'vrij')));
+    e.style.setProperty('--n',b.dagen); return e},
+  datums:(b,d)=>d.length?maak('div',{},...d.slice().sort((x,y)=>(x.d||'9')<(y.d||'9')?-1:1).map(x=>
+    maak('div',{className:'regel'},maak('span',{},x.t),maak('small',{},x.d?wanneer(over(x.d)):''))))
+    :leeg(b,'Welke datum mag je niet vergeten?'),
+  aftel:(b,d)=>!d.d?leeg(b,'Waar kijk je naar uit?'):over(d.d)>0?maak('div',{},
+    maak('span',{className:'groot'},''+over(d.d)),(over(d.d)===1?' dag tot ':' dagen tot ')+d.t)
+    :maak('div',{},over(d.d)===0?'Vandaag: '+d.t+' ✦':d.t+' is geweest'),
+  cijfer:(b,d)=>{const n=d.length, a=d[n-1], v=d[n-2], geld=b.vorm==='omzet';
+    if(!n)return leeg(b,geld?'Wat is je omzet tot nu toe?':'Hoeveel volgers heb je nu?');
+    if(!v)return maak('div',{},'Je begin staat erin. Vul volgende week weer in, dan zie je je groei.');
+    const w=a.n-v.n, plus=w>0?'+':'', getal=x=>x.toLocaleString('nl-NL',{maximumFractionDigits:0});
+    return maak('div',{},maak('div',{className:'groot'},geld&&v.n>0?plus+getal(w/v.n*100)+'%'
+      :geld?'€ '+getal(w):plus+getal(w)),'sinds '+mooi(v.d))},
+  tekst:(b,d)=>maak('textarea',{className:'veld',value:d,'aria-label':b.titel,
+    placeholder:'Typ maar raak..',oninput(e){zet(b,e.target.value)}})
+};
+const veld=(waarde,hint,doe,soort='text')=>maak('input',{className:'veld',type:soort,value:waarde||'',
+  placeholder:hint,'aria-label':hint,enterKeyHint:'next',oninput(e){doe(e.target.value);bewaar()}});
+const lijst=(b,d,metDatum)=>{
+  const max=b.max||30, erbij=()=>{if(d.length<max){d.push({t:'',...(metDatum?{d:''}:{})});teken(-1)}};
+  if(!d.length)d.push({t:'',...(metDatum?{d:''}:{})});
+  return maak('div',{},...d.map((x,i)=>{const e=maak('div',{className:'regel velden'},
+    veld(x.t,metDatum?'Wat?':'Typ hier',t=>x.t=t),
+    ...(metDatum?[veld(x.d,'Wanneer?',t=>x.d=t,'date')]:[]),
+    maak('button',{type:'button',className:'kruis','aria-label':'Haal weg',onclick(){
+      const voor=JSON.stringify(S); d.splice(i,1); bewaar(); teken(); if(x.t)meld('Weggehaald',voor)}},'×'));
+    e.onkeydown=k=>{if(k.key==='Enter'){k.preventDefault();x.t.trim()&&d.length<max?erbij():klaar()}};
+    return e}), ...(d.length<max?[knop('+ nog één',erbij,'stil')]:[]))};
+const wijzig={
+  taken:(b,d)=>lijst(b,d), datums:(b,d)=>lijst(b,d,true),
+  week:(b,d)=>{const e=maak('div',{className:'dagen'},...DAG.slice(0,b.dagen).map((n,i)=>
+    maak('label',{},n,maak('textarea',{className:'veld',rows:2,value:d[i]||'',
+      placeholder:i?'':'10:00 Sanne',oninput(k){d[i]=k.target.value;bewaar()}}))));
+    e.style.setProperty('--n',b.dagen); return e},
+  aftel:(b,d)=>maak('div',{className:'regel velden'},veld(d.t,'Waar kijk je naar uit?',t=>d.t=t),
+    veld(d.d,'Wanneer?',t=>d.d=t,'date')),
+  cijfer:(b,d)=>{const v=maak('input',{className:'veld',inputMode:'decimal','aria-label':'Stand van nu',
+      placeholder:b.vorm==='omzet'?'Omzet dit jaar tot nu toe':'Volgers nu'});
+    const sla=()=>{const t=v.value.replace(/[€\s]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');
+      if(t===''||isNaN(t))return meld('Typ alleen een getal, bijvoorbeeld 1250');
+      const v0=d[d.length-1]; if(v0&&v0.d===iso())d.pop();
+      if(v0&&b.vorm==='omzet'&&v0.d.slice(0,4)!==iso().slice(0,4))d.length=0;     // nieuw jaar
+      d.push({d:iso(),n:+t}); klaar()};
+    v.onkeydown=k=>{if(k.key==='Enter')sla()};
+    return maak('div',{className:'regel'},v,knop('Zet erin',sla,'vol'))}
+};
+function wijzigen(b){if(bezig)ruimOp(); bezig=b.id; teken(0)}
+function ruimOp(){const b=BLOKKEN.find(x=>x.id===bezig), d=data(b);
+  if(Array.isArray(d)&&b.soort!=='week')S.b[b.id].nu=d.filter(x=>x.t===undefined||x.t.trim());
+  if(b.soort==='week')S.b[b.id].nu=d.map(x=>(x||'').trim()); bezig=null; bewaar()}
+function klaar(){ruimOp();teken()}
+
+const PEN='<svg viewBox="0 0 24 24"><path d="M4 20l1.2-5L16 4.2a2 2 0 012.8 0l1 1a2 2 0 010 2.8L9 18.8z"/></svg>';
+const volgorde=()=>[...S.volgorde.map(id=>BLOKKEN.find(b=>b.id===id)).filter(Boolean),
+  ...BLOKKEN.filter(b=>!S.volgorde.includes(b.id))];
+function schuif(b,stap){const v=volgorde().map(x=>x.id), i=v.indexOf(b.id), j=i+stap;
+  if(j>=0&&j<v.length){[v[i],v[j]]=[v[j],v[i]];S.volgorde=v;bewaar();teken()}}
+function kaart(b){
+  const d=data(b), nu=bezig===b.id, weg=S.weg.includes(b.id), titel=maak('h2');
+  b.titel.split(/(\d+)/).forEach((s,i)=>titel.append(i%2?maak('span',{},s):s));   // cijfers in Jost
+  const e=maak('section',{id:'blok-'+b.id,className:'blok'+(b.breed?' breed':'')+(nu?' bezig':'')+
+    (weg?' weg':'')},titel,(nu?wijzig:toon)[b.soort](b,d));
+  if(schik)e.append(maak('div',{className:'rij'},knop('omhoog',()=>schuif(b,-1)),
+    knop('omlaag',()=>schuif(b,1)),knop(weg?'laat zien':'verberg',()=>{
+      S.weg=weg?S.weg.filter(x=>x!==b.id):[...S.weg,b.id];bewaar();teken()})));
+  else if(nu)e.append(maak('div',{className:'rij'},knop('Klaar',klaar,'vol'),
+    ...(S.oud[b.id]?[knop('Zet mijn vorige terug',()=>{const o=S.oud[b.id];delete S.oud[b.id];
+      zet(b,o);bezig=null;teken()})]:[])));
+  else if(POTLOOD&&b.soort!=='tekst')e.append(maak('button',{type:'button',className:'pen',innerHTML:PEN,
+    'aria-label':b.titel+' wijzigen',onclick(){wijzigen(b)}}));
+  return e}
+function teken(focus){
+  op('blokken').replaceChildren(...volgorde().filter(b=>schik||!S.weg.includes(b.id)).map(kaart));
+  nieuweWeek(); energie(); bewaar();
+  if(focus!==undefined)[...root.querySelectorAll('.bezig input[type=text],.bezig textarea,'+
+    '.bezig input[inputmode]')].at(focus)?.focus()}
+function nieuweWeek(){
+  const n=op('nieuweweek'), per=BLOKKEN.filter(b=>b.perWeek), lijsten=per.filter(b=>b.soort==='taken');
+  const inhoud=per.some(b=>data(b).some(x=>x.t||(typeof x==='string'&&x)));
+  if(S.week===weekNr()||!inhoud||!POTLOOD){
+    if(S.week!==weekNr()&&!POTLOOD)lijsten.forEach(b=>data(b).forEach(x=>x.af=false));
+    S.week=weekNr(); return n.replaceChildren()}
+  const af=lijsten.reduce((t,b)=>t+data(b).filter(x=>x.af||b.klaar).length,0);
+  n.replaceChildren(maak('section',{className:'blok',style:'margin-bottom:14px'},
+    maak('h2',{},'Een nieuwe week'),af?'Vorige week kreeg je '+(af===1?'één ding':af+' dingen')+' af. ':'',
+    'Zal ik je week leegmaken? Wat nog niet af is, neem je mee.',
+    maak('div',{className:'rij'},knop('Begin fris',()=>{const voor=JSON.stringify(S);
+      per.forEach(b=>zet(b,b.soort==='week'?data(b).map(()=>''):b.klaar?[]:data(b).filter(x=>!x.af)));
+      S.week=weekNr(); teken(); meld('Fijne week!',voor)},'vol'),
+      knop('Laat alles staan',()=>{S.week=weekNr();teken()}))))}
+
+// Tik op de moodring om zelf je energie te kiezen. Morgen staat de suggestie van Claude er weer.
+const ring=root.querySelector('.moodring'), woord=ring.querySelector('b'),
+  eigen={w:woord.textContent,k:ring.style.getPropertyValue('--steen')};
+function energie(){const e=S.energie&&S.energie.d===iso()?S.energie.w:null, k=ENERGIE[e];
+  woord.textContent=k?e:eigen.w; ring.style.setProperty('--steen',k?k+','+k.split(',')[0]:eigen.k);
+  op('energie').replaceChildren(...[...Object.keys(ENERGIE),'Verras me'].map(w=>knop(w,()=>{
+    S.energie=ENERGIE[w]?{d:iso(),w}:null; op('energie').classList.remove('open'); teken()},
+    w===e?'vol':'')))}
+ring.tabIndex=0; ring.setAttribute('role','button'); ring.setAttribute('aria-label','Kies je energie');
+ring.style.cursor='pointer'; ring.onclick=()=>op('energie').classList.toggle('open');
+ring.onkeydown=k=>{if(k.key==='Enter')ring.click()};
+
+function mijnWeek(){return 'Mijn week, '+weekNr()+'\n'+volgorde().filter(b=>b.soort!=='tekst').map(b=>{
+  const d=data(b); return '\n'+b.titel+'\n'+(b.soort==='week'?DAG.slice(0,b.dagen).map((n,i)=>
+    n+': '+(d[i]||'vrij').replace(/\n/g,', ')).join('\n'):b.soort==='aftel'?d.t+' '+d.d:
+    b.soort==='cijfer'?d.map(x=>x.d+': '+x.n).join('\n'):
+    d.map(x=>(x.af?'[af] ':'- ')+x.t+(x.d?' ('+x.d+')':'')).join('\n'))}).join('\n')}
+const code=()=>'dashboard:'+btoa(Array.from(new TextEncoder().encode(JSON.stringify(S)),
+  c=>String.fromCharCode(c)).join(''));
+function vel(tekst,uitleg,maakKnop){const v=maak('textarea',{className:'veld',value:tekst,rows:5,
+  'aria-label':uitleg}); op('vel').replaceChildren(maak('p',{},uitleg),v,...(maakKnop?[maakKnop(v)]:[]))}
+async function deel(tekst,gelukt){try{await navigator.clipboard.writeText(tekst);meld(gelukt)}
+  catch(e){vel(tekst,'Selecteer deze tekst en kopieer hem:')}}
+function terugzetten(v){try{const t=v.value.split('dashboard:')[1].trim(), voor=JSON.stringify(S);
+    const x=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0))));
+    if(!x.b)throw 0; S=schoon(x);bezig=null;bewaar();teken();op('vel').replaceChildren();
+    meld('Alles staat er weer in',voor)}
+  catch(e){meld('Dit is geen hele reservekopie. Plak alles, vanaf dashboard:')}}
+function meer(){
+  const s=knop('Blokken schikken',()=>{if(bezig)ruimOp();schik=!schik;
+    s.textContent=schik?'Klaar met schikken':'Blokken schikken';teken()});
+  op('meer').replaceChildren(maak('div',{className:'rij',style:'justify-content:center'},
+    ...(POTLOOD?[s]:[]),knop('Kopieer mijn week',()=>deel(mijnWeek(),'Gekopieerd. Plak het in Claude')),
+    knop('Reservekopie',()=>deel(code(),'Gekopieerd. Plak het in je notities')),
+    knop('Kopie terugzetten',()=>vel('','Plak hier je reservekopie:',v=>knop('Zet terug',
+      ()=>terugzetten(v),'vol')))),maak('div',{id:'vel'}))}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!bezig&&
+  !root.activeElement?.matches('textarea'))teken()});   // nieuwe dag? dan klopt alles meteen weer
+meer(); teken();
+
+};
+</script>
 <script id="payload" type="application/json">__PAYLOAD__</script>
 <script>
 (function () {
@@ -1795,6 +2068,13 @@
       s.append(card); wrap.append(s);
     }
 
+    if (window.potloodVoorbeeld) try {
+      const s = el('section'); s.id = 'potlood-voorbeeld';
+      const kop = el('div', 'sec-head'); kop.append(el('h2', '', 'Voorbeeld: het potloodje')); s.append(kop);
+      const uit = el('p', '', 'Zo werkt het straks voor je klanten. Speel er gerust mee, aan je eigen week verandert niks.'); uit.style.textAlign = 'center';
+      const plek = el('div'); s.append(uit, plek); wrap.append(s);
+      window.potloodVoorbeeld(plek);
+    } catch (e) { console.warn('voorbeeld', e); }
     const f = el('footer');
     if (W.fase) f.append(el('p', 'fase', W.fase));
     const vb = el('button', 'ververs', '↻ Ververs');
