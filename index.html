@@ -837,6 +837,13 @@ ring.onkeydown=k=>{if(k.key==='Enter')ring.click()};
 const VRAAG='\n\nKijk met me mee. Ik stuur er een screenshot of foto van mijn agenda bij als ik die heb. '+
   'Zet mijn afspraken per dag onder elkaar en haal er taken uit die ik niet mag vergeten. Stel daarna een '+
   'top 3 voor deze week voor: precies drie korte regels in een blokje dat ik in één keer kan kopiëren.';
+const BEGIN='Mijn dashboard is nog leeg. Help me op weg: stel me eerst drie korte vragen, één voor één. '+
+  'Wat staat er deze week in mijn agenda (een foto of screenshot mag ook), wat moet er echt af, en wat schuif ik al een '+
+  'tijdje voor me uit? Stel daarna een top 3 voor: precies drie korte regels in een blokje dat ik in één keer '+
+  'kan kopiëren.';
+const nogLeeg=()=>!BLOKKEN.some(b=>!b.klaar&&['taken','week','datums'].includes(b.soort)&&
+  data(b).some(x=>typeof x==='string'?x.trim():x.t.trim()&&!x.af));
+const voorClaude=()=>nogLeeg()?BEGIN:mijnWeek()+VRAAG;
 function mijnWeek(){return 'Mijn week, '+weekNr()+'\n'+volgorde().filter(b=>b.soort!=='tekst').map(b=>{
   const d=data(b); return '\n'+b.titel+'\n'+(b.soort==='week'?DAG.slice(0,b.dagen).map((n,i)=>
     n+': '+(d[i]||'vrij').replace(/\n/g,', ')).join('\n'):b.soort==='aftel'?(d.t+' '+d.d).trim()||'nog leeg':
@@ -857,9 +864,10 @@ function terugzetten(v){try{const t=v.value.split('dashboard:')[1].trim(), voor=
 const vinger=matchMedia('(pointer:coarse)').matches;
 function zetTop3(tekst){
   const b=BLOKKEN.find(x=>x.max===3)||BLOKKEN.find(x=>x.soort==='taken'), voor=JSON.stringify(S);
-  const r=tekst.split(/\n+/).map(t=>t.replace(/^\s*([-*•✦]|\d+[.)])\s*/,'').trim()).filter(t=>t&&!t.startsWith('```'));
-  if(tekst.trim().startsWith('Mijn week,'))
-    return meld('Dit is nog je eigen week. Kopieer eerst de top 3 van Claude (stap 3)');
+  const r=tekst.split(/\n+/)
+    .map(t=>t.replace(/^\s*([-*•✦]|\d+[.)])\s*/,'').trim()).filter(t=>t&&!t.startsWith('```'));
+  if(/^(Mijn week,|Mijn dashboard is nog leeg)/.test(tekst.trim()))
+    return meld('Dit is nog je eigen bericht. Kopieer eerst de top 3 van Claude (stap 3)');
   if(!r.length||r.length>5)return meld('Kopieer alleen de drie regels van je top 3, niet het hele antwoord');
   zet(b,r.slice(0,b.max||5).map(t=>({t}))); S.plan=S.kopie=null; bezig=null; bewaar(); teken(); planKaart();
   op('blok-'+b.id).scrollIntoView({behavior:'smooth',block:'center'}); meld('Je nieuwe top 3 staat erin!',voor)}
@@ -868,21 +876,26 @@ async function haalOp(){try{const t=await navigator.clipboard.readText(); if(!t.
     op('vel').replaceChildren();zetTop3(t)},'vol')); op('vel').querySelector('textarea').focus()}}
 function planKaart(){
   const stap=(n,kop,tekst,...rest)=>maak('div',{className:'stap'},maak('b',{},''+n),
-    maak('div',{},maak('strong',{},kop),maak('p',{},tekst),...rest)), af=S.kopie===iso();
+    maak('div',{},maak('strong',{},kop),maak('p',{},tekst),...rest)), af=S.kopie===iso(), leeg=nogLeeg();
   op('plan').replaceChildren(...(S.plan!==iso()?[knop('Plan mijn week met Claude',()=>{S.plan=iso();S.kopie=null;
       bewaar();planKaart();op('plan').scrollIntoView({behavior:'smooth',block:'start'})},'vol'),
     maak('p',{},'Te veel op je bordje? Claude kijkt mee en stelt je top 3 voor.')]:[
     maak('div',{className:'blok'},maak('h2',{},'Plan je week met Claude'),
-      maak('p',{},'Je kopieert je week naar Claude. Claude geeft je een top 3 terug, en die plak je hier.'),
-      stap(1,'Kopieer je week','Met deze knop kopieer je je taken, afspraken en cijfers, met de vraag aan '+
-        'Claude erbij. Je braindump gaat niet mee.',knop(af?'✓ Gekopieerd':'Kopieer mijn week',async()=>{if(await deel(mijnWeek()+VRAAG,
-          'Gekopieerd! Nu kun je het plakken in Claude')){S.kopie=iso();bewaar();planKaart()}},af?'':'vol')),
+      maak('p',{},leeg?'Claude stelt je een paar vragen en geeft je een top 3. Die plak je hier.':
+        'Je kopieert je week naar Claude. Claude geeft je een top 3 terug, en die plak je hier.'),
+      stap(1,leeg?'Kopieer je bericht':'Kopieer je week',leeg?'Nog niks ingevuld? Geeft niks. Met deze knop '+
+        'kopieer je een berichtje voor Claude. Claude vraagt je dan eerst wat er deze week speelt.':
+        'Met deze knop kopieer je je taken, afspraken en cijfers, met de vraag aan Claude erbij. '+
+        'Je braindump gaat niet mee.',knop(af?'✓ Gekopieerd':leeg?'Kopieer het bericht':'Kopieer mijn week',
+        async()=>{if(await deel(voorClaude(),'Gekopieerd! Nu kun je het plakken in Claude')){
+          S.kopie=iso();bewaar();planKaart()}},af?'':'vol')),
       stap(2,'Plak hem in Claude','Open Claude'+(vinger?', houd je vinger op het tekstvak en kies "Plak".':
         ', klik in het tekstvak en plak met Ctrl + V (Mac: Cmd + V).')+' Voeg een screenshot van je agenda toe als '+
         'je wilt, en verstuur het.',maak('a',{className:'knop vol',href:'https://claude.ai/new',target:'_blank',
         rel:'noopener'},'Open Claude')),
-      stap(3,'Kopieer je nieuwe top 3','Claude zet drie taken in een vakje. '+(vinger?'Tik':'Klik')+' op het '+
-        'kopieerknopje bij dat vakje en kom hier terug.'),
+      stap(3,'Kopieer je nieuwe top 3',(leeg?'Beantwoord de vragen van Claude. Daarna zet hij':'Claude zet')+
+        ' drie taken in een vakje. '+(vinger?'Tik':'Klik')+' op het kopieerknopje bij dat vakje en kom hier '+
+        'terug.'),
       stap(4,'Plak hem in je dashboard','Met deze knop plak je de drie taken in je top 3.'+
         (vinger?' Vraagt je telefoon om toestemming? Kies "Plak".':''),knop('Plak mijn top 3',haalOp,'vol')),
       maak('div',{className:'rij tip'},knop('Sluiten',()=>{S.plan=S.kopie=null;bewaar();planKaart()})))]))}
@@ -890,9 +903,11 @@ function planKaart(){
 function meer(){
   const s=knop('Blokken schikken',()=>{if(bezig)ruimOp();schik=!schik;
     s.textContent=schik?'Klaar met schikken':'Blokken schikken';teken()});
-  op('meer').replaceChildren(maak('div',{id:'plan',className:'plan'}),maak('div',{className:'rij',style:'justify-content:center'},
+  op('meer').replaceChildren(maak('div',{id:'plan',className:'plan'}),
+    maak('div',{className:'rij',style:'justify-content:center'},
     ...(POTLOOD?[s]:[]),
-    knop('Reservekopie',()=>deel(code(),'Gekopieerd. Bewaar het in je notities, voor als je een nieuwe telefoon krijgt')),
+    knop('Reservekopie',()=>deel(code(),
+      'Gekopieerd. Bewaar het in je notities, voor als je een nieuwe telefoon krijgt')),
     knop('Kopie terugzetten',()=>vel('','Plak hier je reservekopie:',v=>knop('Zet terug',
       ()=>terugzetten(v),'vol')))),maak('div',{id:'vel'})); if(POTLOOD)planKaart()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!bezig&&
