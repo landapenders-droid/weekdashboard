@@ -638,6 +638,11 @@ textarea.veld{display:block;min-height:64px;resize:vertical}
 .knop.vol{background:var(--accent);color:var(--op)}
 .knop.stil{border:0;padding:8px 0;color:var(--accent);text-align:left}
 .rij{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mic{display:inline-flex;align-items:center;gap:9px}
+.mic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.mic.aan{background:var(--accent);color:var(--op);animation:luister 2.4s ease-in-out infinite}
+@keyframes luister{50%{box-shadow:0 0 20px var(--accent)}}
+@media (prefers-reduced-motion:reduce){.mic.aan{animation:none}}
 .plan{text-align:center;margin:26px auto 18px;max-width:520px}.plan p{margin:8px 0 0;opacity:.85}
 .plan .blok{text-align:left;font-size:17px}.plan .blok h2{margin-right:0}
 .stap{display:flex;gap:14px;margin-top:22px}.stap>b{flex:none;width:36px;height:36px;border-radius:50%;
@@ -743,10 +748,39 @@ const toon={
     const w=a.n-v.n, plus=w>0?'+':'', getal=x=>x.toLocaleString('nl-NL',{maximumFractionDigits:0});
     return maak('div',{},maak('div',{className:'groot'},geld&&v.n>0?plus+getal(w/v.n*100)+'%'
       :geld?'€ '+getal(w):plus+getal(w)),'sinds '+mooi(v.d))},
-  tekst:(b,d)=>maak('textarea',{className:'veld',value:d,'aria-label':b.titel,
-    placeholder:'Typ maar raak..',
-    oninput(e){zet(b,e.target.value)},onchange(){if(S.plan)planKaart()}})
+  tekst:(b,d)=>{const v=maak('textarea',{className:'veld',value:d,'aria-label':b.titel,
+    placeholder:'Typ of praat maar raak..',
+    oninput(e){stopMic();zet(b,e.target.value)},onchange(){if(S.plan)planKaart()}});
+    return maak('div',{},v,maak('div',{className:'rij'},micKnop(b,v)))}
 };
+// Microfoon: spreekt je gedachten in, achter wat er al staat. Kan het apparaat dit niet, dan wijst hij naar de microfoon op het toetsenbord.
+const Spraak=window.SpeechRecognition||window.webkitSpeechRecognition;
+const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></svg>';
+let mic=null;
+function stopMic(){if(!mic)return; const m=mic; mic=null; m.klaar(); try{m.r.stop()}catch(e){}}
+function micKnop(b,v){
+  const t=maak('span',{},'Spreek in'), k=maak('button',{type:'button',className:'knop mic',innerHTML:MIC}); k.append(t);
+  const stand=aan=>{k.classList.toggle('aan',aan);k.setAttribute('aria-pressed',aan);t.textContent=aan?'Ik luister, tik om te stoppen':'Spreek in'};
+  const zelf=()=>{v.focus();meld('Tik op het microfoontje van je toetsenbord en praat maar')};
+  k.onclick=()=>{
+    if(mic)return stopMic();
+    if(!Spraak)return zelf();
+    const r=new Spraak(), m={r,klaar(){stand(false);if(S.plan)planKaart()}};
+    let basis=v.value;
+    r.lang='nl-NL'; r.interimResults=true; r.continuous=!/Android/i.test(navigator.userAgent);
+    r.onresult=e=>{if(mic!==m)return; if(!v.isConnected)return stopMic();
+      const zin=Array.from(e.results,x=>x[0].transcript.trim()).filter(Boolean).join(' ');
+      v.value=basis+(basis&&zin&&!/\s$/.test(basis)?' ':'')+zin; zet(b,v.value); v.scrollTop=v.scrollHeight};
+    r.onerror=e=>{if(mic!==m||e.error==='no-speech'||e.error==='aborted')return; stopMic();
+      if(e.error==='network')meld('Inspreken heeft internet nodig');
+      else if(e.error==='audio-capture')meld('Ik vind geen microfoon op dit apparaat');
+      else zelf()};
+    r.onend=()=>{if(mic!==m)return; if(!v.isConnected)return stopMic();   // stilte: gewoon verder luisteren
+      basis=v.value; try{r.start()}catch(e){stopMic()}};
+    try{r.start(); mic=m; stand(true)}catch(e){zelf()}
+  };
+  return k}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMic()});
 const veld=(waarde,hint,doe,soort='text')=>maak('input',{className:'veld',type:soort,value:waarde||'',
   placeholder:hint,'aria-label':hint,enterKeyHint:'next',oninput(e){doe(e.target.value);bewaar()}});
 const lijst=(b,d,metDatum)=>{
