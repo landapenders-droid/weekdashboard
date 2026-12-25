@@ -387,6 +387,50 @@
     .zegel .kin { font-size: 2.1rem; } .zegel .kin.klein { font-size: 1.8rem; } .zegel .kl { top: 22px; }
   }
 
+  /* ---------- vier sterren voor groei ---------- */
+  .g4-card { border-radius: 26px; padding: 24px 22px 22px; position: relative; overflow: hidden;
+    background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(236,211,156,.13), transparent 70%), linear-gradient(160deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); }
+  .g4-kern { font-family: var(--serif); font-style: italic; font-size: 1.45rem; line-height: 1.2; text-align: center; color: var(--lav-soft); margin: 0 0 4px; }
+  .g4-tel { text-align: center; color: var(--muted); font-size: .88rem; margin: 0 0 14px; }
+  .g4-rij { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 760px; margin: 0 auto; }
+  .g4-rij svg.lijn { position: absolute; left: 0; top: 0; width: 100%; height: 100px; pointer-events: none; overflow: visible; }
+  .g4-ster { position: relative; background: none; border: 0; padding: 0 2px 8px; font: inherit; color: var(--muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .g4-ster .v { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto; color: #4b3478; transition: color .4s, filter .4s, transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .g4-ster .v svg { width: 100%; height: 100%; display: block; }
+  .g4-ster:nth-of-type(odd) .v { margin-top: 32px; } .g4-ster:nth-of-type(even) .v { margin-top: 8px; margin-bottom: 24px; }
+  .g4-ster.bezig .v { color: #d9c3f7; filter: drop-shadow(0 0 8px rgba(234,182,214,.6)); }
+  .g4-ster.goud .v { color: var(--gold); transform: scale(1.14); filter: drop-shadow(0 0 10px rgba(236,211,156,.85)) drop-shadow(0 0 22px rgba(255,170,90,.35)); }
+  .g4-ster .n { display: block; font-family: var(--serif); font-size: 1.25rem; line-height: 1.15; color: var(--lav); margin-top: 10px; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+  .g4-ster[aria-expanded="true"] .n { color: var(--gold); border-color: var(--gold); }
+  .g4-ster:focus-visible, .g4-card .knop:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 14px; }
+  .g4-paneel { margin: 14px auto 0; max-width: 760px; border-radius: 20px; padding: 20px; background: rgba(15,8,32,.5); border: 1px solid var(--line); }
+  .g4-paneel .uitleg { margin: 0 0 16px; }
+  .g4-twee { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .g4-twee > * { min-width: 0; }
+  .g4-paneel h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 1.3rem; line-height: 1.2; color: var(--gold); margin: 0 0 8px; }
+  .g4-paneel textarea, .g4-paneel input { width: 100%; font: inherit; font-size: 16px; line-height: 1.5; color: var(--ink); background: rgba(235,226,252,.07); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+  .g4-paneel textarea { min-height: 116px; resize: vertical; display: block; }
+  .g4-paneel textarea::placeholder, .g4-paneel input::placeholder { color: var(--muted); opacity: 1; }
+  .g4-paneel textarea:focus, .g4-paneel input:focus { outline: none; border-color: var(--gold); }
+  .g4-idee { margin: 0; } .g4-idee b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.2; color: var(--lav-soft); margin-bottom: 6px; }
+  .g4-idee span { font-size: .94rem; color: var(--rose); }
+  .g4-knoppen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .g4-card .knop { font: inherit; font-size: .85rem; min-height: 44px; padding: 8px 18px; border-radius: 999px; cursor: pointer; color: var(--lav); background: none; border: 1px solid var(--line); }
+  .g4-card .knop.vol { color: var(--deep); font-weight: 400; background: linear-gradient(135deg, var(--gold), var(--rose)); border-color: var(--gold); }
+  .g4-af { list-style: none; padding: 16px 0 0; margin: 18px 0 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+  .g4-af button { display: flex; gap: 12px; align-items: center; width: 100%; min-height: 44px; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+  .g4-af i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--gold); font-style: normal; font-size: 13px; color: transparent; }
+  .g4-af button[aria-pressed="true"] i { background: var(--gold); color: var(--deep); }
+  .g4-af button[aria-pressed="true"] span { color: var(--muted); text-decoration: line-through; }
+  .g4-serie { display: grid; gap: 6px; margin-bottom: 18px; } .g4-serie label { font-size: .88rem; color: var(--muted); }
+  .g4-hint { font-size: .88rem; color: var(--muted); margin: 12px 0 0; }
+  @media (max-width: 640px) {
+    .g4-card { padding: 20px 12px 14px; } .g4-paneel { padding: 16px 14px; }
+    .g4-twee { grid-template-columns: 1fr; }
+    .g4-ster .v { width: 46px; height: 46px; } .g4-ster .n { font-size: 1.05rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .g4-ster .v { transition: none; } }
+
   /* ---------- content challenge: sterrenpad ---------- */
   .cc-card { border-radius: 26px; padding: 22px 18px 18px; position: relative; overflow: hidden;
     background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(234,182,214,.14), transparent 70%), linear-gradient(160deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); }
@@ -907,6 +951,147 @@
     return col;
   }
 
+  /* ---------- vier sterren voor groei: vier soorten posts per week ---------- */
+  const G4 = [
+    { k: 'zoek', naam: 'Zoekvraag', uitleg: 'Beantwoord iets wat mensen intypen, en doe er iets extra\'s bij. Alleen een antwoord? Dan pakken ze dat en zijn ze weg.',
+      vraag: 'Welke vraag krijg jij steeds weer?', hulp: 'De vraag, en jouw extraatje',
+      stappen: ['Getypt in de zoekbalk: wat vult Instagram aan?', 'Er zit iets extra\'s in', 'Gepost'],
+      ideeen: [
+        ['Wat trek ik aan voor een fotoshoot?', 'Extra: pas drie outfits in beeld en laat je volgers kiezen.'],
+        ['Hoe sta ik ontspannen op de foto?', 'Extra: doe het live voor, eerst stijf en dan na een minuut ademen.'],
+        ['Welke camera heb ik nodig als beginner?', 'Extra: laat raden welke foto met een telefoon is gemaakt.'],
+        ['Hoe vier je Imbolc?', 'Extra: een ritueeltje van vijf minuten, speciaal voor je bedrijf.'],
+        ['Wat is een Healing Photoshoot?', 'Extra: neem ze mee door de shoot, van binnenkomst tot laatste foto.'],
+        ['Welke kleuren staan mij goed?', 'Extra: twee sjaals bij hetzelfde gezicht, in hetzelfde licht.'],
+        ['Hoe krijg ik overzicht in mijn week?', 'Extra: laat je eigen dashboard zien. Codewoord DAZZLE.'],
+        ['Hoe vind ik mijn eerste klant als fotograaf?', 'Extra: vertel wat jij zou doen als je morgen op nul begon.'],
+      ] },
+    { k: 'serie', naam: 'Serie', uitleg: 'Een vast format met een nummer erop. Zo weet iedereen: hier komt meer van.',
+      vraag: 'Wat zou je tien keer willen maken?', hulp: 'Waar gaat deze aflevering over?',
+      stappen: ['Het nummer staat in beeld', 'Gepost'],
+      ideeen: [
+        ['500 shoots, 1 les', 'Elke aflevering één ding dat je achter de camera leerde.'],
+        ['De eerste en de laatste foto', 'Van één shoot, naast elkaar. Vraag je klant even om een oké.'],
+        ['Heks in business', 'Elke week één klein ritueel voor je bedrijf.'],
+        ['Raad wat er vlak voor deze foto gebeurde', 'Eerst de foto, dan het verhaal erachter.'],
+        ['De kaart van de week voor ondernemers', 'Trek één kaart en stel één vraag.'],
+      ] },
+    { k: 'mening', naam: 'Mening', uitleg: 'Mensen volgen wie ze herkennen. Ga los over een gewoonte of een ding, en laat personen erbuiten.',
+      vraag: 'Waar kun jij een kwartier over doorpraten?', hulp: 'Ik vind dat...',
+      stappen: ['Het gaat over een gewoonte of een ding', 'Gepost'],
+      ideeen: [
+        ['Je hebt geen dure camera nodig om te beginnen', 'Klopt dit voor jou? Vertel waarom, met een voorbeeld.'],
+        ['Stockfoto\'s horen niet op je website', 'Wat mis je als je iemand niet echt ziet?'],
+        ['Een baan naast je droom is helemaal prima', 'Voor iedereen die denkt dat het alles of niks is.'],
+        ['Lachen op de foto is overschat', 'Laat een paar foto\'s zien waarop niemand lacht.'],
+        ['Plan je week rond je energie', 'Wat gebeurt er als je dat een maand doet?'],
+        ['Wachten tot je er klaar voor bent duurt te lang', 'Waar begon jij aan terwijl je nog twijfelde?'],
+      ] },
+    { k: 'cluster', naam: 'Cluster', uitleg: 'Eén onderwerp, een paar video\'s achter elkaar. Instagram snapt voor wie je er bent, en je profiel voelt als één verhaal.',
+      vraag: 'Waar heb je zo drie dingen over te zeggen?', hulp: 'Jouw onderwerp deze week',
+      hint: 'Scheelt werk: gaan je zoekvraag en je mening over ditzelfde onderwerp? Dan tellen ze hier gewoon mee. Bij drie video\'s wordt je ster goud.',
+      stappen: ['Video 1: voor beginners', 'Video 2: drie tips of voorbeelden', 'Video 3: wel doen, niet doen', 'Video 4: veelgemaakte fouten'],
+      ideeen: [
+        ['Voor de camera staan', 'Hoe begin je · 3 fijne houdingen · wel en niet doen · fouten die je stijf maken'],
+        ['Beginnen als fotograaf', 'Je eerste stap · 3 dingen die je al hebt · wel en niet kopen · fouten in het begin'],
+        ['Kleuren op de foto', 'Wat doet kleur · 3 kleuren om te proberen · wel en niet dragen · fouten met prints'],
+        ['Jezelf laten zien met je bedrijf', 'Je eerste post · 3 makkelijke ideeën · wel en niet delen · fouten in je foto\'s'],
+        ['Rust in je ondernemersweek', 'Waar begin je · 3 kleine gewoontes · wel en niet plannen · fouten in je agenda'],
+      ] },
+  ];
+  function groeiSectie() {
+    const nu = new Date(); nu.setHours(12, 0, 0, 0);
+    const ma = new Date(nu); ma.setDate(nu.getDate() - (nu.getDay() + 6) % 7);
+    const wk = ma.getFullYear() + '-' + String(ma.getMonth() + 1).padStart(2, '0') + '-' + String(ma.getDate()).padStart(2, '0');
+    const weekNr = Math.round(Date.UTC(ma.getFullYear(), ma.getMonth(), ma.getDate()) / 6048e5);
+    const lees = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
+    const schrijf = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} };
+    const wKey = 'lp-groei4-' + wk, sKey = 'lp-groei4-serie';
+    const st = lees(wKey), serie = lees(sKey);
+    st.af = st.af || {}; st.tekst = st.tekst || {}; st.idee = st.idee || {}; serie.weken = serie.weken || {};
+    const bewaar = () => schrijf(wKey, st);
+    const aantal = (g) => g.stappen.filter((_, i) => st.af[g.k + i]).length;
+    const goud = (g) => g.k === 'cluster' ? aantal(g) >= 3 : !!st.af[g.k + (g.stappen.length - 1)];
+    const nummer = () => Object.keys(serie.weken).filter((w) => w < wk && serie.weken[w]).length + 1;
+
+    const s = el('section');
+    s.append(head('Vier sterren voor groei', 'Elke week deze vier'));
+    const card = el('div', 'g4-card');
+    card.append(el('p', 'g4-kern', 'Kan iemand raden wat je hierna post?'));
+    const tel = el('p', 'g4-tel'); tel.setAttribute('aria-live', 'polite');
+    const rij = el('div', 'g4-rij');
+    rij.innerHTML = '<svg class="lijn" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12.5 60 L37.5 36 L62.5 60 L87.5 36" fill="none" stroke="rgba(236,211,156,.45)" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+    const paneel = el('div', 'g4-paneel'); paneel.id = 'g4-paneel';
+    const knop = {};
+    const ververs = () => {
+      let n = 0;
+      G4.forEach((g) => {
+        const go = goud(g); if (go) n++;
+        const bezig = !go && (aantal(g) > 0 || !!(st.tekst[g.k] || '').trim());
+        knop[g.k].classList.toggle('goud', go); knop[g.k].classList.toggle('bezig', bezig);
+        knop[g.k].setAttribute('aria-label', g.naam + (go ? ', gepost' : bezig ? ', mee bezig' : ', nog open'));
+      });
+      tel.textContent = n === 4 ? 'Alle vier goud. Telefoon weg, voeten omhoog.' : n ? n + ' van de 4 staan online' : 'Tik een ster aan en begin waar je zin in hebt';
+    };
+    const toon = (g) => {
+      G4.forEach((x) => knop[x.k].setAttribute('aria-expanded', x === g ? 'true' : 'false'));
+      paneel.replaceChildren(el('p', 'uitleg', g.uitleg));
+      let naamVeld = null;
+      if (g.k === 'serie') {
+        const d = el('div', 'g4-serie');
+        const lab = el('label', null, 'Naam van je serie · deze week aflevering ' + nummer()); lab.htmlFor = 'g4-serienaam';
+        naamVeld = el('input'); naamVeld.id = 'g4-serienaam'; naamVeld.type = 'text'; naamVeld.placeholder = 'Blijft elke week staan'; naamVeld.value = serie.naam || '';
+        naamVeld.addEventListener('input', () => { serie.naam = naamVeld.value; schrijf(sKey, serie); });
+        d.append(lab, naamVeld); paneel.append(d);
+      }
+      const twee = el('div', 'g4-twee');
+      const a = el('div'), h = el('h3', null, g.vraag); h.id = 'g4-vraag';
+      const ta = el('textarea'); ta.placeholder = g.hulp; ta.value = st.tekst[g.k] || ''; ta.setAttribute('aria-labelledby', 'g4-vraag');
+      const zetTekst = () => { st.tekst[g.k] = ta.value; bewaar(); ververs(); };
+      ta.addEventListener('input', zetTekst);
+      a.append(h, ta);
+      const b = el('div'), idee = el('p', 'g4-idee'); idee.setAttribute('aria-live', 'polite');
+      const L = g.ideeen.length;
+      const welk = () => g.ideeen[(weekNr + (st.idee[g.k] || 0)) % L];
+      const zetIdee = () => idee.replaceChildren(el('b', null, welk()[0]), el('span', null, welk()[1]));
+      zetIdee();
+      const neem = el('button', 'knop vol', 'Neem deze'); neem.type = 'button';
+      neem.addEventListener('click', () => {
+        const [t, x] = welk();
+        if (naamVeld && !naamVeld.value.trim()) { naamVeld.value = t; serie.naam = t; schrijf(sKey, serie); }
+        ta.value = (ta.value.trim() ? ta.value.trim() + '\n\n' : '') + t + '\n' + x; zetTekst();
+      });
+      const ander = el('button', 'knop', 'Geef me een andere'); ander.type = 'button';
+      ander.addEventListener('click', () => { st.idee[g.k] = ((st.idee[g.k] || 0) + 1) % L; bewaar(); zetIdee(); });
+      const kn = el('div', 'g4-knoppen'); kn.append(neem, ander);
+      b.append(el('h3', null, 'Ideetje voor jou'), idee, kn);
+      twee.append(a, b); paneel.append(twee);
+      const ul = el('ul', 'g4-af');
+      g.stappen.forEach((t, i) => {
+        const id = g.k + i, li = el('li'), v = el('button'); v.type = 'button';
+        v.append(el('i', null, '✓'), el('span', null, t)); v.setAttribute('aria-pressed', st.af[id] ? 'true' : 'false');
+        v.addEventListener('click', () => {
+          st.af[id] = !st.af[id]; bewaar(); v.setAttribute('aria-pressed', st.af[id] ? 'true' : 'false');
+          if (g.k === 'serie') { serie.weken[wk] = goud(g); schrijf(sKey, serie); }
+          ververs();
+        });
+        li.append(v); ul.append(li);
+      });
+      paneel.append(ul);
+      if (g.hint) paneel.append(el('p', 'g4-hint', g.hint));
+    };
+    G4.forEach((g) => {
+      const b = el('button', 'g4-ster'); b.type = 'button'; b.setAttribute('aria-controls', 'g4-paneel');
+      b.append(starEl('v'), el('span', 'n', g.naam));
+      b.addEventListener('click', () => toon(g));
+      knop[g.k] = b; rij.append(b);
+    });
+    card.append(tel, rij, paneel);
+    ververs(); toon(G4.find((g) => !goud(g)) || G4[0]);
+    s.append(card);
+    return s;
+  }
+
   /* ---------- content challenge: 21 sterren op een slingerpad ---------- */
   function challengeSectie(D) {
     const C = D.challenge;
@@ -1376,8 +1561,8 @@
       wrap.append(s);
     }
 
-    /* content challenge */
-    if (D.challenge && D.challenge.start) wrap.append(challengeSectie(D));
+    /* vier sterren voor groei */
+    wrap.append(groeiSectie());
 
     /* lanceringsplan naar 1000 */
     if (D.verkoop && has(D.verkoop.aantal)) wrap.append(lanceringSectie(D));
@@ -1483,20 +1668,8 @@
       s.append(card); wrap.append(s);
     }
 
-    /* trends */
-    if ((D.trends || []).length) {
-      const s = el('section');
-      s.append(head('Content-ideeën', 'Eén per pijler, niks moet'));
-      const g = el('div', 'trends');
-      D.trends.forEach((t) => {
-        const c = el('div', 'trend');
-        if (t.soort) c.append(el('p', 's', t.soort));
-        c.append(el('h3', null, t.titel), el('p', null, t.tekst));
-        if (t.idee) c.append(el('p', 'idee', t.idee));
-        g.append(c);
-      });
-      s.append(g); wrap.append(s);
-    }
+    /* content challenge */
+    if (D.challenge && D.challenge.start) wrap.append(challengeSectie(D));
 
     /* orakel: tarotkaart van de dag + jouw design */
     {
