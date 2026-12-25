@@ -1687,9 +1687,12 @@
         dc.append(el('h3', null, lab), el('p', null, tekst));
         if (vraag) dc.append(el('p', 'vraag', vraag));
         const hv = D.hd_dag;
-        if (hv && isVandaag(D) && (hv.kracht || hv.let_op || hv.probeer)) {
+        // blijft staan tot de volgende ochtendronde een nieuwe neerzet (ook 's nachts en op zondag)
+        if (hv && (hv.kracht || hv.let_op || hv.probeer)) {
           const box = el('div', 'hdvandaag');
-          box.append(el('p', 'kop', '✦ Voor jou vandaag ✦'));
+          const DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+          const [hj, hm, hdg] = (D.datum || vandaagIso).split('-').map(Number);
+          box.append(el('p', 'kop', isVandaag(D) ? '✦ Voor jou vandaag ✦' : '✦ Nog even van ' + DAGEN[new Date(hj, hm - 1, hdg).getDay()] + ' ✦'));
           [['Je kracht', hv.kracht], ['Let even op', hv.let_op], ['Probeer eens', hv.probeer]].forEach(([k, v]) => {
             if (!v) return;
             const r = el('div', 'hdrij'); r.append(el('span', 'k', k), el('p', null, v)); box.append(r);
