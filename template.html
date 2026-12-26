@@ -431,6 +431,27 @@
   }
   @media (prefers-reduced-motion: reduce) { .g4-ster .v { transition: none; } }
 
+  /* de serie (gebruikt de g4-stijl) */
+  .sr-rij { grid-template-columns: repeat(8, 1fr); }
+  .g4-ster:disabled { cursor: default; } .g4-ster:disabled .n { opacity: .75; }
+  .sr-rij .g4-ster .v { position: relative; } .sr-rij .v > svg, .sr-rij .v > .nr { grid-area: 1 / 1; }
+  .sr-rij .nr { font-family: var(--serif); font-size: 1.2rem; line-height: 1; color: var(--lav); font-variant-numeric: lining-nums; }
+  .sr-rij .goud .nr, .sr-rij .bezig .nr { color: var(--deep); font-weight: 600; }
+  .sr-rij .nu .v { color: #7a55c4; filter: drop-shadow(0 0 10px rgba(234,182,214,.7)); } .sr-rij .nu .nr { color: #fff; }
+  .sr-op { margin: 0 0 4px; font-size: .9rem; color: var(--muted); }
+  .sr-schop { margin: 0 0 14px; color: var(--rose); }
+  .sr-haak { font-family: var(--serif); font-size: 1.75rem; line-height: 1.2; color: var(--gold); margin: 0 0 16px; text-wrap: balance; }
+  .sr-stap { display: grid; grid-template-columns: 8.5em 1fr; gap: 10px 14px; margin: 0 0 18px; }
+  .sr-stap dt { color: var(--muted); font-size: .9rem; padding-top: .1em; } .sr-stap dd { margin: 0; color: var(--ink); }
+  .sr-mini { border-radius: 14px; padding: 14px 16px; margin: 0 0 16px; background: rgba(234,182,214,.12); }
+  .sr-mini[hidden], .g4-card .knop[hidden] { display: none; }
+  .sr-mini b { display: block; font-weight: 400; color: var(--rose); margin-bottom: 2px; }
+  .g4-paneel textarea { min-height: 84px; }
+  .sr-cijfers { display: flex; flex-wrap: wrap; gap: 10px 28px; } .sr-cijfers p { margin: 0; color: var(--muted); font-size: .9rem; }
+  .sr-cijfers b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.1; color: var(--lav-soft); font-variant-numeric: lining-nums; }
+  .sr-link { display: inline-block; margin-top: 14px; color: var(--gold); }
+  @media (max-width: 640px) { .sr-rij { grid-template-columns: repeat(4, 1fr); row-gap: 6px; } .sr-stap { grid-template-columns: 1fr; gap: 2px; } .sr-stap dd { margin-bottom: 10px; } .sr-haak { font-size: 1.5rem; } }
+
   /* ---------- content challenge: sterrenpad ---------- */
   .cc-card { border-radius: 26px; padding: 22px 18px 18px; position: relative; overflow: hidden;
     background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(234,182,214,.14), transparent 70%), linear-gradient(160deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); }
@@ -951,143 +972,105 @@
     return col;
   }
 
-  /* ---------- vier sterren voor groei: vier soorten posts per week ---------- */
-  const G4 = [
-    { k: 'zoek', naam: 'Zoekvraag', uitleg: 'Beantwoord iets wat mensen intypen, en doe er iets extra\'s bij. Alleen een antwoord? Dan pakken ze dat en zijn ze weg.',
-      vraag: 'Welke vraag krijg jij steeds weer?', hulp: 'De vraag, en jouw extraatje',
-      stappen: ['Getypt in de zoekbalk: wat vult Instagram aan?', 'Er zit iets extra\'s in', 'Gepost'],
-      ideeen: [
-        ['Wat trek ik aan voor een fotoshoot?', 'Extra: pas drie outfits in beeld en laat je volgers kiezen.'],
-        ['Hoe sta ik ontspannen op de foto?', 'Extra: doe het live voor, eerst stijf en dan na een minuut ademen.'],
-        ['Welke camera heb ik nodig als beginner?', 'Extra: laat raden welke foto met een telefoon is gemaakt.'],
-        ['Hoe vier je Imbolc?', 'Extra: een ritueeltje van vijf minuten, speciaal voor je bedrijf.'],
-        ['Wat is een Healing Photoshoot?', 'Extra: neem ze mee door de shoot, van binnenkomst tot laatste foto.'],
-        ['Welke kleuren staan mij goed?', 'Extra: twee sjaals bij hetzelfde gezicht, in hetzelfde licht.'],
-        ['Hoe krijg ik overzicht in mijn week?', 'Extra: laat je eigen dashboard zien. Codewoord DAZZLE.'],
-        ['Hoe vind ik mijn eerste klant als fotograaf?', 'Extra: vertel wat jij zou doen als je morgen op nul begon.'],
-      ] },
-    { k: 'serie', naam: 'Serie', uitleg: 'Een vast format met een nummer erop. Zo weet iedereen: hier komt meer van.',
-      vraag: 'Wat zou je tien keer willen maken?', hulp: 'Waar gaat deze aflevering over?',
-      stappen: ['Het nummer staat in beeld', 'Gepost'],
-      ideeen: [
-        ['500 shoots, 1 les', 'Elke aflevering één ding dat je achter de camera leerde.'],
-        ['De eerste en de laatste foto', 'Van één shoot, naast elkaar. Vraag je klant even om een oké.'],
-        ['Heks in business', 'Elke week één klein ritueel voor je bedrijf.'],
-        ['Raad wat er vlak voor deze foto gebeurde', 'Eerst de foto, dan het verhaal erachter.'],
-        ['De kaart van de week voor ondernemers', 'Trek één kaart en stel één vraag.'],
-      ] },
-    { k: 'mening', naam: 'Mening', uitleg: 'Mensen volgen wie ze herkennen. Ga los over een gewoonte of een ding, en laat personen erbuiten.',
-      vraag: 'Waar kun jij een kwartier over doorpraten?', hulp: 'Ik vind dat...',
-      stappen: ['Het gaat over een gewoonte of een ding', 'Gepost'],
-      ideeen: [
-        ['Je hebt geen dure camera nodig om te beginnen', 'Klopt dit voor jou? Vertel waarom, met een voorbeeld.'],
-        ['Stockfoto\'s horen niet op je website', 'Wat mis je als je iemand niet echt ziet?'],
-        ['Een baan naast je droom is helemaal prima', 'Voor iedereen die denkt dat het alles of niks is.'],
-        ['Lachen op de foto is overschat', 'Laat een paar foto\'s zien waarop niemand lacht.'],
-        ['Plan je week rond je energie', 'Wat gebeurt er als je dat een maand doet?'],
-        ['Wachten tot je er klaar voor bent duurt te lang', 'Waar begon jij aan terwijl je nog twijfelde?'],
-      ] },
-    { k: 'cluster', naam: 'Cluster', uitleg: 'Eén onderwerp, een paar video\'s achter elkaar. Instagram snapt voor wie je er bent, en je profiel voelt als één verhaal.',
-      vraag: 'Waar heb je zo drie dingen over te zeggen?', hulp: 'Jouw onderwerp deze week',
-      hint: 'Scheelt werk: gaan je zoekvraag en je mening over ditzelfde onderwerp? Dan tellen ze hier gewoon mee. Bij drie video\'s wordt je ster goud.',
-      stappen: ['Video 1: voor beginners', 'Video 2: drie tips of voorbeelden', 'Video 3: wel doen, niet doen', 'Video 4: veelgemaakte fouten'],
-      ideeen: [
-        ['Voor de camera staan', 'Hoe begin je · 3 fijne houdingen · wel en niet doen · fouten die je stijf maken'],
-        ['Beginnen als fotograaf', 'Je eerste stap · 3 dingen die je al hebt · wel en niet kopen · fouten in het begin'],
-        ['Kleuren op de foto', 'Wat doet kleur · 3 kleuren om te proberen · wel en niet dragen · fouten met prints'],
-        ['Jezelf laten zien met je bedrijf', 'Je eerste post · 3 makkelijke ideeën · wel en niet delen · fouten in je foto\'s'],
-        ['Rust in je ondernemersweek', 'Waar begin je · 3 kleine gewoontes · wel en niet plannen · fouten in je agenda'],
-      ] },
+  /* ---------- de serie: één vast format, een pad van sterren (vervangt vier sterren voor groei) ---------- */
+  const FILMTIP = [
+    'Winter: hou het klein. Zet tekst over een beeld dat je al hebt.',
+    'Lente: praat gewoon los. Eén take, niet terugkijken.',
+    'Zomer: gezicht in de camera, jij mag stralen.',
+    'Herfst: spreek het in als voice-over en film iets rustigs.',
   ];
-  function groeiSectie() {
-    const nu = new Date(); nu.setHours(12, 0, 0, 0);
-    const ma = new Date(nu); ma.setDate(nu.getDate() - (nu.getDay() + 6) % 7);
-    const wk = ma.getFullYear() + '-' + String(ma.getMonth() + 1).padStart(2, '0') + '-' + String(ma.getDate()).padStart(2, '0');
-    const weekNr = Math.round(Date.UTC(ma.getFullYear(), ma.getMonth(), ma.getDate()) / 6048e5);
-    const lees = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
-    const schrijf = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} };
-    const wKey = 'lp-groei4-' + wk, sKey = 'lp-groei4-serie';
-    const st = lees(wKey), serie = lees(sKey);
-    st.af = st.af || {}; st.tekst = st.tekst || {}; st.idee = st.idee || {}; serie.weken = serie.weken || {};
-    const bewaar = () => schrijf(wKey, st);
-    const aantal = (g) => g.stappen.filter((_, i) => st.af[g.k + i]).length;
-    const goud = (g) => g.k === 'cluster' ? aantal(g) >= 3 : !!st.af[g.k + (g.stappen.length - 1)];
-    const nummer = () => Object.keys(serie.weken).filter((w) => w < wk && serie.weken[w]).length + 1;
+  function seizoenNu(C) {
+    if (!C) return null;
+    const r = cyclus(C);
+    if (r && !r.schat) return r.i;
+    if (!C.verwacht) return null;
+    const t = new Date(); t.setHours(12, 0, 0, 0);
+    const n = Math.round((t - new Date(C.verwacht + 'T12:00:00')) / 864e5), L = r ? r.L : 28;
+    const dag = n < 0 ? L + n + 1 : n + 1;
+    if (dag < 1 || dag > L + 7) return null;
+    return dag <= 5 ? 0 : dag < L - 15 ? 1 : dag <= L - 13 ? 2 : 3;
+  }
+  function serieSectie(D) {
+    const S = D.serie, A = S.afleveringen, N = A.length;
+    const key = 'lp-serie-' + S.start;
+    let st = {}; try { st = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) {}
+    st.klaar = st.klaar || {}; st.tekst = st.tekst || {};
+    const bewaar = () => { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {} };
+    const t0 = new Date(); t0.setHours(12, 0, 0, 0);
+    const over = (a) => Math.round((new Date(a.datum + 'T12:00:00') - t0) / 864e5);
+    const datum = (a) => new Date(a.datum + 'T12:00:00').toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+    const huidig = () => A.find((a) => !a.live && !st.klaar[a.nr]);
+    /* nooit verder dan een week vooruit: de rest blijft dicht */
+    const open = (a) => a.live || st.klaar[a.nr] || a === huidig() || over(a) <= 7;
 
     const s = el('section');
-    s.append(head('Vier sterren voor groei', 'Elke week deze vier'));
+    s.append(head(S.naam, 'Elke dinsdag en donderdag'));
     const card = el('div', 'g4-card');
-    card.append(el('p', 'g4-kern', 'Kan iemand raden wat je hierna post?'));
+    card.append(el('p', 'g4-kern', S.belofte));
     const tel = el('p', 'g4-tel'); tel.setAttribute('aria-live', 'polite');
-    const rij = el('div', 'g4-rij');
-    rij.innerHTML = '<svg class="lijn" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12.5 60 L37.5 36 L62.5 60 L87.5 36" fill="none" stroke="rgba(236,211,156,.45)" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
-    const paneel = el('div', 'g4-paneel'); paneel.id = 'g4-paneel';
-    const knop = {};
+    const rij = el('div', 'g4-rij sr-rij');
+    const paneel = el('div', 'g4-paneel'); paneel.id = 'sr-paneel';
+    const knop = {}; let gekozen = null;
+    const schop = (a) => {
+      const d = over(a);
+      if (st.klaar[a.nr]) return 'Staat klaar. Telefoon weg, jij bent vrij.';
+      if (d > 7) return 'Begint ' + datum(a) + '. Tot die tijd hoef je hier niks mee.';
+      if (d > 1) return 'Voor ' + datum(a) + '. Filmen mag, hoeft nog niet.';
+      if (d === 1) return 'Morgen online. Twintig minuten en je bent ervan af.';
+      if (d === 0) return 'Vandaag is de dag. Telefoon neerzetten, één take, klaar.';
+      return 'Deze ligt al ' + -d + (d === -1 ? ' dag' : ' dagen') + ' op je te wachten. Doe de kleinste versie en door.';
+    };
     const ververs = () => {
-      let n = 0;
-      G4.forEach((g) => {
-        const go = goud(g); if (go) n++;
-        const bezig = !go && (aantal(g) > 0 || !!(st.tekst[g.k] || '').trim());
-        knop[g.k].classList.toggle('goud', go); knop[g.k].classList.toggle('bezig', bezig);
-        knop[g.k].setAttribute('aria-label', g.naam + (go ? ', gepost' : bezig ? ', mee bezig' : ', nog open'));
+      const nLive = A.filter((a) => a.live).length, h = huidig();
+      A.forEach((a) => {
+        const k = knop[a.nr], o = open(a);
+        k.classList.toggle('goud', !!a.live); k.classList.toggle('bezig', !a.live && !!st.klaar[a.nr]);
+        k.classList.toggle('nu', a === h); k.disabled = !o;
+        k.setAttribute('aria-label', 'Aflevering ' + a.nr + (a.live ? ', staat online' : st.klaar[a.nr] ? ', staat klaar' : a === h ? ', nu aan de beurt' : o ? ', nog open' : ', nog dicht'));
       });
-      tel.textContent = n === 4 ? 'Alle vier goud. Telefoon weg, voeten omhoog.' : n ? n + ' van de 4 staan online' : 'Tik een ster aan en begin waar je zin in hebt';
+      tel.textContent = nLive === N ? 'Alle ' + N + ' online. Heks, wat een serie.' : nLive ? nLive + ' van de ' + N + ' staan online' : 'Eén aflevering tegelijk. De rest blijft dicht tot het zover is.';
     };
-    const toon = (g) => {
-      G4.forEach((x) => knop[x.k].setAttribute('aria-expanded', x === g ? 'true' : 'false'));
-      paneel.replaceChildren(el('p', 'uitleg', g.uitleg));
-      let naamVeld = null;
-      if (g.k === 'serie') {
-        const d = el('div', 'g4-serie');
-        const lab = el('label', null, 'Naam van je serie · deze week aflevering ' + nummer()); lab.htmlFor = 'g4-serienaam';
-        naamVeld = el('input'); naamVeld.id = 'g4-serienaam'; naamVeld.type = 'text'; naamVeld.placeholder = 'Blijft elke week staan'; naamVeld.value = serie.naam || '';
-        naamVeld.addEventListener('input', () => { serie.naam = naamVeld.value; schrijf(sKey, serie); });
-        d.append(lab, naamVeld); paneel.append(d);
+    const toon = (a) => {
+      gekozen = a;
+      A.forEach((x) => knop[x.nr].setAttribute('aria-expanded', x === a ? 'true' : 'false'));
+      paneel.replaceChildren();
+      paneel.append(el('p', 'sr-op', 'Aflevering ' + a.nr + ' · ' + datum(a)));
+      if (a.live) {
+        const l = a.live, g = (v) => has(v) ? nl.format(v) : '·';
+        paneel.append(el('p', 'sr-haak', a.haakje));
+        const c = el('div', 'sr-cijfers');
+        [['bereik', l.bereik], ['bewaard', l.opgeslagen], ['gedeeld', l.gedeeld], ['reacties', l.reacties]].forEach(([n, v]) => { const x = el('p'); x.append(el('b', null, g(v)), document.createTextNode(n)); c.append(x); });
+        paneel.append(c);
+        if (/^https:\/\/www\.instagram\.com\//.test(l.url || '')) { const u = el('a', 'sr-link', 'Bekijk op Instagram'); u.href = l.url; u.target = '_blank'; u.rel = 'noopener'; paneel.append(u); }
+        return;
       }
-      const twee = el('div', 'g4-twee');
-      const a = el('div'), h = el('h3', null, g.vraag); h.id = 'g4-vraag';
-      const ta = el('textarea'); ta.placeholder = g.hulp; ta.value = st.tekst[g.k] || ''; ta.setAttribute('aria-labelledby', 'g4-vraag');
-      const zetTekst = () => { st.tekst[g.k] = ta.value; bewaar(); ververs(); };
-      ta.addEventListener('input', zetTekst);
-      a.append(h, ta);
-      const b = el('div'), idee = el('p', 'g4-idee'); idee.setAttribute('aria-live', 'polite');
-      const L = g.ideeen.length;
-      const welk = () => g.ideeen[(weekNr + (st.idee[g.k] || 0)) % L];
-      const zetIdee = () => idee.replaceChildren(el('b', null, welk()[0]), el('span', null, welk()[1]));
-      zetIdee();
-      const neem = el('button', 'knop vol', 'Neem deze'); neem.type = 'button';
-      neem.addEventListener('click', () => {
-        const [t, x] = welk();
-        if (naamVeld && !naamVeld.value.trim()) { naamVeld.value = t; serie.naam = t; schrijf(sKey, serie); }
-        ta.value = (ta.value.trim() ? ta.value.trim() + '\n\n' : '') + t + '\n' + x; zetTekst();
-      });
-      const ander = el('button', 'knop', 'Geef me een andere'); ander.type = 'button';
-      ander.addEventListener('click', () => { st.idee[g.k] = ((st.idee[g.k] || 0) + 1) % L; bewaar(); zetIdee(); });
-      const kn = el('div', 'g4-knoppen'); kn.append(neem, ander);
-      b.append(el('h3', null, 'Ideetje voor jou'), idee, kn);
-      twee.append(a, b); paneel.append(twee);
-      const ul = el('ul', 'g4-af');
-      g.stappen.forEach((t, i) => {
-        const id = g.k + i, li = el('li'), v = el('button'); v.type = 'button';
-        v.append(el('i', null, '✓'), el('span', null, t)); v.setAttribute('aria-pressed', st.af[id] ? 'true' : 'false');
-        v.addEventListener('click', () => {
-          st.af[id] = !st.af[id]; bewaar(); v.setAttribute('aria-pressed', st.af[id] ? 'true' : 'false');
-          if (g.k === 'serie') { serie.weken[wk] = goud(g); schrijf(sKey, serie); }
-          ververs();
-        });
-        li.append(v); ul.append(li);
-      });
-      paneel.append(ul);
-      if (g.hint) paneel.append(el('p', 'g4-hint', g.hint));
+      paneel.append(el('p', 'sr-schop', schop(a)), el('p', 'sr-haak', '“' + a.haakje + '”'));
+      const dl = el('dl', 'sr-stap');
+      const i = seizoenNu(D.cyclus);
+      [['Haar probleem', a.probleem], ['Jouw verhaal', a.verhaal], ['Haar stap', a.stap], ['Slot', a.slot]].concat(i === null || over(a) > 7 ? [] : [['Zo film je', FILMTIP[i]]])
+        .forEach(([k, v]) => dl.append(el('dt', null, k), el('dd', null, v)));
+      paneel.append(dl);
+      const mini = el('div', 'sr-mini'); mini.hidden = over(a) > -1 || !!st.klaar[a.nr];
+      mini.append(el('b', null, 'De kleinste versie'), el('span', null, a.klein));
+      const ta = el('textarea'); ta.placeholder = 'Jouw eigen woorden'; ta.setAttribute('aria-label', 'Jouw eigen woorden bij aflevering ' + a.nr); ta.value = st.tekst[a.nr] || '';
+      ta.addEventListener('input', () => { st.tekst[a.nr] = ta.value; bewaar(); });
+      const kn = el('div', 'g4-knoppen');
+      const ok = el('button', 'knop vol', st.klaar[a.nr] ? 'Toch nog niet klaar' : 'Hij staat klaar'); ok.type = 'button';
+      ok.addEventListener('click', () => { st.klaar[a.nr] = !st.klaar[a.nr]; bewaar(); ververs(); toon(a); });
+      const kl = el('button', 'knop', 'Geen tijd of zin'); kl.type = 'button'; kl.hidden = !mini.hidden || !!st.klaar[a.nr];
+      kl.addEventListener('click', () => { mini.hidden = false; kl.hidden = true; });
+      kn.append(ok, kl);
+      paneel.append(mini, ta, kn, el('p', 'g4-hint', 'Zet “' + S.naam + ', aflevering ' + a.nr + '” in beeld en in je caption, dan kleurt je ster vanzelf goud.'));
     };
-    G4.forEach((g) => {
-      const b = el('button', 'g4-ster'); b.type = 'button'; b.setAttribute('aria-controls', 'g4-paneel');
-      b.append(starEl('v'), el('span', 'n', g.naam));
-      b.addEventListener('click', () => toon(g));
-      knop[g.k] = b; rij.append(b);
+    A.forEach((a) => {
+      const b = el('button', 'g4-ster'); b.type = 'button'; b.setAttribute('aria-controls', 'sr-paneel');
+      const v = starEl('v'); v.append(el('span', 'nr', String(a.nr)));
+      b.append(v, el('span', 'n', dt(a.datum).replace('.', '')));
+      b.addEventListener('click', () => toon(a));
+      knop[a.nr] = b; rij.append(b);
     });
     card.append(tel, rij, paneel);
-    ververs(); toon(G4.find((g) => !goud(g)) || G4[0]);
+    ververs(); toon(huidig() || A[N - 1]);
     s.append(card);
     return s;
   }
@@ -1561,8 +1544,8 @@
       wrap.append(s);
     }
 
-    /* vier sterren voor groei */
-    wrap.append(groeiSectie());
+    /* de serie */
+    if (D.serie && (D.serie.afleveringen || []).length) wrap.append(serieSectie(D));
 
     /* lanceringsplan naar 1000 */
     if (D.verkoop && has(D.verkoop.aantal)) wrap.append(lanceringSectie(D));
