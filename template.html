@@ -443,6 +443,10 @@
   .sr-haak { font-family: var(--serif); font-size: 1.75rem; line-height: 1.2; color: var(--gold); margin: 0 0 16px; text-wrap: balance; }
   .sr-stap { display: grid; grid-template-columns: 8.5em 1fr; gap: 10px 14px; margin: 0 0 18px; }
   .sr-stap dt { color: var(--muted); font-size: .9rem; padding-top: .1em; } .sr-stap dd { margin: 0; color: var(--ink); }
+  .sr-insteek { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .sr-insteek button { font: inherit; font-size: .85rem; min-height: 44px; padding: 8px 14px; border-radius: 999px; cursor: pointer; color: var(--lav); background: none; border: 1px solid var(--line); }
+  .sr-insteek button[aria-pressed="true"] { color: var(--deep); background: var(--lav-soft); border-color: var(--lav-soft); }
+  .sr-insteek button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .sr-mini { border-radius: 14px; padding: 14px 16px; margin: 0 0 16px; background: rgba(234,182,214,.12); }
   .sr-mini[hidden], .g4-card .knop[hidden] { display: none; }
   .sr-mini b { display: block; font-weight: 400; color: var(--rose); margin-bottom: 2px; }
@@ -994,7 +998,16 @@
     const S = D.serie, A = S.afleveringen, N = A.length;
     const key = 'lp-serie-' + S.start;
     let st = {}; try { st = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) {}
-    st.klaar = st.klaar || {}; st.tekst = st.tekst || {};
+    st.klaar = st.klaar || {}; st.tekst = st.tekst || {}; st.insteek = st.insteek || {};
+    /* de gekozen insteek, anders de aanrader */
+    const inst = (a) => { const L = a.insteken || []; return L.find((x) => x.k === st.insteek[a.nr]) || L.find((x) => x.k === a.beste) || a; };
+    /* de vooruitblik past bij de insteek die ze voor de volgende aflevering koos */
+    const teaser = (a) => {
+      const v = A.find((x) => x.nr === a.nr + 1);
+      if (v && v.beste && inst(v).k !== v.beste) { const w = new Date(v.datum + 'T12:00:00').toLocaleDateString('nl-NL', { weekday: 'long' }); return w.charAt(0).toUpperCase() + w.slice(1) + ': ' + inst(v).haakje + ' '; }
+      return a.teaser ? a.teaser + ' ' : '';
+    };
+    const nog = (a) => S.doel ? Math.round((new Date(S.doel + 'T12:00:00') - new Date(a.datum + 'T12:00:00')) / 864e5) : null;
     const bewaar = () => { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {} };
     const t0 = new Date(); t0.setHours(12, 0, 0, 0);
     const over = (a) => Math.round((new Date(a.datum + 'T12:00:00') - t0) / 864e5);
@@ -1014,7 +1027,7 @@
     const schop = (a) => {
       const d = over(a);
       if (st.klaar[a.nr]) return 'Staat klaar. Telefoon weg, jij bent vrij.';
-      if (d > 7) return 'Begint ' + datum(a) + '. Tot die tijd hoef je hier niks mee.';
+      if (d > 7) return 'Begint ' + datum(a) + '. Tot die tijd hoeft er niks.';
       if (d > 1) return 'Voor ' + datum(a) + '. Filmen mag, hoeft nog niet.';
       if (d === 1) return 'Morgen online. Twintig minuten en je bent ervan af.';
       if (d === 0) return 'Vandaag is de dag. Telefoon neerzetten, één take, klaar.';
@@ -1034,24 +1047,35 @@
       gekozen = a;
       A.forEach((x) => knop[x.nr].setAttribute('aria-expanded', x === a ? 'true' : 'false'));
       paneel.replaceChildren();
-      paneel.append(el('p', 'sr-op', 'Aflevering ' + a.nr + ' · ' + datum(a)));
+      paneel.append(el('p', 'sr-op', 'Aflevering ' + a.nr + (a.titel ? ' · ' + a.titel : '') + ' · ' + datum(a)));
       if (a.live) {
         const l = a.live, g = (v) => has(v) ? nl.format(v) : '·';
-        paneel.append(el('p', 'sr-haak', a.haakje));
+        paneel.append(el('p', 'sr-haak', inst(a).haakje));
         const c = el('div', 'sr-cijfers');
         [['bereik', l.bereik], ['bewaard', l.opgeslagen], ['gedeeld', l.gedeeld], ['reacties', l.reacties]].forEach(([n, v]) => { const x = el('p'); x.append(el('b', null, g(v)), document.createTextNode(n)); c.append(x); });
         paneel.append(c);
         if (/^https:\/\/www\.instagram\.com\//.test(l.url || '')) { const u = el('a', 'sr-link', 'Bekijk op Instagram'); u.href = l.url; u.target = '_blank'; u.rel = 'noopener'; paneel.append(u); }
         return;
       }
-      paneel.append(el('p', 'sr-schop', schop(a)), el('p', 'sr-haak', '“' + a.haakje + '”'));
+      const V = inst(a);
+      paneel.append(el('p', 'sr-schop', schop(a)));
+      if ((a.insteken || []).length) {
+        const groep = el('div', 'sr-insteek'); groep.setAttribute('role', 'group'); groep.setAttribute('aria-label', 'Kies je insteek');
+        a.insteken.forEach((x) => {
+          const b = el('button', null, (x.k === a.beste ? '✦ ' : '') + x.naam); b.type = 'button'; b.dataset.k = x.k; b.setAttribute('aria-pressed', x === V ? 'true' : 'false');
+          b.addEventListener('click', () => { st.insteek[a.nr] = x.k; bewaar(); toon(a); const n = paneel.querySelector('[data-k="' + x.k + '"]'); if (n) n.focus({ preventScroll: true }); });
+          groep.append(b);
+        });
+        paneel.append(groep);
+      }
+      paneel.append(el('p', 'sr-haak', '“' + V.haakje + '”'));
       const dl = el('dl', 'sr-stap');
-      const i = seizoenNu(D.cyclus);
-      [['Haar probleem', a.probleem], ['Jouw verhaal', a.verhaal], ['Haar stap', a.stap], ['Slot', a.slot]].concat(i === null || over(a) > 7 ? [] : [['Zo film je', FILMTIP[i]]])
+      const i = seizoenNu(D.cyclus), n = nog(a);
+      [['Zo open je', S.naam + ', aflevering ' + a.nr + '.' + (n > 0 ? ' Nog ' + n + ' dagen.' : '')], ['Haar probleem', a.probleem], ['Jouw verhaal', V.verhaal], ['Haar stap', a.stap], ['Zo sluit je af', teaser(a) + a.slot]].concat(i === null || over(a) > 7 ? [] : [['Zo film je', FILMTIP[i]]])
         .forEach(([k, v]) => dl.append(el('dt', null, k), el('dd', null, v)));
       paneel.append(dl);
       const mini = el('div', 'sr-mini'); mini.hidden = over(a) > -1 || !!st.klaar[a.nr];
-      mini.append(el('b', null, 'De kleinste versie'), el('span', null, a.klein));
+      mini.append(el('b', null, 'De kleinste versie'), el('span', null, V.klein));
       const ta = el('textarea'); ta.placeholder = 'Jouw eigen woorden'; ta.setAttribute('aria-label', 'Jouw eigen woorden bij aflevering ' + a.nr); ta.value = st.tekst[a.nr] || '';
       ta.addEventListener('input', () => { st.tekst[a.nr] = ta.value; bewaar(); });
       const kn = el('div', 'g4-knoppen');
