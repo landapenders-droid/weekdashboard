@@ -431,6 +431,32 @@
   }
   @media (prefers-reduced-motion: reduce) { .g4-ster .v { transition: none; } }
 
+  /* ---------- proefreels: zelfde video, drie haakjes ---------- */
+  .ht-card { margin-top: 18px; }
+  .ht-card > h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 1.45rem; line-height: 1.2; text-align: center; color: var(--lav-soft); margin: 0 0 4px; }
+  .ht-bij { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 12px; }
+  .ht-bij button { font: inherit; font-size: .85rem; min-height: 44px; padding: 8px 14px; border-radius: 999px; cursor: pointer; color: var(--lav); background: none; border: 1px solid var(--line); }
+  .ht-bij button[aria-pressed="true"] { color: var(--deep); background: var(--lav-soft); border-color: var(--lav-soft); }
+  .ht-card input, .ht-card textarea { width: 100%; font: inherit; font-size: 16px; line-height: 1.4; color: var(--ink); background: rgba(235,226,252,.07); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .ht-card textarea { display: block; min-height: 104px; resize: vertical; }
+  .ht-card input::placeholder, .ht-card textarea::placeholder { color: var(--muted); opacity: 1; }
+  .ht-card input:focus, .ht-card textarea:focus { outline: none; border-color: var(--gold); }
+  .ht-card button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .ht-over { display: block; max-width: 760px; margin: 0 auto; font-size: .88rem; color: var(--muted); } .ht-over input { margin-top: 6px; }
+  .ht-lijn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 760px; margin: 22px auto 0; padding-top: 14px; border-top: 1px dashed rgba(236,211,156,.45); }
+  .ht-foto { position: relative; border-radius: 16px; padding: 20px 12px 12px; background: rgba(15,8,32,.5); border: 1px solid var(--line); transition: border-color .4s, box-shadow .4s; }
+  .ht-foto .s { position: absolute; top: -27px; left: 50%; width: 26px; height: 26px; margin-left: -13px; color: #7a5cb0; transition: color .4s, filter .4s; } .ht-foto .s svg { display: block; width: 100%; height: 100%; }
+  .ht-foto.wint { border-color: var(--gold); box-shadow: 0 0 24px rgba(236,211,156,.25); }
+  .ht-foto.wint .s { color: var(--gold); filter: drop-shadow(0 0 8px rgba(236,211,156,.9)); }
+  .ht-foto label { display: block; font-family: var(--serif); font-size: 1.25rem; line-height: 1.15; color: var(--lav); margin: 0 0 8px; }
+  .ht-woord { font-size: .82rem; color: var(--muted); margin: 6px 0 0; } .ht-woord.lang { color: var(--rose); }
+  .ht-cijfers { display: grid; gap: 8px; margin-top: 12px; } .ht-cijfers label { font: inherit; font-size: .85rem; color: var(--muted); margin: 0; } .ht-cijfers input { margin-top: 4px; }
+  .ht-cijfers[hidden], .ht-card .knop[hidden] { display: none; }
+  .ht-uit { max-width: 760px; margin: 18px auto 0; text-align: center; color: var(--ink); }
+  .ht-card .g4-knoppen { justify-content: center; }
+  .ht-leer { max-width: 760px; margin: 18px auto 0; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; font-size: .9rem; color: var(--muted); }
+  @media (max-width: 640px) { .ht-lijn { grid-template-columns: 1fr; gap: 26px; } .ht-card textarea { min-height: 72px; } .ht-cijfers { grid-template-columns: 1fr 1fr; } }
+
   .g4-vast p { margin: 0 0 4px; } .g4-vast .knop { margin-top: 10px; }
   /* de serie (gebruikt de g4-stijl) */
   .sr-rij { grid-template-columns: repeat(8, 1fr); }
@@ -1150,6 +1176,103 @@
         ['Rust in je ondernemersweek', 'Waar begin je · 3 kleine gewoontes · wel en niet plannen · fouten in je agenda'],
       ] },
   ];
+  /* ---------- proefreels: zelfde video, drie haakjes, de winnaar gaat naar je feed ---------- */
+  const HOEK = [
+    ['Herkenning', 'Iets waarin je volger zichzelf ziet'],
+    ['Nieuwsgierig', 'Er gebeurt iets, maar je verklapt de afloop niet'],
+    ['Stelling', 'Iets wat jij vindt en een ander misschien niet'],
+  ];
+  const HT_MIN = 300, HT_VERSCHIL = 5, HT_DAGEN = 3;
+  const htGetal = (s) => { s = String(s || '').trim().toLowerCase(); if (!/\d/.test(s)) return null; const k = /k|dzd/.test(s); return k ? Math.round(parseFloat(s.replace(',', '.')) * 1000) : parseInt(s.replace(/\D/g, ''), 10); };
+  const htProcent = (s) => { const n = parseFloat(String(s || '').replace(',', '.')); return n >= 0 && n <= 100 ? n : null; };
+  /* oordeel: hoeveel mensen scrollen meteen door. Weergaven alleen zijn te veel geluk. */
+  function htOordeel(h) {
+    const vol = h.map((x, i) => ({ i, v: htGetal(x.v), s: htProcent(x.s) })).filter((x) => (h[x.i].t || '').trim());
+    const inge = vol.filter((x) => x.v !== null && x.s !== null);
+    if (inge.length < vol.length || inge.length < 2) return { soort: 'wacht' };
+    const mee = inge.filter((x) => x.v >= HT_MIN).sort((a, b) => a.s - b.s);
+    if (mee.length < 2) return { soort: 'weinig' };
+    return mee[1].s - mee[0].s >= HT_VERSCHIL ? { soort: 'winst', i: mee[0].i, verschil: Math.round(mee[1].s - mee[0].s) } : { soort: 'gelijk' };
+  }
+  function proefKaart(hulp) {
+    const KEY = 'lp-proefreels';
+    let P; try { P = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { P = {}; }
+    const leeg = () => ({ over: '', ster: '', live: '', h: HOEK.map(() => ({ t: '', v: '', s: '' })) });
+    P.nu = P.nu || leeg(); P.oud = P.oud || [];
+    const bewaar = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+    const card = el('div', 'g4-card ht-card');
+    const teken = () => {
+      const N = P.nu;
+      card.replaceChildren(el('h3', null, 'Zelfde video, drie haakjes'), el('p', 'g4-tel', 'Test ze als proefreel. Alleen de winnaar komt op je feed.'));
+      const over = el('input'); over.type = 'text'; over.value = N.over; over.placeholder = 'Kies een ster of typ zelf';
+      over.addEventListener('input', () => { N.over = over.value; bewaar(); });
+      const bij = el('div', 'ht-bij'); bij.setAttribute('role', 'group'); bij.setAttribute('aria-label', 'Bij welke ster hoort deze video?');
+      const pil = G4.map((g) => {
+        const b = el('button', null, g.naam); b.type = 'button'; b.setAttribute('aria-pressed', N.ster === g.k ? 'true' : 'false');
+        b.addEventListener('click', () => {
+          const oud = N.ster ? hulp.tekst(N.ster) : '';
+          N.ster = N.ster === g.k ? '' : g.k;
+          if (N.ster && (!N.over.trim() || N.over === oud)) { N.over = hulp.tekst(g.k); over.value = N.over; }
+          pil.forEach((x, j) => x.setAttribute('aria-pressed', G4[j].k === N.ster ? 'true' : 'false')); bewaar();
+        });
+        return b;
+      });
+      bij.append(...pil);
+      const lab = el('label', 'ht-over', 'Waar gaat je video over?'); lab.append(over);
+      const lijn = el('div', 'ht-lijn'), foto = [], cijfers = [];
+      HOEK.forEach(([naam, tip], i) => {
+        const h = N.h[i], f = el('div', 'ht-foto'), l = el('label', null, (i + 1) + '. ' + naam), ta = el('textarea'), w = el('p', 'ht-woord');
+        ta.id = 'ht-' + i; l.htmlFor = ta.id; ta.value = h.t; ta.placeholder = tip;
+        const tel = () => { const n = (h.t.trim().match(/\S+/g) || []).length; w.textContent = n > 12 ? n + ' woorden, kan het in 12?' : n + ' van 12 woorden'; w.classList.toggle('lang', n > 12); };
+        ta.addEventListener('input', () => { h.t = ta.value; bewaar(); tel(); ververs(); }); tel();
+        const c = el('div', 'ht-cijfers');
+        [['v', 'Weergaven', 'bv. 1269'], ['s', '% scrolt door', 'bv. 36']].forEach(([k, naam2, ph]) => {
+          const cl = el('label', null, naam2), inp = el('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = ph; inp.value = h[k];
+          inp.setAttribute('aria-label', naam2 + ' van haakje ' + (i + 1));
+          inp.addEventListener('input', () => { h[k] = inp.value; bewaar(); ververs(); }); cl.append(inp); c.append(cl);
+        });
+        f.append(starEl('s'), l, ta, w, c); foto.push(f); cijfers.push(c); lijn.append(f);
+      });
+      const uit = el('p', 'ht-uit'); uit.setAttribute('aria-live', 'polite');
+      const kn = el('div', 'g4-knoppen');
+      const maak = (t, vol, fn) => { const b = el('button', 'knop' + (vol ? ' vol' : ''), t); b.type = 'button'; b.addEventListener('click', fn); kn.append(b); return b; };
+      const online = maak('Ze staan als proefreel online', true, () => { N.live = new Date().toISOString(); bewaar(); ververs(); });
+      const klaar = maak('Winnaar staat op mijn feed', true, () => {
+        const o = htOordeel(N.h);
+        P.oud.push({ datum: new Date().toISOString().slice(0, 10), over: N.over, hoek: o.soort === 'winst' ? o.i : null, tekst: o.soort === 'winst' ? N.h[o.i].t : '' });
+        if (N.ster) hulp.gepost(N.ster);
+        P.nu = leeg(); bewaar(); teken();
+      });
+      const terug = maak('Toch nog niet online', false, () => { N.live = ''; bewaar(); ververs(); });
+      const ververs = () => {
+        const n = N.h.filter((x) => x.t.trim()).length, o = N.live ? htOordeel(N.h) : { soort: 'schrijf' };
+        cijfers.forEach((c, i) => { c.hidden = !N.live || !N.h[i].t.trim(); });
+        foto.forEach((f, i) => f.classList.toggle('wint', o.soort === 'winst' && o.i === i));
+        online.hidden = !!N.live || n < 2; terug.hidden = !N.live || o.soort === 'winst' || o.soort === 'gelijk';
+        klaar.hidden = !(o.soort === 'winst' || o.soort === 'gelijk'); klaar.textContent = o.soort === 'gelijk' ? 'Mijn keuze staat op mijn feed' : 'Winnaar staat op mijn feed';
+        if (!N.live) uit.textContent = n < 2 ? 'Schrijf er minstens twee, dan heb je iets te vergelijken.' : 'Plaats ze als proefreel en zet automatisch delen met volgers uit.';
+        else if (o.soort === 'winst') uit.textContent = HOEK[o.i][0] + ' wint. Daar scrolden de minste mensen door, ' + o.verschil + ' procentpunt verschil met nummer twee.';
+        else if (o.soort === 'gelijk') uit.textContent = 'Gelijkspel, het verschil is te klein. Kies het haakje dat het meest als jou klinkt.';
+        else if (o.soort === 'weinig') uit.textContent = 'Nog te weinig kijkers om iets te zeggen. Wacht tot er minstens twee boven de ' + HT_MIN + ' weergaven zitten.';
+        else {
+          const d = new Date(N.live); d.setDate(d.getDate() + HT_DAGEN); d.setHours(0, 0, 0, 0);
+          uit.textContent = new Date() < d ? 'Laat ze even met rust. Vul ' + d.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }) + ' de cijfers in.'
+            : 'Tijd om te kijken. Je vindt de cijfers in Instagram bij de statistieken van elke proefreel.';
+        }
+      };
+      ververs();
+      const W = P.oud.filter((x) => x.hoek !== null), leer = el('p', 'ht-leer');
+      if (W.length < 3) leer.textContent = W.length ? 'Nog ' + (3 - W.length) + ' keer een winnaar, dan zie je hier welk soort haakje bij jou werkt.' : 'Na drie winnaars zie je hier welk soort haakje bij jou werkt.';
+      else {
+        const t = HOEK.map((_, i) => W.filter((x) => x.hoek === i).length), m = Math.max(...t), top = HOEK.filter((_, i) => t[i] === m);
+        leer.textContent = top.length > 1 ? 'Nog geen vaste favoriet na ' + W.length + ' winnaars. ' + top.map((x) => x[0]).join(' en ') + ' gaan gelijk op.'
+          : top[0][0] + ' won ' + m + ' van de ' + W.length + ' keer. Begin daar je volgende video mee.';
+      }
+      card.append(bij, lab, lijn, uit, kn, leer);
+    };
+    teken();
+    return card;
+  }
   function groeiSectie(D) {
     const nu = new Date(); nu.setHours(12, 0, 0, 0);
     const ma = new Date(nu); ma.setDate(nu.getDate() - (nu.getDay() + 6) % 7);
@@ -1251,7 +1374,17 @@
     });
     card.append(tel, rij, paneel);
     ververs(); toon(G4.find((g) => !goud(g)) || G4[0]);
-    s.append(card);
+    s.append(card, proefKaart({
+      tekst: (k) => (st.tekst[k] || '').trim().split('\n')[0] || (k === 'serie' && afl.length ? D.serie.naam + ', aflevering ' + afl[0].nr : k === 'serie' ? serie.naam || '' : ''),
+      /* winnaar op de feed: de ster kleurt vanzelf mee */
+      gepost: (k) => {
+        const g = G4.find((x) => x.k === k); let i = g.stappen.length - 1;
+        if (k === 'cluster') { i = g.stappen.findIndex((_, j) => !st.af[k + j]); if (i < 0) return; }
+        st.af[k + i] = true; bewaar();
+        if (k === 'serie') { serie.weken[wk] = true; schrijf(sKey, serie); }
+        ververs(); toon(g);
+      },
+    }));
     return s;
   }
 
