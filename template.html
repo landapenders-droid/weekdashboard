@@ -662,6 +662,26 @@
     .lk-m { width: 52px; } .lk-m .w { display: none; }
     .lk-paneel { padding: 12px 8px; }
   }
+
+  /* ---------- gedroogde bloemen (jan 2027) ---------- */
+  .bl { position: absolute; width: var(--w, 80px); z-index: 3; pointer-events: none; transition: opacity 1s var(--t, 0s), transform 1.6s cubic-bezier(.2,.9,.3,1) var(--t, 0s); }
+  .bl img { display: block; width: 100%; height: auto; rotate: var(--r, 0deg); filter: drop-shadow(0 6px 9px rgba(8,2,20,.55)); }
+  .bl.knop { opacity: 0; transform: scale(.4) rotate(-60deg); }
+  .metbl { position: relative; }
+  #app { overflow-x: clip; }
+  .hero .mid .mood .bl, .hero .mood .bl { z-index: 4; }
+  /* top 3: een knopje dat opengaat als je iets afvinkt */
+  .focus .bl { --w: 50px; top: -16px; right: -10px; opacity: .85; transform: scale(.7) rotate(-35deg); transition: opacity .6s, transform 1.1s cubic-bezier(.3,1.6,.5,1); }
+  .focus .bl img { filter: saturate(.6) brightness(.82) drop-shadow(0 4px 6px rgba(8,2,20,.5)); transition: filter .9s; }
+  .focus li.is-done { opacity: 1; }
+  .focus li.is-done > :not(.bl):not(.tick) { opacity: .6; }
+  .focus li.is-done .bl { opacity: 1; transform: scale(1.5) rotate(0deg); }
+  .focus li.is-done .bl img { filter: drop-shadow(0 0 14px rgba(236,211,156,.55)) drop-shadow(0 6px 9px rgba(8,2,20,.55)); }
+  .slinger { display: flex; justify-content: center; align-items: center; margin: 20px auto 26px; max-width: 420px; }
+  .slinger .bl { position: relative; flex: none; margin: var(--y, 0) -7px 0; }
+  .lock .bl { z-index: 0; }
+  @media (max-width: 760px) { .hoek > .bl { width: calc(var(--w, 80px) * .6) !important; margin-top: -4px; } .hoek > .bl.knus { display: none; }  .bl { width: calc(var(--w, 80px) * .78); } .focus .bl { width: var(--w); right: -4px; } }
+  @media (prefers-reduced-motion: reduce) { .bl, .focus .bl, .focus .bl img { transition: none; } .bl.knop { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -1761,6 +1781,45 @@
     return s;
   }
 
+  /* ---------- gedroogde bloemen ---------- */
+  const bloemKijker = window.IntersectionObserver ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { bloemKijker.unobserve(e.target); e.target.querySelectorAll('.bl.knop').forEach((b) => b.classList.remove('knop')); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+  /* rij: [naam, breedte in px, draaiing, plek, achter?] */
+  function bloemen(host, rij) {
+    if (!host) return host;
+    host.classList.add('metbl');
+    rij.forEach(([naam, w, r, plek, knus], i) => {
+      const b = el('span', 'bl' + (knus ? ' knus' : '') + (bloemKijker ? ' knop' : '')); b.setAttribute('aria-hidden', 'true');
+      b.style.cssText = plek + ';--w:' + w + 'px;--r:' + r + 'deg;--t:' + (i * .18).toFixed(2) + 's';
+      const m = new Image(); m.alt = ''; m.src = 'bloemen/' + naam + '.webp'; m.onerror = () => b.remove();
+      b.append(m); host.append(b);
+    });
+    if (bloemKijker) bloemKijker.observe(host);
+    return host;
+  }
+  const HOEKEN = [
+    [['fuchsia', 92, 10, 'top:-32px;right:-20px'], ['creme', 54, -14, 'top:30px;right:-22px']],
+    [['roos', 96, -10, 'bottom:-38px;left:-22px'], ['viool', 56, 12, 'bottom:-34px;left:54px']],
+    [['oranje', 94, 0, 'top:-36px;right:-20px'], ['petunia', 58, 20, 'top:-34px;right:58px', 1]],
+    [['zinnia', 88, 0, 'top:-32px;left:-20px'], ['creme', 52, 24, 'top:36px;left:-20px']],
+    [['fuchsia', 84, -8, 'top:-32px;left:-18px'], ['koraal', 50, 0, 'top:34px;left:-20px']],
+    [['roos', 84, 12, 'top:-30px;right:-18px'], ['oranje', 58, 0, 'top:36px;right:-20px']],
+  ];
+  /* op de hoek van het eerste kader van elk blok (niet op de grafiek, daar staan cijfers) */
+  function bloemHoeken(wrap) {
+    let n = 0;
+    wrap.querySelectorAll(':scope > section').forEach((s) => {
+      const k = [...s.children].find((c) => !c.matches('.sec-head,.focus,.done-grid,.days,.later,.list,.proud,.chart-card,.trends,p') && c.offsetHeight > 120);
+      if (!k) return;
+      const h = el('div', 'hoek'); k.replaceWith(h); h.append(k);
+      if (k.classList.contains('pr-card')) { h.style.maxWidth = '640px'; h.style.margin = '0 auto'; }
+      bloemen(h, HOEKEN[n++ % HOEKEN.length]);
+    });
+    const dag = wrap.querySelector('.day.vandaag'); if (dag) bloemen(dag, [['fuchsia', 44, 12, 'top:-18px;right:-12px']]);
+    const lijst = wrap.querySelector('.later'); if (lijst) bloemen(lijst, [['petunia', 76, -12, 'top:-30px;right:-28px'], ['koraal', 52, 10, 'top:26px;right:-32px']]);
+    const sh = wrap.querySelector('.list'); if (sh) bloemen(sh, [['creme', 54, 0, 'bottom:-22px;right:-16px']]);
+  }
+  bloemen(document.getElementById('lock').firstElementChild, [['oranje', 104, 0, 'top:-96px;left:calc(50% - 128px)'], ['roos', 112, 8, 'top:-118px;left:calc(50% - 50px)'], ['fuchsia', 100, 14, 'top:-92px;left:calc(50% + 38px)'], ['creme', 58, -10, 'top:-44px;left:calc(50% - 50px)'], ['viool', 54, 10, 'top:-42px;left:calc(50% + 12px)']]);
+
   function show(D) {
     document.getElementById('lock').hidden = true;
     document.getElementById('lock').style.display = 'none';
@@ -1791,6 +1850,7 @@
       m.append(el('div', 'halo'), el('div', 'ring'), rays, el('div', 'band'), el('div', 'stone'));
       const inn = el('div', 'in'); inn.append(el('p', 'lab', 'Jouw energie'), el('p', 'word', woord));
       m.append(inn); var moodEl = m;
+      bloemen(m, [['oranje', 104, 0, 'left:-4%;bottom:-2%'], ['creme', 58, 14, 'left:-10%;bottom:27%'], ['roos', 88, 10, 'right:-3%;top:1%'], ['fuchsia', 54, 0, 'right:-8%;top:25%']]);
     }
     const trio = el('div', 'trio');
     const ck = cyclusKaart(D.cyclus);
@@ -1851,6 +1911,7 @@
         if (f.gebied) li.append(el('span', 'pill', f.gebied));
         li.append(el('br'));
         li.append(tickable(li, 'focus-' + (f.nr || i + 1) + '-' + f.taak.slice(0, 20), f.taak, f.af));
+        bloemen(li, [[['fuchsia', 'oranje', 'petunia'][i % 3], 50, 0, '']]);
         ol.append(li);
       });
       s.append(ol);
@@ -1879,6 +1940,7 @@
         const ul = el('ul');
         items.forEach((g) => { const li = el('li'); li.append(el('span', 'ck', '✦')); const t = el('span', null, g.wat); if (g.dag) t.append(el('span', 'dg', g.dag)); li.append(t); ul.append(li); });
         col.append(ul); grid.append(col);
+        if (items.length) bloemen(col, { in: [['zinnia', 76, 0, 'top:-28px;left:-16px']], aan: [['oranje', 74, 0, 'top:-16px;right:-22px'], ['creme', 44, 12, 'top:42px;right:-20px'], ['fuchsia', 60, 10, 'bottom:-32px;left:-22px']], prive: [['petunia', 76, 14, 'bottom:-26px;right:-16px']] }[k]);
       });
       s.append(grid);
       s.append(el('p', 'proud', (isVandaag(D) && nuTekst(D.gedaan_zin)) || 'Je mag ook gewoon even trots zijn.'));
@@ -2277,7 +2339,9 @@
       s.append(card); wrap.append(s);
     }
 
+    bloemHoeken(wrap);
     const f = el('footer');
+    f.append(bloemen(el('div', 'slinger'), [['koraal', 50, 0, '--y:16px'], ['petunia', 62, -14, '--y:4px'], ['oranje', 74, 0, ''], ['roos', 84, 8, '--y:-8px'], ['fuchsia', 74, 14, ''], ['creme', 58, 20, '--y:4px'], ['zinnia', 50, 0, '--y:16px']]));
     if (W.fase) f.append(el('p', 'fase', W.fase));
     const vb = el('button', 'ververs', '↻ Ververs');
     vb.addEventListener('click', () => { location.href = location.pathname + '?v=' + Date.now(); });
