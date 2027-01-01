@@ -791,6 +791,15 @@
 
   let seed = 7;
   const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  /* groei in 30 dagen: laatste stand min de stand van 30 dagen eerder (klopt altijd met het volgersgetal) */
+  function groei30(D) {
+    const r = (D.volgers_dag || []).filter((x) => x.volgers != null).slice().sort((a, b) => a.datum < b.datum ? -1 : 1);
+    if (r.length < 2) return null;
+    const eind = r[r.length - 1], g = new Date(eind.datum + 'T12:00:00');
+    g.setDate(g.getDate() - 30);
+    const ref = r.filter((x) => new Date(x.datum + 'T12:00:00') <= g).pop();
+    return ref ? eind.volgers - ref.volgers : null;
+  }
   function sprinkle(host) {
     for (let i = 0; i < 12; i++) {
       const g = el('span', 'sparkle');
@@ -1936,7 +1945,7 @@
     tiles.append(ico(tile(W.mijlpaal_label || 'Dagen tot de start', has(W.dagen_tot_start) ? nl.format(W.dagen_tot_start) : null, W.mijlpaal ? 'Start ' + W.mijlpaal.replace(/, *\d.*$/, '') : ''), 'zand'));
     if (D.fase_tegel && has(D.fase_tegel.waarde)) tiles.append(tile(D.fase_tegel.label || 'Deze fase', typeof D.fase_tegel.waarde === 'number' ? nl.format(D.fase_tegel.waarde) : D.fase_tegel.waarde, D.fase_tegel.sub || ''));
     tiles.append(
-      ico(tile('Instagram-volgers', has(last.volgers) ? nl.format(last.volgers) : null, (D.volgers_30d && has(D.volgers_30d.erbij) && has(D.volgers_30d.eraf)) ? (function(n){return (n >= 0 ? '+' : '') + nl.format(n) + ' in 30 dagen';})(D.volgers_30d.erbij - D.volgers_30d.eraf) : 'Op weg naar ' + nl.format(DOEL)), 'hart'),
+      ico(tile('Instagram-volgers', has(last.volgers) ? nl.format(last.volgers) : null, has(groei30(D)) ? (function(n){return (n >= 0 ? '+' : '') + nl.format(n) + ' in 30 dagen';})(groei30(D)) : 'Op weg naar ' + nl.format(DOEL)), 'hart'),
       (D.jaar && has(D.jaar.omzet) && has(D.jaar.doel)) ? ico(tile('Omzet ' + (D.jaar.jaar || '2026'), Math.round(D.jaar.omzet / D.jaar.doel * 100) + '%', (function(){ const v = has(D.jaar.vorige_omzet) ? Math.round((D.jaar.omzet - D.jaar.vorige_omzet) / D.jaar.doel * 100) : 0; return 'van je jaardoel' + (v > 0 ? ' · +' + v + '% sinds ' + (D.jaar.vorige_peildatum || 'vorige keer') : ''); })()), 'munt') :
       ico(tile('Omzet ' + ((D.jaar && D.jaar.jaar) || '2026'), D.jaar && has(D.jaar.omzet) ? eur(D.jaar.omzet) : null, D.jaar && D.jaar.peildatum ? ((has(D.jaar.vorige_omzet) && D.jaar.omzet - D.jaar.vorige_omzet > 0) ? '+' + eur(D.jaar.omzet - D.jaar.vorige_omzet) + ' sinds ' + (D.jaar.vorige_peildatum || 'vorige keer') : 'Moneybird, ' + D.jaar.peildatum) : 'Uit Moneybird'), 'munt'),
     );
@@ -2077,9 +2086,8 @@
       const pts = bron.filter((r) => has(r.volgers)).map((r) => ({ w: r.week, d: new Date(r.datum + 'T12:00:00'), v: Number(r.volgers) }));
       if (!pts.length) card.append(el('p', 'empty', 'Nog geen volgerscijfers.'));
       else card.append(chart(pts));
-      const m = D.volgers_30d;
-      if (m && has(m.erbij) && has(m.eraf)) {
-        const netto = m.erbij - m.eraf;
+      const netto = groei30(D);
+      if (has(netto)) {
         card.append(el('p', 'maand', 'Laatste 30 dagen netto ' + (netto >= 0 ? '+' : '') + nl.format(netto) + ' volgers.'));
       }
       s.append(card); wrap.append(s);
