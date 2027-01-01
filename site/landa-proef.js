@@ -4,10 +4,10 @@
 ;(function(){
 if(!/^\/wheelofthewildhearts\/?$/.test(location.pathname)||window.hpVink)return;window.hpVink=1;
 var B='https://landapenders-droid.github.io/weekdashboard/site/bloemen/',F=['fuchsia','oranje','petunia'],
-Z=['','Eentje is genoeg hoor. Je zit hier goed.','Twee van de drie? Hoi, ik zie je wel ;)','Alle drie?! Babe, er staat al een stoel voor je klaar.'],
+Z=['','Eentje is genoeg hoor. Je zit hier goed.','Twee van de drie? Hoi, ik zie je wel ;)','Alle drie?! Babe, zet je naam maar gauw op die lijst.'],
 css='.hp-t .hp-vraag{font-family:"Gilda Display",Georgia,serif!important;font-size:clamp(25px,2.2vw,32px)!important;line-height:1.25!important;color:#f5ece3!important;margin:0 0 20px!important}'+
-'.hp-t p.hp-vink{position:relative!important;padding:13px 14px 13px 84px!important;margin:0 0 6px -14px!important;min-height:76px;box-sizing:border-box;cursor:pointer;border-radius:22px;-webkit-tap-highlight-color:transparent;transition:background .4s;user-select:none;-webkit-user-select:none}'+
-'.hp-t p.hp-vink.aan{background:linear-gradient(90deg,#f3d79c24,#f3d79c00 92%)}'+
+'.hp-t p.hp-vink{position:relative!important;padding:13px 14px 13px 84px!important;margin:0 0 6px -14px!important;min-height:76px;box-sizing:border-box;cursor:pointer;border-radius:22px;-webkit-tap-highlight-color:transparent;transition:background .4s;user-select:none;-webkit-user-select:none;z-index:2}'+
+'.hp-t p.hp-vink.aan{background:linear-gradient(90deg,#f3d79c1a,#f3d79c00 85%)}'+
 '.hp-t p.hp-vink:focus{outline:none}.hp-t p.hp-vink:focus-visible{outline:2px solid #f3d79c;outline-offset:2px}'+
 '.hp-t p.hp-vink strong{transition:color .4s}.hp-t p.hp-vink.aan strong,.hp-t p.hp-vink.aan strong *{color:#f3d79c!important}'+
 '.hp-rond{position:absolute;left:12px;top:14px;width:56px;height:56px;display:block}'+
@@ -17,10 +17,10 @@ css='.hp-t .hp-vraag{font-family:"Gilda Display",Georgia,serif!important;font-si
 '.hp-rond .tik path{stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .2s}'+
 '.aan .hp-rond .leeg{opacity:0}.aan .hp-rond img{transform:none;opacity:1}.aan .hp-rond .tik path{stroke-dashoffset:0;transition:stroke-dashoffset .4s .4s}'+
 '.hp-rond i{position:absolute;left:25px;top:25px;width:6px;height:6px;border-radius:50%;background:#f3d79c;opacity:0;pointer-events:none}'+
-'.hp-zeg{min-height:1.5em;margin:12px 0 0!important;padding-left:70px;font-family:Spectral,Georgia,serif!important;font-style:italic;font-size:20px!important;line-height:1.5!important;color:#f3d79c!important;opacity:0;transform:translateY(8px);transition:opacity .5s .25s,transform .5s .25s}.hp-zeg.op{opacity:1;transform:none}'+
+'.hp-zeg{min-height:1.5em;margin:12px 0 0!important;padding-left:70px;font-family:Spectral,Georgia,serif!important;font-style:italic;text-wrap:balance;font-size:20px!important;line-height:1.5!important;color:#f3d79c!important;opacity:0;transform:translateY(8px);transition:opacity .5s .25s,transform .5s .25s}.hp-zeg.op{opacity:1;transform:none}'+
 '@media(hover:hover){.hp-t p.hp-vink:hover .leeg{transform:rotate(36deg) scale(1.08);opacity:1}}'+
 '@media(prefers-reduced-motion:no-preference){.hp-wenk .leeg{animation:hpwenk 2.6s ease-in-out 3}@keyframes hpwenk{50%{transform:scale(1.14) rotate(14deg)}}}'+
-'@media(max-width:899px){.hp-t p.hp-vink{padding:12px 0 12px 74px!important;margin-left:0!important}.hp-rond{left:4px}.hp-zeg{padding-left:0;text-align:center;font-size:19px!important;min-height:3em}}'+
+'@media(max-width:899px){.hp-t p.hp-vink{padding:12px 6px 12px 78px!important;margin-left:0!important;text-align:left!important}.hp-rond{left:4px}.hp-zeg{padding-left:0;text-align:center;font-size:19px!important;min-height:3em}}'+
 '@media(prefers-reduced-motion:reduce){.hp-rond *,.hp-zeg{transition:none!important}}',
 bl='';for(var a=0;a<5;a++)bl+='<path transform="rotate('+a*72+' 28 28)" d="M28 24C19 18 19 4 28 3C37 4 37 18 28 24z"/>';
 function bouw(t){
